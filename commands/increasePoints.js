@@ -1,0 +1,54 @@
+const { SlashCommandBuilder, ContainerBuilder, TextDisplayBuilder, MessageFlags, PermissionFlagsBits } = require("discord.js");
+const PointsManager = require("../database/Functions/PointsManager");
+
+module.exports = {
+    data: new SlashCommandBuilder()
+        .setName("increasepoints")
+        .setDescription("Adds points to a staff member.")
+        .addUserOption(option => 
+            option.setName("user")
+            .setDescription("The staff member to add points to")
+            .setRequired(true))
+        .addIntegerOption(option => 
+            option.setName("amount")
+            .setDescription("Amount of points to add")
+            .setRequired(false))
+        .setDefaultMemberPermissions(PermissionFlagsBits.Administrator),
+
+    execute: async (interaction) => {
+        try {
+            const targetUser = interaction.options.getUser("user");
+            const userId = targetUser.id;
+            let amount = interaction.options.getInteger("amount") || 1;
+
+            const newPoints = await PointsManager.addPoints(userId, amount);
+
+            const container = new ContainerBuilder()
+                .setAccentColor(0x2ecc71) // Green color equivalent
+                .addTextDisplayComponents(text => text.setContent(
+                    `### ✅ تم تحديث نقاط الاداري بنجاح\n` +
+                    `**${targetUser.tag}** / <@${targetUser.id}>\n\n` +
+                    `**🎟️ عدد التذاكر السابق:** \`${(newPoints - amount).toLocaleString()}\` نقطة\n` +
+                    `**➕ النقاط المضافة:** \`+${amount.toLocaleString()}\` نقطة\n` +
+                    `**🎫 عدد التذاكر الحالي:** \`${newPoints.toLocaleString()}\` نقطة`
+                ));
+
+            await interaction.reply({ 
+                components: [container],
+                flags: MessageFlags.IsComponentsV2
+            });
+        } catch (error) {
+            console.error("❌ Error in increasepoints command:", error);
+            
+            const errorContainer = new ContainerBuilder()
+                .setAccentColor(0xe74c3c)
+                .addTextDisplayComponents(text => text.setContent(`⚠️ حدث خطأ أثناء تحديث النقاط!`));
+
+            await interaction.reply({
+                components: [errorContainer],
+                flags: MessageFlags.IsComponentsV2,
+                ephemeral: true,
+            }).catch(()=>null);
+        }
+    },
+};
