@@ -1,6 +1,13 @@
-const { PermissionFlagsBits } = require('discord.js');
+const {
+    PermissionFlagsBits,
+    ContainerBuilder,
+    MessageFlags,
+    ButtonBuilder,
+    ButtonStyle,
+    ActionRowBuilder
+} = require('discord.js');
 const Ticket = require('../../models/Ticket');
-const config = require('../../config.json');
+const config = require('../../config');
 const { sendLog } = require('../../utils/ticketLogger');
 
 module.exports = {
@@ -28,22 +35,86 @@ module.exports = {
 
             await interaction.deferReply({ ephemeral: true });
 
-            // Restore the ticket owner's permissions
-            await interaction.channel.permissionOverwrites.edit(ticketData.userId, {
+            // ── Remove admin panel buttons from this message so they can't fire again
+            await interaction.message.delete().catch(() => null);
+
+            // Restore the ticket owner's permissions (unawaited to prevent rate limit blocking)
+            interaction.channel.permissionOverwrites.edit(ticketData.userId, {
                 ViewChannel: true,
                 SendMessages: true,
                 ReadMessageHistory: true
             }).catch(() => null);
 
             // Rename: remove the closed- prefix and restore to ticket-N format
+            // If we moved it to closed category, try to bring it back
             const cleanName = interaction.channel.name.replace(/^closed-/, 'ticket-');
-            await interaction.channel.setName(cleanName).catch(() => null);
+            const originalCategoryId = config.categories[ticketData.category];
+            if (originalCategoryId && originalCategoryId !== 'CATEGORY_ID_HERE') {
+                interaction.channel.edit({
+                    name: cleanName,
+                    parent: originalCategoryId
+                }).catch(() => null);
+            } else {
+                interaction.channel.setName(cleanName).catch(() => null);
+            }
 
-            // Update DB
+            // Update DB: Clear assignee (claimedBy) and status
             await Ticket.updateOne(
                 { channelId: interaction.channel.id },
                 { status: 'open', closedAt: null }
             );
+
+            // ── Re-enable the original Claim button (if found) ─────────────────────
+            try {
+                // Fetch the last 50 messages to find the welcome message with the staffButton
+                const messages = await interaction.channel.messages.fetch({ limit: 50 });
+                const welcomeMsg = messages.find(m =>
+                    m.components.some(row =>
+                        row.components.some(c => (c.customId ?? c.custom_id) === 'staffButton')
+                    )
+                );
+
+                if (welcomeMsg) {
+                    const components = JSON.parse(JSON.stringify(welcomeMsg.components));
+                    let changed = false;
+
+                    for (const row of components) {
+                        // Handle V2 Containers (Type 17)
+                        if (row.type === 17) {
+                            for (const item of (row.components || [])) {
+                                if (item.accessory && (item.accessory.custom_id === 'staffButton' || item.accessory.customId === 'staffButton')) {
+                                    if (item.accessory.disabled) {
+                                        item.accessory.disabled = false;
+                                        changed = true;
+                                    }
+                                }
+                            }
+                        }
+                        // Handle Standard ActionRows (Type 1)
+                        if (row.type === 1) {
+                            for (const btn of (row.components || [])) {
+                                if ((btn.custom_id === 'staffButton' || btn.customId === 'staffButton')) {
+                                    if (btn.disabled) {
+                                        btn.disabled = false;
+                                        changed = true;
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    if (changed) {
+                        const editPayload = { components: components };
+                        // Preserve V2 flag if the message was IsComponentsV2
+                        if (welcomeMsg.flags.has(MessageFlags.IsComponentsV2)) {
+                            editPayload.flags = MessageFlags.IsComponentsV2;
+                        }
+                        await welcomeMsg.edit(editPayload).catch(() => null);
+                    }
+                }
+            } catch (err) {
+                console.error('[Re-enable Claim] Failed to find or edit welcome message:', err);
+            }
 
             // Log: OPEN (reopen)
             await sendLog(interaction.guild, 'OPEN', {
@@ -53,7 +124,17 @@ module.exports = {
                 category: ticketData.category
             });
 
-            await interaction.channel.send(`🟢 **تم إعادة فتح التذكرة** بواسطة ${interaction.user}`);
+            const reopenedCard = new ContainerBuilder()
+                .setAccentColor(0x2b2d31)
+                .addTextDisplayComponents((td) =>
+                    td.setContent(`### 🔓 تم إعادة فتح التذكرة\n> **بواسطة:** ${interaction.user}`)
+                );
+
+            await interaction.channel.send({
+                components: [reopenedCard],
+                flags: MessageFlags.IsComponentsV2,
+                allowedMentions: { parse: [] }
+            });
             await interaction.editReply({ content: '✅ تمت إعادة فتح التذكرة بنجاح.' });
 
         } catch (error) {

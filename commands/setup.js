@@ -14,30 +14,31 @@ module.exports = {
         .setDescription('Set up the ticket panel (Container V2).')
         .setDefaultMemberPermissions(PermissionFlagsBits.Administrator),
     async execute(interaction) {
-        // Create the container equivalent of an embed
+        // Embed-like gray card using Components V2 (ContainerBuilder)
+        // "Horizontal" here is achieved by using Section rows (text + button accessory).
         const ticketContainer = new ContainerBuilder()
             .setAccentColor(0x2b2d31) // Left color accent like embeds
             .addTextDisplayComponents((textDisplay) =>
-                textDisplay.setContent('### 🎫 نظام التذاكر - Ticket System\nالرجاء اختيار القسم المناسب لفتح تذكرة من الأزرار بالأسفل:')
+                textDisplay.setContent('### 🎫 **Support Center - مركز الدعم**')
             )
             .addSectionComponents((section) => section
-                .addTextDisplayComponents((td) => td.setContent('❓ **Help & Support** - شرح ومساعدة'))
+                .addTextDisplayComponents((td) => td.setContent('<:Help:1492959176719335638> **Help & Guides** - مساعدة وشرح'))
                 .setButtonAccessory((button) => button.setCustomId('ticket_help').setLabel('مساعدة').setStyle(ButtonStyle.Primary))
             )
             .addSectionComponents((section) => section
-                .addTextDisplayComponents((td) => td.setContent('👑 **Contact Administration** - تواصل مع الادارة'))
-                .setButtonAccessory((button) => button.setCustomId('ticket_admin').setLabel('الإدارة').setStyle(ButtonStyle.Success))
+                .addTextDisplayComponents((td) => td.setContent('<:Contact:1492959175427231906> **Contact Staff** - تواصل مع الادارة'))
+                .setButtonAccessory((button) => button.setCustomId('ticket_admin').setLabel('تواصل').setStyle(ButtonStyle.Success))
             )
             .addSectionComponents((section) => section
-                .addTextDisplayComponents((td) => td.setContent('✅ **Verify** - التحقق والتوثيق'))
+                .addTextDisplayComponents((td) => td.setContent('<:verify:1492959180292624587> **Verify Girls** - توثيق الطالبات'))
                 .setButtonAccessory((button) => button.setCustomId('ticket_orders').setLabel('Verify').setStyle(ButtonStyle.Secondary))
             )
             .addSectionComponents((section) => section
-                .addTextDisplayComponents((td) => td.setContent('📧 **Complaint** - شكوي'))
+                .addTextDisplayComponents((td) => td.setContent('<:Complaint:1492959174219272212> **Complaint** - شكوي'))
                 .setButtonAccessory((button) => button.setCustomId('ticket_complaint').setLabel('شكوى').setStyle(ButtonStyle.Danger))
             )
             .addSectionComponents((section) => section
-                .addTextDisplayComponents((td) => td.setContent('🛡️ **Staff Complaint** - شكوي اداري'))
+                .addTextDisplayComponents((td) => td.setContent('<:StaffComplaint:1492959178145140928> **Staff Complaint** - شكوي اداري'))
                 .setButtonAccessory((button) => button.setCustomId('ticket_staff_complaint').setLabel('شكوى إداري').setStyle(ButtonStyle.Danger))
             );
 

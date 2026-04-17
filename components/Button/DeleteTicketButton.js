@@ -1,5 +1,5 @@
-const { PermissionFlagsBits } = require('discord.js');
-const config = require('../../config.json');
+const { PermissionFlagsBits, ContainerBuilder, MessageFlags } = require('discord.js');
+const config = require('../../config');
 
 module.exports = {
     customId: 'ticket_delete',
@@ -17,7 +17,20 @@ module.exports = {
 
             // Warn once before deleting
             await interaction.reply({
-                content: `🗑️ **جاري حذف القناة...**\n> سيتم حذف هذه القناة نهائياً بواسطة ${interaction.user}.\n> سيتم تنظيف قاعدة البيانات تلقائياً.`
+                components: [
+                    new ContainerBuilder()
+                        .setAccentColor(0x2b2d31)
+                        .addTextDisplayComponents((td) =>
+                            td.setContent(
+                                `جاري حذف التذكرة\n` +
+                                `> سيتم حذف هذه القناة نهائياً بواسطة ${interaction.user}.\n` +
+                                `\n` +
+                                `سيتم الحذف بعد **3 ثواني**...`
+                            )
+                        )
+                ],
+                flags: MessageFlags.IsComponentsV2,
+                allowedMentions: { parse: [] }
             });
 
             // Wait 3 seconds so the message is visible, then delete the channel.

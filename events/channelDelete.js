@@ -1,6 +1,7 @@
 const Ticket = require('../models/Ticket');
-const config = require('../config.json');
+const config = require('../config');
 const { formatTicketNumber } = require('../utils/ticketLogger');
+const { ContainerBuilder, MessageFlags } = require('discord.js');
 
 module.exports = {
     name: 'channelDelete',
@@ -25,8 +26,13 @@ module.exports = {
             const logChannel = guild.channels.cache.get(config.logChannel);
             if (!logChannel) return;
 
-            await logChannel.send({
-                content:
+            try {
+        const accent = 0x2b2d31; // Neutral color for manual deletions
+
+        const logCard = new ContainerBuilder()
+            .setAccentColor(accent)
+            .addTextDisplayComponents((td) =>
+                td.setContent(
                     `⚫ **Ticket Log**\n` +
                     `> **Ticket:** ${ticketData.ticketNumber ? formatTicketNumber(ticketData.ticketNumber) : 'N/A'}\n` +
                     `> **Category:** \`${ticketData.category || 'N/A'}\`\n` +
@@ -34,8 +40,17 @@ module.exports = {
                     `> **By:** Manual Discord Deletion (Admin)\n` +
                     `> **Owner:** <@${ticketData.userId}>\n` +
                     `> **Time:** <t:${Math.floor(Date.now() / 1000)}:f>`
-            });
+                )
+            );
 
+        await logChannel.send({
+            components: [logCard],
+            flags: MessageFlags.IsComponentsV2,
+            allowedMentions: { parse: [] }
+        });
+            } catch (e) {
+                console.error('Log send error:', e);
+            }
         } catch (error) {
             console.error('channelDelete handler error:', error);
         }

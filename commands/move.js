@@ -1,0 +1,49 @@
+const { SlashCommandBuilder, PermissionFlagsBits } = require('discord.js');
+const Ticket = require('../models/Ticket');
+const config = require('../config');
+
+const ALLOWED_ROLES = config.staffRoles || [];
+
+module.exports = {
+    data: new SlashCommandBuilder()
+        .setName('move')
+        .setDescription('Move this ticket to a different support category')
+        .addStringOption(opt =>
+            opt.setName('category')
+                .setDescription('Target category')
+                .setRequired(true)
+                .addChoices(
+                    { name: '❓ مساعدة',       value: 'help' },
+                    { name: '👑 الإدارة',      value: 'admin' },
+                    { name: '✅ Verify',        value: 'orders' },
+                    { name: '📧 شكوى',         value: 'complaint' },
+                    { name: '🛡️ شكوى إداري',  value: 'staff_complaint' }
+                )
+        ),
+    async execute(interaction) {
+        const isStaff = interaction.member.roles.cache.some(r => ALLOWED_ROLES.includes(r.id))
+            || interaction.member.permissions.has(PermissionFlagsBits.Administrator);
+        if (!isStaff) return interaction.reply({ content: '⛔ فقط الفريق يمكنهم استخدام هذا الأمر.', ephemeral: true });
+
+        const ticket = await Ticket.findOne({ channelId: interaction.channel.id });
+        if (!ticket) return interaction.reply({ content: '❌ هذا الأمر يعمل فقط داخل قنوات التذاكر.', ephemeral: true });
+
+        const targetCategory = interaction.options.getString('category');
+        const targetCategoryId = config.categories[targetCategory];
+
+        if (!targetCategoryId || targetCategoryId === 'CATEGORY_ID') {
+            return interaction.reply({ content: '❌ القسم المحدد غير مُهيأ في `config`.', ephemeral: true });
+        }
+
+        if (ticket.category === targetCategory) {
+            return interaction.reply({ content: '⚠️ التذكرة موجودة بالفعل في هذا القسم.', ephemeral: true });
+        }
+
+        await interaction.channel.setParent(targetCategoryId, { lockPermissions: false }).catch(() => null);
+        await Ticket.updateOne({ channelId: interaction.channel.id }, { category: targetCategory });
+
+        await interaction.reply({
+            content: `📦 تم نقل التذكرة إلى قسم \`${targetCategory}\` بواسطة ${interaction.user}.`
+        });
+    }
+};

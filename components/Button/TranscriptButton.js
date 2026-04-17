@@ -1,42 +1,47 @@
-const { PermissionFlagsBits, AttachmentBuilder } = require('discord.js');
+const { PermissionFlagsBits, AttachmentBuilder, ContainerBuilder, TextDisplayBuilder, SeparatorBuilder, FileBuilder, MessageFlags } = require('discord.js');
 const { createTranscript } = require('discord-html-transcripts');
 const puppeteer = require('puppeteer');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
 const Ticket = require('../../models/Ticket');
-const config = require('../../config.json');
+const config = require('../../config');
+const { sendLog } = require('../../utils/ticketLogger');
 
 module.exports = {
     customId: 'ticket_transcript',
     type: 'button',
     async execute(client, interaction) {
         try {
+            await interaction.deferUpdate();
+
             // Staff-only
             const ALLOWED_ROLES = config.staffRoles || [];
             const isStaff = interaction.member.roles.cache.some(role => ALLOWED_ROLES.includes(role.id))
                 || interaction.member.permissions.has(PermissionFlagsBits.Administrator);
 
-            if (!isStaff) {
-                return interaction.reply({ content: '⛔ فقط أعضاء الفريق يمكنهم تحميل الـ Transcript.', ephemeral: true });
-            }
+            if (!isStaff) return;
 
             // Check transcript channel is configured
-            if (!config.transcriptChannel || config.transcriptChannel === 'CHANNEL_ID') {
-                return interaction.reply({ content: '❌ لم يتم تكوين قناة الـ Transcript في `config.json`.', ephemeral: true });
-            }
+            if (!config.transcriptChannel || config.transcriptChannel === 'CHANNEL_ID') return;
 
             const transcriptChannel = interaction.guild.channels.cache.get(config.transcriptChannel);
-            if (!transcriptChannel) {
-                return interaction.reply({ content: '❌ قناة الـ Transcript غير موجودة أو البوت لا يملك صلاحية الوصول إليها.', ephemeral: true });
-            }
+            if (!transcriptChannel) return;
 
             const ticketData = await Ticket.findOne({ channelId: interaction.channel.id });
-            if (!ticketData) {
-                return interaction.reply({ content: '❌ لم يتم العثور على بيانات هذه التذكرة في قاعدة البيانات.', ephemeral: true });
-            }
+            if (!ticketData) return;
 
-            await interaction.deferReply({ ephemeral: true });
+            // ── Loading message ───────────────────────────────────────────────────────
+            const loadingContainer = new ContainerBuilder()
+                .setAccentColor(0x5865F2)
+                .addTextDisplayComponents((td) =>
+                    td.setContent('⏳ Transcript Saving...')
+                );
+
+            const loadingMessage = await interaction.channel.send({
+                components: [loadingContainer],
+                flags: MessageFlags.IsComponentsV2
+            });
 
             // ── Step 1: Fetch all messages ────────────────────────────────────────────
             const allMessages = [];
@@ -71,8 +76,41 @@ module.exports = {
                 .map(({ user, count }) => `> <@${user.id}> — **${count}** رسالة`)
                 .join('\n');
 
-            // ── Step 3: Generate HTML transcript ─────────────────────────────────────
-            const htmlAttachment = await createTranscript(interaction.channel, {
+            // ── Step 3: Polyfill V2 Components for Transcript ────────────────────────
+            allMessages.reverse(); // discord-html-transcripts expects oldest first
+            
+            for (const msg of allMessages) {
+                if (msg.flags && msg.flags.has && msg.flags.has(MessageFlags.IsComponentsV2)) {
+                    let textFound = [];
+                    for (const row of msg.components) {
+                        if (row.type === 17) { // Container
+                            for (const item of (row.components || [])) {
+                                if (item.type === 18 && item.content) { // TextDisplay
+                                    textFound.push(item.content);
+                                }
+                            }
+                        }
+                    }
+                    if (textFound.length > 0) {
+                        const fakeEmbed = {
+                            data: {
+                                color: 0x2b2d31,
+                                description: textFound.join('\n')
+                            },
+                            type: 'rich'
+                        };
+                        try {
+                            Object.defineProperty(msg, 'embeds', {
+                                get: () => [fakeEmbed],
+                                configurable: true
+                            });
+                        } catch(e) {}
+                    }
+                }
+            }
+
+            const { generateFromMessages } = require('discord-html-transcripts');
+            const htmlAttachment = await generateFromMessages(allMessages, interaction.channel, {
                 returnType: 'buffer',
                 filename: `transcript-${interaction.channel.name}.html`,
                 poweredBy: false,
@@ -109,16 +147,24 @@ module.exports = {
                 });
             } finally {
                 if (browser) await browser.close().catch(() => null);
-                fs.unlink(htmlPath, () => null); // clean up html temp file
+                fs.unlink(htmlPath, () => null);
             }
 
             // ── Step 5: Build the Discord message and send to transcript channel ──────
             const pdfBuffer = fs.readFileSync(pdfPath);
-            fs.unlink(pdfPath, () => null); // clean up pdf temp file
+            fs.unlink(pdfPath, () => null);
+
+            const pdfFilename  = `transcript-${interaction.channel.name}.pdf`;
+            const htmlFilename = `transcript-${interaction.channel.name}.html`;
 
             const pdfFile = new AttachmentBuilder(pdfBuffer, {
-                name: `transcript-${interaction.channel.name}.pdf`,
+                name: pdfFilename,
                 description: `PDF transcript for ticket ${interaction.channel.name}`
+            });
+
+            const htmlFile = new AttachmentBuilder(Buffer.from(htmlAttachment), {
+                name: htmlFilename,
+                description: `HTML transcript for ticket ${interaction.channel.name}`
             });
 
             const ticketNumber = ticketData.ticketNumber
@@ -126,35 +172,63 @@ module.exports = {
                 : 'N/A';
 
             const ownerMention = `<@${ticketData.userId}>`;
-            const closedBy = interaction.user;
+            const generatedBy = interaction.user;
+            const timestamp = Math.floor(Date.now() / 1000);
 
-            const summaryContent =
-                `📄 **Ticket Transcript**\n` +
-                `> **Ticket:** ${ticketNumber}\n` +
-                `> **Channel:** \`${interaction.channel.name}\`\n` +
-                `> **Category:** \`${ticketData.category || 'N/A'}\`\n` +
-                `> **Owner:** ${ownerMention}\n` +
-                `> **Generated By:** ${closedBy}\n` +
-                `> **Time:** <t:${Math.floor(Date.now() / 1000)}:f>\n\n` +
-                `👥 **المشاركون في التذكرة:**\n` +
-                (participantLines || '> لا يوجد مشاركون من المستخدمين.');
+            const transcriptContainer = new ContainerBuilder()
+                .setAccentColor(0x5865F2)
+                .addTextDisplayComponents((td) =>
+                    td.setContent(
+                        `### 📄 Ticket Transcript\n` +
+                        `> **Ticket:** \`${ticketNumber}\`\n` +
+                        `> **Channel:** \`${interaction.channel.name}\`\n` +
+                        `> **Category:** \`${ticketData.category || 'N/A'}\`\n` +
+                        `> **Owner:** ${ownerMention}\n` +
+                        `> **Generated By:** ${generatedBy}\n` +
+                        `> **Time:** <t:${timestamp}:f>`
+                    )
+                )
+                .addSeparatorComponents((sep) => sep)
+                .addTextDisplayComponents((td) =>
+                    td.setContent(
+                        `👥 **المشاركون في التذكرة:**\n` +
+                        (participantLines || '> لا يوجد مشاركون من المستخدمين.')
+                    )
+                )
+                .addSeparatorComponents((sep) => sep)
+                .addFileComponents((file) => file.setURL(`attachment://${pdfFilename}`))
+                .addFileComponents((file) => file.setURL(`attachment://${htmlFilename}`));
 
             await transcriptChannel.send({
-                content: summaryContent,
-                files: [pdfFile]
+                components: [transcriptContainer],
+                flags: MessageFlags.IsComponentsV2,
+                allowedMentions: { parse: [] },
+                files: [pdfFile, htmlFile]
             });
 
-            await interaction.editReply({
-                content: `✅ تم إنشاء وإرسال الـ Transcript بنجاح إلى ${transcriptChannel}!`
+            await loadingMessage.delete().catch(() => null);
+
+            const savedContainer = new ContainerBuilder()
+                .setAccentColor(0x5865F2)
+                .addTextDisplayComponents((td) =>
+                    td.setContent('✅ Transcript saved to ' + `<#${transcriptChannel.id}>`)
+                );
+
+            await interaction.channel.send({
+                components: [savedContainer],
+                flags: MessageFlags.IsComponentsV2
             });
+
+            // ── Step 6: Send log ───────────────────────────────────────────────────
+            await sendLog(interaction.guild, 'TRANSCRIPT', {
+                ticketNumber: ticketData.ticketNumber,
+                user: interaction.user,
+                channel: interaction.channel,
+                category: ticketData.category
+            }).catch(e => console.error('[Transcript] sendLog error:', e));
 
         } catch (error) {
             console.error('TranscriptButton error:', error);
-            const method = interaction.deferred ? 'editReply' : 'reply';
-            await interaction[method]({
-                content: `❌ حدث خطأ أثناء إنشاء الـ Transcript:\n\`\`\`${error.message}\`\`\``,
-                ephemeral: true
-            }).catch(() => null);
         }
     }
 };

@@ -1,7 +1,7 @@
-const { ChannelType, PermissionFlagsBits, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
+const { ChannelType, PermissionFlagsBits, ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder } = require('discord.js');
 const Ticket = require('../models/Ticket');
 const Counter = require('../models/Counter');
-const config = require('../config.json');
+const config = require('../config');
 const { sendLog } = require('./ticketLogger');
 
 async function handleTicketOpen(interaction) {
@@ -95,17 +95,33 @@ async function handleTicketOpen(interaction) {
             .map(id => `<@&${id}>`)
             .join(' ');
 
-        const welcomeMessage =
-            `مرحباً ${interaction.user} 👋 ${staffMentions}\n\n` +
-            `**شكراً لتواصلك معنا!**\n` +
-            `تم إنشاء تذكرتك بنجاح وفريق الدعم سيكون معك في أقرب وقت ممكن.\n\n` +
-            `**قبل أن نبدأ:**\n` +
-            `• اشرح مشكلتك بوضوح وتفصيل\n` +
-            `• أرفق أي صور أو معلومات إضافية قد تساعدنا\n` +
-            `• سنرد عليك في أسرع وقت ممكن\n\n` +
-            `── ── ── ── ── ── ── ──\n` +
-            `⏰ وقت الاستجابة المتوقع: 5-15 دقيقة\n` +
-            `📋 حالة التذكرة: 🟡 قيد الانتظار`;
+        // --- Welcome message using EmbedBuilder ---
+        const ticketEmbed = new EmbedBuilder()
+            .setTitle("🎫 مرحباً بك في نظام الدعم الفني")
+            .setDescription(
+                "**شكراً لتواصلك معنا!**\n\n" +
+                "تم إنشاء تذكرتك بنجاح وفريق الدعم سيكون معك في أقرب وقت ممكن.\n\n" +
+                "**قبل أن نبدأ:**\n" +
+                "• اشرح مشكلتك بوضوح وتفصيل\n" +
+                "• أرفق أي صور أو معلومات إضافية قد تساعدنا\n" +
+                "• سنرد عليك في أسرع وقت ممكن\n\n" +
+                "── ── ── ── ── ── ── ──"
+            )
+            .setThumbnail(interaction.guild.iconURL({ dynamic: true, size: 256 }))
+            .setColor("#543d31")
+            .addFields({
+                name: "📌 معلومات مهمة",
+                value:
+                    "• لإغلاق التذكرة: استخدم الزر بالأسفل\n" +
+                    "• التذكرة خاصة ولن يراها إلا فريق الدعم\n" +
+                    "• يرجى عدم إرسال رسائل مزعجة",
+                inline: false,
+            })
+            .setFooter({
+                text: `Study&Chill Support Team • نحن هنا من أجلك`,
+                iconURL: interaction.client.user.displayAvatarURL({ dynamic: true }),
+            })
+            .setTimestamp();
 
         const row = new ActionRowBuilder().addComponents(
             new ButtonBuilder()
@@ -118,7 +134,8 @@ async function handleTicketOpen(interaction) {
                 .setStyle(ButtonStyle.Danger),
         );
 
-        await channel.send({ content: welcomeMessage, components: [row] });
+        await channel.send({ content: `${interaction.user} ${staffMentions}`, embeds: [ticketEmbed], components: [row] });
+        // --- End welcome message ---
         // --- End welcome message ---
 
         await interaction.editReply({ content: `✅ تم فتح التذكرة بنجاح: <#${channel.id}>` });

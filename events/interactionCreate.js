@@ -1,4 +1,27 @@
-const { handleTicketOpen } = require('../utils/ticketCreator');
+const {
+    ModalBuilder,
+    ActionRowBuilder,
+    TextInputBuilder,
+    TextInputStyle
+} = require('discord.js');
+const { createTicketFromModal } = require('../utils/createTicketFromModal');
+
+// Maps panel button customIds → internal category keys
+const PANEL_CATEGORIES = {
+    ticket_help:             'help',
+    ticket_admin:            'admin',
+    ticket_orders:           'orders',
+    ticket_complaint:        'complaint',
+    ticket_staff_complaint:  'staff_complaint'
+};
+
+const CATEGORY_LABELS = {
+    help: 'المساعدة',
+    admin: 'التواصل',
+    orders: 'التوثيق',
+    complaint: 'الشكاوي',
+    staff_complaint: 'الشكاوي الادارية'
+};
 
 module.exports = {
     name: 'interactionCreate',
@@ -13,7 +36,21 @@ module.exports = {
             } catch (error) {
                 console.error(error);
                 const method = interaction.deferred ? 'editReply' : 'reply';
-                await interaction[method]({ content: 'There was an error executing this command!', ephemeral: true }).catch(() => null);
+                await interaction[method]({
+                    content: '❌ حدث خطأ أثناء تنفيذ الأمر.',
+                    ephemeral: true
+                }).catch(() => null);
+            }
+            return;
+        }
+
+        // ── Modal Submissions ───────────────────────────────────────────────────
+        if (interaction.isModalSubmit()) {
+            if (interaction.customId.startsWith('ticketform_')) {
+                const category    = interaction.customId.replace('ticketform_', '');
+                const subject     = interaction.fields.getTextInputValue('subject');
+                const description = interaction.fields.getTextInputValue('description');
+                await createTicketFromModal(interaction, category, subject, description);
             }
             return;
         }
@@ -22,26 +59,73 @@ module.exports = {
         if (interaction.isButton()) {
             const { customId } = interaction;
 
-            // ── Dynamic Component Buttons ────────────────────────────────────────
-            // Loads and executes components like ClaimTicketButton.js & CloseTicketButton.js
+            // 1. Registered component buttons (Claim, Close, Open, Transcript, Delete, Rating)
             const component = client.collection?.components?.buttons?.get(customId);
             if (component) {
                 try {
                     await component.execute(client, interaction);
                 } catch (error) {
-                    console.error('Error executing component:', error);
-                    const replyMethod = interaction.deferred ? 'editReply' : 'reply';
-                    await interaction[replyMethod]({ content: '❌ حدث خطأ أثناء تنفيذ هذا الزر!', ephemeral: true }).catch(() => null);
+                    console.error('Component error:', error);
+                    const method = interaction.deferred ? 'editReply' : 'reply';
+                    await interaction[method]({
+                        content: '❌ حدث خطأ أثناء تنفيذ هذا الزر!',
+                        ephemeral: true
+                    }).catch(() => null);
                 }
                 return;
             }
 
-            // ── Open Ticket ──────────────────────────────────────────────────────
-            // If the button customId wasn't handled by components above but starts with ticket_
-            if (customId.startsWith('ticket_')) {
-                await handleTicketOpen(interaction);
+            // 2. Ticket panel buttons → show intake form modal
+            const category = PANEL_CATEGORIES[customId];
+            if (category && category != "help" && category != "orders") {
+                // show modal for all categories except "help" and "orders" which create tickets directly without extra info
+                try {
+                    const modal = new ModalBuilder()
+                        .setCustomId(`ticketform_${category}`)
+                        .setTitle(`🎫 فتح تذكرة — ${CATEGORY_LABELS[category]}`)
+                        .addComponents(
+                            new ActionRowBuilder().addComponents(
+                                new TextInputBuilder()
+                                    .setCustomId('subject')
+                                    .setLabel('الموضوع')
+                                    .setStyle(TextInputStyle.Short)
+                                    .setPlaceholder('مثال: مشكلة في الدخول،عرض اقتراح...')
+                                    .setRequired(true)
+                                    .setMaxLength(100)
+                            ),
+                            new ActionRowBuilder().addComponents(
+                                new TextInputBuilder()
+                                    .setCustomId('description')
+                                    .setLabel('اشرح طلبك أو مشكلتك')
+                                    .setStyle(TextInputStyle.Paragraph)
+                                    .setPlaceholder('اكتب تفاصيل طلبك هنا...')
+                                    .setRequired(true)
+                                    .setMaxLength(1000)
+                            )
+                        );
+                    await interaction.showModal(modal);
+                } catch (error) {
+                    console.error('Modal show error:', error);
+                    await interaction.reply({
+                        content: '❌ حدث خطأ أثناء فتح النموذج.',
+                        ephemeral: true
+                    }).catch(() => null);
+                }
+                return;
+            }
+            else {
+                // skip modal for "help" and "orders" categories and create ticket directly with minimal info
+                try {
+                    await createTicketFromModal(interaction, category, null, null);
+                } catch (error) {
+                    console.error('Ticket creation error:', error);
+                    await interaction.reply({
+                        content: '❌ حدث خطأ أثناء فتح التذكرة.',
+                        ephemeral: true
+                    }).catch(() => null);
+                }
                 return;
             }
         }
-    },
+    }
 };
