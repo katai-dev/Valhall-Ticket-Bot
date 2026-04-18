@@ -83,6 +83,24 @@ class PointsManager {
             throw err;
         }
     }
+
+    /**
+     * 🏅 Get the user's leaderboard rank based on points
+     * @param {string} userId
+     * @returns {Promise<number|string>} The numeric rank or 'N/A'
+     */
+    async getUserRank(userId) {
+        try {
+            const user = await points.findOne({ userId });
+            if (!user) return 'N/A';
+            
+            const higherPointsCount = await points.countDocuments({ points: { $gt: user.points } });
+            return higherPointsCount + 1;
+        } catch (err) {
+            console.error("❌ Error getting user rank:", err);
+            return 'N/A';
+        }
+    }
 }
 
 module.exports = new PointsManager();

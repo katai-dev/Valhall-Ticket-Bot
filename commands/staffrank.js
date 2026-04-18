@@ -29,7 +29,8 @@ module.exports = {
 
             await interaction.reply({ 
                 components: [container],
-                flags: MessageFlags.IsComponentsV2 
+                flags: MessageFlags.IsComponentsV2,
+                allowedMentions: { parse: [] }
             });
         } catch (error) {
             console.error(error);

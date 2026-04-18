@@ -7,14 +7,12 @@ module.exports = {
 
     execute: async (interaction) => {
         try {
-            const reply = await interaction.reply({
-                content: "Calculating latency...",
+            await interaction.deferReply({
                 ephemeral: true,
-                fetchReply: true,
                 flags: MessageFlags.IsComponentsV2
             });
 
-            const latency = reply.createdTimestamp - interaction.createdTimestamp;
+            const latency = Date.now() - interaction.createdTimestamp;
             const apiLatency = interaction.client.ws.ping >= 0 ? `${Math.round(interaction.client.ws.ping)}ms` : "N/A";
 
             const container = new ContainerBuilder()
@@ -26,7 +24,6 @@ module.exports = {
                 ));
 
             return interaction.editReply({ 
-                content: null,
                 components: [container],
                 flags: MessageFlags.IsComponentsV2
             });
