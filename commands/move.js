@@ -13,11 +13,11 @@ module.exports = {
                 .setDescription('Target category')
                 .setRequired(true)
                 .addChoices(
-                    { name: '❓ مساعدة',       value: 'help' },
-                    { name: '👑 الإدارة',      value: 'admin' },
-                    { name: '✅ Verify',        value: 'orders' },
-                    { name: '📧 شكوى',         value: 'complaint' },
-                    { name: '🛡️ شكوى إداري',  value: 'staff_complaint' }
+                    { name: '📖 الشرح', value: 'guide' },
+                    { name: '💬 التواصل', value: 'contact' },
+                    { name: '✅ التوثيق', value: 'verify' },
+                    { name: '📧 شكوى', value: 'complaint' },
+                    { name: '🛡️ شكوى إداري', value: 'staffComplaint' }
                 )
         ),
     async execute(interaction) {
@@ -39,8 +39,26 @@ module.exports = {
             return interaction.reply({ content: '⚠️ التذكرة موجودة بالفعل في هذا القسم.', ephemeral: true });
         }
 
+        const oldCategory = ticket.category;
+        const oldRoleId = config.categoryRoles?.[oldCategory];
+        const newRoleId = config.categoryRoles?.[targetCategory];
+
         await interaction.channel.setParent(targetCategoryId, { lockPermissions: false }).catch(() => null);
         await Ticket.updateOne({ channelId: interaction.channel.id }, { category: targetCategory });
+
+        // Remove old category role permissions
+        if (oldRoleId && oldRoleId !== 'ROLE_ID_HERE' && oldRoleId !== newRoleId) {
+            await interaction.channel.permissionOverwrites.delete(oldRoleId).catch(() => null);
+        }
+
+        // Add new category role permissions
+        if (newRoleId && newRoleId !== 'ROLE_ID_HERE') {
+            await interaction.channel.permissionOverwrites.edit(newRoleId, {
+                ViewChannel: true,
+                SendMessages: true,
+                ReadMessageHistory: true
+            }).catch(() => null);
+        }
 
         await interaction.reply({
             content: `📦 تم نقل التذكرة إلى قسم \`${targetCategory}\` بواسطة ${interaction.user}.`

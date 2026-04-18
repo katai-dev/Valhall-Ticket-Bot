@@ -29,6 +29,8 @@ module.exports = {
             try {
         const accent = 0x2b2d31; // Neutral color for manual deletions
 
+        const executorString = ticketData.deletedBy ? `<@${ticketData.deletedBy}>` : 'Manual Discord Deletion (Admin)';
+
         const logCard = new ContainerBuilder()
             .setAccentColor(accent)
             .addTextDisplayComponents((td) =>
@@ -37,7 +39,7 @@ module.exports = {
                     `> **Ticket:** ${ticketData.ticketNumber ? formatTicketNumber(ticketData.ticketNumber) : 'N/A'}\n` +
                     `> **Category:** \`${ticketData.category || 'N/A'}\`\n` +
                     `> **Action:** \`DELETE\`\n` +
-                    `> **By:** Manual Discord Deletion (Admin)\n` +
+                    `> **By:** ${executorString}\n` +
                     `> **Owner:** <@${ticketData.userId}>\n` +
                     `> **Time:** <t:${Math.floor(Date.now() / 1000)}:f>`
                 )

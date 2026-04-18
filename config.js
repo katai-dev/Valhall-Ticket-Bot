@@ -2,13 +2,23 @@ require('dotenv').config();
 
 module.exports = {
   categories: {
-    help: process.env.CATEGORY_HELP,
-    admin: process.env.CATEGORY_ADMIN,
-    orders: process.env.CATEGORY_ORDERS,
-    complaint: process.env.CATEGORY_COMPLAINT,
-    staff_complaint: process.env.CATEGORY_STAFF_COMPLAINT,
-    closed: process.env.CATEGORY_CLOSED
+    guide:          process.env.CATEGORY_GUIDE,
+    contact:        process.env.CATEGORY_CONTACT,
+    verify:         process.env.CATEGORY_VERIFY,
+    complaint:      process.env.CATEGORY_COMPLAINT,
+    staffComplaint: process.env.CATEGORY_STAFF_COMPLAINT,
+    closed:         process.env.CATEGORY_CLOSED
   },
+  // Per-category roles: each category pings and grants access to its own role
+  categoryRoles: {
+    guide:          process.env.ROLE_GUIDE,
+    contact:        process.env.ROLE_CONTACT,
+    verify:         process.env.ROLE_VERIFY,
+    complaint:      process.env.ROLE_COMPLAINT,
+    staffComplaint: process.env.ROLE_STAFF_COMPLAINT,
+  },
+  // ticketsManager: sees ALL tickets, no ping
+  ticketsManagerRole: process.env.ROLE_TICKETS_MANAGER,
   staffRoles: process.env.STAFF_ROLES ? process.env.STAFF_ROLES.split(',') : [],
   logChannel: process.env.LOG_CHANNEL,
   transcriptChannel: process.env.TRANSCRIPT_CHANNEL,
@@ -20,3 +30,4 @@ module.exports = {
   token: process.env.DISCORD_TOKEN,
   mongoUri: process.env.MONGO_URI
 };
+

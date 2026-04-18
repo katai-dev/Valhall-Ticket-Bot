@@ -36,6 +36,8 @@ module.exports = {
             // Wait 3 seconds so the message is visible, then delete the channel.
             // The channelDelete.js event will fire automatically and clean up MongoDB.
             setTimeout(async () => {
+                const Ticket = require('../../models/Ticket');
+                await Ticket.updateOne({ channelId: interaction.channel.id }, { $set: { deletedBy: interaction.user.id } });
                 await interaction.channel.delete(`Ticket deleted by ${interaction.user.tag}`).catch(console.error);
             }, 3000);
 

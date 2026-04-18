@@ -23,15 +23,15 @@ module.exports = {
             )
             .addSectionComponents((section) => section
                 .addTextDisplayComponents((td) => td.setContent('<:Help:1492959176719335638> **Help & Guides** - مساعدة وشرح'))
-                .setButtonAccessory((button) => button.setCustomId('ticket_help').setLabel('مساعدة').setStyle(ButtonStyle.Primary))
+                .setButtonAccessory((button) => button.setCustomId('ticket_guide').setLabel('مساعدة').setStyle(ButtonStyle.Primary))
             )
             .addSectionComponents((section) => section
                 .addTextDisplayComponents((td) => td.setContent('<:Contact:1492959175427231906> **Contact Staff** - تواصل مع الادارة'))
-                .setButtonAccessory((button) => button.setCustomId('ticket_admin').setLabel('تواصل').setStyle(ButtonStyle.Success))
+                .setButtonAccessory((button) => button.setCustomId('ticket_contact').setLabel('تواصل').setStyle(ButtonStyle.Success))
             )
             .addSectionComponents((section) => section
                 .addTextDisplayComponents((td) => td.setContent('<:verify:1492959180292624587> **Verify Girls** - توثيق الطالبات'))
-                .setButtonAccessory((button) => button.setCustomId('ticket_orders').setLabel('Verify').setStyle(ButtonStyle.Secondary))
+                .setButtonAccessory((button) => button.setCustomId('ticket_verify').setLabel('Verify').setStyle(ButtonStyle.Secondary))
             )
             .addSectionComponents((section) => section
                 .addTextDisplayComponents((td) => td.setContent('<:Complaint:1492959174219272212> **Complaint** - شكوي'))

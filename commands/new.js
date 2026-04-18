@@ -16,11 +16,11 @@ const { sendLog } = require('../utils/ticketLogger');
 const ALLOWED_ROLES = config.staffRoles || [];
 
 const CATEGORY_LABELS = {
-    help: 'المساعدة',
-    admin: 'التواصل',
-    orders: 'التوثيق',
+    guide: 'الشرح',
+    contact: 'التواصل',
+    verify: 'التوثيق',
     complaint: 'الشكاوي',
-    staff_complaint: 'الشكاوي الادارية'
+    staffComplaint: 'الشكاوي الادارية'
 };
 
 module.exports = {
@@ -32,11 +32,11 @@ module.exports = {
                 .setDescription('Ticket category')
                 .setRequired(true)
                 .addChoices(
-                    { name: '❓ مساعدة', value: 'help' },
-                    { name: '👑 الإدارة', value: 'admin' },
-                    { name: '✅ Verify', value: 'orders' },
+                    { name: '📖 الشرح', value: 'guide' },
+                    { name: '💬 التواصل', value: 'contact' },
+                    { name: '✅ التوثيق', value: 'verify' },
                     { name: '📧 شكوى', value: 'complaint' },
-                    { name: '🛡️ شكوى إداري', value: 'staff_complaint' }
+                    { name: '🛡️ شكوى إداري', value: 'staffComplaint' }
                 )
         )
         .addUserOption(opt =>
@@ -83,6 +83,23 @@ module.exports = {
                 ]
             });
 
+            // Per-category role: access + ping
+            const categoryRoleId = config.categoryRoles?.[categoryType];
+            if (categoryRoleId && categoryRoleId !== 'ROLE_ID_HERE') {
+                await channel.permissionOverwrites.edit(categoryRoleId, {
+                    ViewChannel: true, SendMessages: true, ReadMessageHistory: true
+                }).catch(() => null);
+            }
+
+            // Tickets Manager: access, no ping
+            const managerRoleId = config.ticketsManagerRole;
+            if (managerRoleId && managerRoleId !== 'ROLE_ID_HERE') {
+                await channel.permissionOverwrites.edit(managerRoleId, {
+                    ViewChannel: true, SendMessages: true, ReadMessageHistory: true
+                }).catch(() => null);
+            }
+
+            // Staff roles: access, no ping
             for (const roleId of ALLOWED_ROLES) {
                 if (roleId && roleId !== 'ROLE_ID_HERE') {
                     await channel.permissionOverwrites.edit(roleId, {
@@ -91,6 +108,8 @@ module.exports = {
                 }
             }
 
+            const pingMention = (categoryRoleId && categoryRoleId !== 'ROLE_ID_HERE')
+                ? `<@&${categoryRoleId}>` : '';
             await Ticket.create({
                 ticketNumber: globalNumber,
                 userId: targetUser.id,
@@ -126,7 +145,7 @@ module.exports = {
                         `**القسم:** ${categoryLabel}\n\n` +
                         `**الموضوع:** ${subject}\n\n` +
                         `> **الرجاء الانتظار وعدم عمل منشن للإدارة، شكراً لصبرك.**\n` +
-                        `> ${staffMentions}`
+                        (pingMention ? `> ${pingMention}` : '')
                     )
                 );
 
@@ -146,12 +165,19 @@ module.exports = {
                 components: [welcomeCard],
                 allowedMentions: {
                     users: [targetUser.id],
-                    roles: ALLOWED_ROLES.filter(id => id && id !== 'ROLE_ID_HERE')
+                    roles: (categoryRoleId && categoryRoleId !== 'ROLE_ID_HERE') ? [categoryRoleId] : []
                 },
                 flags: MessageFlags.IsComponentsV2
             });
 
             await interaction.editReply({ content: `✅ تم فتح التذكرة لـ ${targetUser}: <#${channel.id}>` });
+
+            // Send DM
+            try {
+                await targetUser.send(`👋 مرحباً!\n✅ تم فتح تذكرة لك بواسطة الفريق في قسم **${categoryLabel}**.\nرابط التذكرة: <#${channel.id}>`);
+            } catch (dmError) {
+                // Ignore DM error
+            }
 
         } catch (e) {
             console.error('/new error:', e);

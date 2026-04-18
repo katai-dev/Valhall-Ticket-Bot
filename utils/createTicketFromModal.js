@@ -15,19 +15,21 @@ const config = require('../config');
 const { sendLog } = require('./ticketLogger');
 
 const CATEGORY_LABELS = {
-    help: 'المساعدة',
-    admin: 'التواصل',
-    orders: 'التوثيق',
+    guide: 'الشرح',
+    contact: 'التواصل',
+    verify: 'التوثيق',
     complaint: 'الشكاوي',
-    staff_complaint: 'الشكاوي الادارية'
+    staffComplaint: 'الشكاوي الادارية'
 };
 
 /**
- * Creates a ticket after the user submits the intake modal.
- * interaction = ModalSubmitInteraction
+ * Creates a ticket after the user submits the intake modal (or directly for no-modal categories).
+ * - categoryRoles[category]: gets ViewChannel access + mentioned on open
+ * - ticketsManagerRole: gets ViewChannel access, NOT mentioned
+ * - staffRoles: staff who can claim/close (ViewChannel access, NOT mentioned)
  */
 async function createTicketFromModal(interaction, categoryType, subject, description) {
-    await interaction.deferReply({ ephemeral: true });
+    await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 
     // Block duplicate open ticket in same category
     const existing = await Ticket.findOne({
@@ -51,24 +53,49 @@ async function createTicketFromModal(interaction, categoryType, subject, descrip
         const globalNumber = await Counter.nextCount('global');
         const ticketName = `ticket-${categoryCount}`;
 
+        // ── Build permission overwrites ────────────────────────────────────────
+        const permOverwrites = [
+            // Deny everyone by default
+            { id: interaction.guild.id, deny: [PermissionFlagsBits.ViewChannel] },
+            // Allow the ticket creator
+            {
+                id: interaction.user.id,
+                allow: [
+                    PermissionFlagsBits.ViewChannel,
+                    PermissionFlagsBits.SendMessages,
+                    PermissionFlagsBits.ReadMessageHistory
+                ]
+            }
+        ];
+
         const channel = await interaction.guild.channels.create({
             name: ticketName,
             type: ChannelType.GuildText,
             parent: parentId,
-            permissionOverwrites: [
-                { id: interaction.guild.id, deny: [PermissionFlagsBits.ViewChannel] },
-                {
-                    id: interaction.user.id,
-                    allow: [
-                        PermissionFlagsBits.ViewChannel,
-                        PermissionFlagsBits.SendMessages,
-                        PermissionFlagsBits.ReadMessageHistory
-                    ]
-                }
-            ]
+            permissionOverwrites: permOverwrites
         });
 
-        // Give staff roles access
+        // Category-specific role: access + will be pinged
+        const categoryRoleId = config.categoryRoles?.[categoryType];
+        if (categoryRoleId && categoryRoleId !== 'ROLE_ID_HERE') {
+            await channel.permissionOverwrites.edit(categoryRoleId, {
+                ViewChannel: true,
+                SendMessages: true,
+                ReadMessageHistory: true
+            }).catch(() => null);
+        }
+
+        // Tickets Manager role: access only, no ping
+        const managerRoleId = config.ticketsManagerRole;
+        if (managerRoleId && managerRoleId !== 'ROLE_ID_HERE') {
+            await channel.permissionOverwrites.edit(managerRoleId, {
+                ViewChannel: true,
+                SendMessages: true,
+                ReadMessageHistory: true
+            }).catch(() => null);
+        }
+
+        // General staff roles: access only, no ping
         for (const roleId of (config.staffRoles || [])) {
             if (roleId && roleId !== 'ROLE_ID_HERE') {
                 await channel.permissionOverwrites.edit(roleId, {
@@ -90,7 +117,7 @@ async function createTicketFromModal(interaction, categoryType, subject, descrip
             status: 'open'
         });
 
-        // Log: OPEN
+        // Log
         await sendLog(interaction.guild, 'OPEN', {
             ticketNumber: globalNumber,
             user: interaction.user,
@@ -98,57 +125,62 @@ async function createTicketFromModal(interaction, categoryType, subject, descrip
             category: categoryType
         });
 
-        // ── Welcome V2 Container ─────────────────────────────────────
-        const staffMentions = (config.staffRoles || [])
-            .filter(id => id && id !== 'ROLE_ID_HERE')
-            .map(id => `<@&${id}>`)
-            .join(' ');
+        // ── Welcome message ────────────────────────────────────────────────────
+        // Only the category role is mentioned — manager & staff roles are NOT
+        const pingMention = (categoryRoleId && categoryRoleId !== 'ROLE_ID_HERE')
+            ? `<@&${categoryRoleId}>`
+            : '';
 
         const ticketNum = `#${String(globalNumber).padStart(4, '0')}`;
         const categoryLabel = CATEGORY_LABELS[categoryType] || categoryType;
 
-        const buildTicketWelcomeContainer = ({ claimDisabled = false } = {}) => {
-            const container = new ContainerBuilder()
-                .setAccentColor(0x2b2d31)
-                .addTextDisplayComponents(text => text.setContent(
-                    `## 🎫 مرحباً بك في التذكرة ${ticketNum}\n` +
-                    `مرحباً ${interaction.user} 👋 — **شكراً لتواصلك معنا!**\n` +
-                    `فريق الدعم سيكون معك في أقرب وقت ممكن.\n\n` +
-                    `**القسم:** ${categoryLabel}\n` +
-                    (subject ? `**الموضوع:** ${subject}\n\n` : '') +
-                    (description ? `**التفاصيل:** ${description}\n\n` : '') +
-                    `> **الرجاء الانتظار وعدم عمل منشن للإدارة، شكراً لصبرك.**\n` +
-                    `> ${staffMentions}`
-                ));
-
-
-            container.addActionRowComponents(row => row.addComponents(
-                new ButtonBuilder()
-                    .setCustomId('staffButton')
-                    .setLabel('Claim')
-                    .setStyle(ButtonStyle.Success)
-                    .setDisabled(claimDisabled),
-                new ButtonBuilder()
-                    .setCustomId('ticket_close')
-                    .setLabel('Close')
-                    .setStyle(ButtonStyle.Danger)
+        const container = new ContainerBuilder()
+            .setAccentColor(0x2b2d31)
+            .addTextDisplayComponents(text => text.setContent(
+                `## 🎫 مرحباً بك في التذكرة ${ticketNum}\n` +
+                `مرحباً ${interaction.user} 👋 — **شكراً لتواصلك معنا!**\n` +
+                `فريق الدعم سيكون معك في أقرب وقت ممكن.\n\n` +
+                `**القسم:** ${categoryLabel}\n` +
+                (subject ? `**الموضوع:** ${subject}\n\n` : '') +
+                (description ? `**التفاصيل:** ${description}\n\n` : '') +
+                `> **الرجاء الانتظار وعدم عمل منشن للإدارة، شكراً لصبرك.**\n` +
+                (pingMention ? `> ${pingMention}` : '')
             ));
 
-            return container;
-        };
+        container.addActionRowComponents(row => row.addComponents(
+            new ButtonBuilder()
+                .setCustomId('staffButton')
+                .setLabel('Claim')
+                .setStyle(ButtonStyle.Success)
+                .setDisabled(false),
+            new ButtonBuilder()
+                .setCustomId('ticket_close')
+                .setLabel('Close')
+                .setStyle(ButtonStyle.Danger)
+        ));
 
-        const welcomeContainer = buildTicketWelcomeContainer({ claimDisabled: false });
+        // allowedMentions: only ping the category role
+        const allowedRoles = (categoryRoleId && categoryRoleId !== 'ROLE_ID_HERE')
+            ? [categoryRoleId]
+            : [];
 
         await channel.send({
-            components: [welcomeContainer],
+            components: [container],
             allowedMentions: {
                 users: [interaction.user.id],
-                roles: config.staffRoles.filter(id => id && id !== 'ROLE_ID_HERE')
+                roles: allowedRoles
             },
             flags: MessageFlags.IsComponentsV2
         });
 
         await interaction.editReply({ content: `✅ تم انشاء التذكرة بنجاح! انتقل إليها من هنا: <#${channel.id}>` });
+
+        // Send DM
+        try {
+            await interaction.user.send(`👋 مرحباً!\n✅ تم فتح تذكرتك بنجاح في قسم **${categoryLabel}**.\nرابط التذكرة: <#${channel.id}>`);
+        } catch (dmError) {
+            // Ignore DM error
+        }
 
     } catch (error) {
         console.error('createTicketFromModal error:', error);

@@ -8,19 +8,19 @@ const { createTicketFromModal } = require('../utils/createTicketFromModal');
 
 // Maps panel button customIds → internal category keys
 const PANEL_CATEGORIES = {
-    ticket_help:             'help',
-    ticket_admin:            'admin',
-    ticket_orders:           'orders',
-    ticket_complaint:        'complaint',
-    ticket_staff_complaint:  'staff_complaint'
+    ticket_guide: 'guide',
+    ticket_contact: 'contact',
+    ticket_verify: 'verify',
+    ticket_complaint: 'complaint',
+    ticket_staff_complaint: 'staffComplaint'
 };
 
 const CATEGORY_LABELS = {
-    help: 'المساعدة',
-    admin: 'التواصل',
-    orders: 'التوثيق',
+    guide: 'الشرح',
+    contact: 'التواصل',
+    verify: 'التوثيق',
     complaint: 'الشكاوي',
-    staff_complaint: 'الشكاوي الادارية'
+    staffComplaint: 'الشكاوي الادارية'
 };
 
 module.exports = {
@@ -47,8 +47,8 @@ module.exports = {
         // ── Modal Submissions ───────────────────────────────────────────────────
         if (interaction.isModalSubmit()) {
             if (interaction.customId.startsWith('ticketform_')) {
-                const category    = interaction.customId.replace('ticketform_', '');
-                const subject     = interaction.fields.getTextInputValue('subject');
+                const category = interaction.customId.replace('ticketform_', '');
+                const subject = interaction.fields.getTextInputValue('subject');
                 const description = interaction.fields.getTextInputValue('description');
                 await createTicketFromModal(interaction, category, subject, description);
             }
@@ -77,8 +77,8 @@ module.exports = {
 
             // 2. Ticket panel buttons → show intake form modal
             const category = PANEL_CATEGORIES[customId];
-            if (category && category != "help" && category != "orders") {
-                // show modal for all categories except "help" and "orders" which create tickets directly without extra info
+            if (category == 'contact' || category == 'complaint' || category == 'staffComplaint') {
+                // show modal for all categories except "guide" and "verify" which create tickets directly without extra info
                 try {
                     const modal = new ModalBuilder()
                         .setCustomId(`ticketform_${category}`)
@@ -112,20 +112,21 @@ module.exports = {
                     }).catch(() => null);
                 }
                 return;
-            }
-            else {
-                // skip modal for "help" and "orders" categories and create ticket directly with minimal info
+            } else if (category) {
+                // skip modal for "guide" and "verify" — create ticket directly with minimal info
                 try {
                     await createTicketFromModal(interaction, category, null, null);
                 } catch (error) {
-                    console.error('Ticket creation error:', error);
-                    await interaction.reply({
+                    console.error('Ticket creation error (no-modal):', error);
+                    const method = interaction.deferred || interaction.replied ? 'editReply' : 'reply';
+                    await interaction[method]({
                         content: '❌ حدث خطأ أثناء فتح التذكرة.',
                         ephemeral: true
                     }).catch(() => null);
                 }
                 return;
             }
+            // Unknown button customId — not a panel button, ignore silently
         }
     }
 };

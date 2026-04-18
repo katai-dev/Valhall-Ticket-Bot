@@ -2,6 +2,7 @@ const { ContainerBuilder, ButtonStyle, MessageFlags, ActionRowBuilder, ButtonBui
 const Ticket = require('../models/Ticket');
 const config = require('../config');
 const { sendLog } = require('../utils/ticketLogger');
+const { safeRename } = require('../utils/safeRename');
 
 /**
  * Auto-closes tickets that have had no activity for `config.autoCloseHours` hours.
@@ -38,20 +39,18 @@ async function runAutoClose(client) {
                 ViewChannel: null, SendMessages: null, ReadMessageHistory: null
             }).catch(() => null);
 
+            // Move to Closed Category (separate from rename to avoid name rate limit)
+            if (config.categories.closed && config.categories.closed !== 'CATEGORY_ID_HERE') {
+                await channel.edit({
+                    parent: config.categories.closed,
+                    lockPermissions: false
+                }).catch(() => null);
+            }
+
+            // Rename Channel (skip if rate-limited)
             const numPart = channel.name.replace(/^(claimed-by-[^0-9]*|ticket-)/, '');
             const newName = `closed-${numPart}`;
-            try {
-                if (config.categories.closed && config.categories.closed !== 'CATEGORY_ID_HERE') {
-                    await channel.edit({
-                        name: newName,
-                        parent: config.categories.closed
-                    }).catch(() => null);
-                } else {
-                    await channel.setName(newName).catch(() => null);
-                }
-            } catch (e) {
-                console.error('[AutoClose] move error:', e);
-            }
+            safeRename(channel, newName);
 
             await Ticket.updateOne(
                 { channelId: channel.id },

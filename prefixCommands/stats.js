@@ -21,11 +21,11 @@ module.exports = {
                 Ticket.countDocuments({}),
                 Ticket.countDocuments({ status: 'open' }),
                 Ticket.countDocuments({ status: 'closed' }),
-                Ticket.countDocuments({ category: 'help' }),
-                Ticket.countDocuments({ category: 'admin' }),
-                Ticket.countDocuments({ category: 'orders' }),
+                Ticket.countDocuments({ category: 'guide' }),
+                Ticket.countDocuments({ category: 'contact' }),
+                Ticket.countDocuments({ category: 'verify' }),
                 Ticket.countDocuments({ category: 'complaint' }),
-                Ticket.countDocuments({ category: 'staff_complaint' })
+                Ticket.countDocuments({ category: 'staffComplaint' })
             ]);
 
             const topStaff = await Ticket.aggregate([
@@ -55,9 +55,9 @@ module.exports = {
                 .addSeparatorComponents(sep => sep)
                 .addTextDisplayComponents(text => text.setContent(
                     `**حسب القسم**\n` +
-                    `> ❓ مساعدة: **${helpCount}**\n` +
-                    `> 👑 الإدارة: **${adminCount}**\n` +
-                    `> ✅ Verify: **${ordersCount}**\n` +
+                    `> 📖 الشرح: **${helpCount}**\n` +
+                    `> 💬 التواصل: **${adminCount}**\n` +
+                    `> ✅ التوثيق: **${ordersCount}**\n` +
                     `> 📧 شكوى: **${complaintCount}**\n` +
                     `> 🛡️ شكوى إداري: **${staffComplaintCount}**`
                 ))
@@ -69,7 +69,8 @@ module.exports = {
             await botMessage.edit({
                 content: null,
                 components: [statsContainer],
-                flags: MessageFlags.IsComponentsV2
+                flags: MessageFlags.IsComponentsV2,
+                allowedMentions: { parse: [] }
             });
         } catch (error) {
             console.error(error);

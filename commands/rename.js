@@ -23,7 +23,13 @@ module.exports = {
         const safeName = rawName.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff-]/g, '-').slice(0, 90);
 
         const oldName = interaction.channel.name;
-        await interaction.channel.setName(safeName).catch(() => null);
+        
+        const { safeRename } = require('../utils/safeRename');
+        const result = await safeRename(interaction.channel, safeName);
+        
+        if (result && !result.success) {
+            return interaction.reply({ content: `⏳ لا يمكن إعادة تسمية القناة الآن لتقييد ديسكورد (Rate Limit)، يرجى المحاولة بعد: **${result.timeoutStr}**`, ephemeral: true });
+        }
 
         await interaction.reply({ content: `✏️ تم إعادة تسمية القناة من \`${oldName}\` إلى \`${safeName}\`.` });
     }

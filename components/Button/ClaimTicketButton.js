@@ -7,6 +7,7 @@ const {
 const PointsManager = require("../../database/Functions/PointsManager");
 const config = require("../../config");
 const Ticket = require("../../models/Ticket");
+const { safeRename } = require('../../utils/safeRename');
 
 // In-memory lock map per message to prevent race conditions during claim
 const claimLocks = new Map();
@@ -99,9 +100,9 @@ module.exports = {
                 { claimedBy: user.id }
             );
 
-            // 6. Channel Rename (Fire and forget to avoid Rate Limit hanging)
+            // 6. Channel Rename (skip if rate-limited)
             const safeUsername = user.username.toLowerCase().replace(/[^a-z0-9]/g, "-");
-            channel.setName(`claimed-by-${safeUsername}`).catch(() => null);
+            safeRename(channel, `claimed-by-${safeUsername}`);
 
             // 7. Success Message (V2 Container)
             const successCard = new ContainerBuilder()

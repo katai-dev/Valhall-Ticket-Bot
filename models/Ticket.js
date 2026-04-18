@@ -10,7 +10,8 @@ const ticketSchema = new mongoose.Schema({
     claimedBy:    { type: String, default: null },      // userId of staff who claimed
     status:       { type: String, enum: ['open', 'closed'], default: 'open' },
     createdAt:    { type: Date, default: Date.now },
-    closedAt:     { type: Date }
+    closedAt:     { type: Date },
+    deletedBy:    { type: String, default: null }
 });
 
 module.exports = mongoose.model('Ticket', ticketSchema);

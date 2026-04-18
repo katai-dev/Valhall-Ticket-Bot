@@ -18,13 +18,14 @@ async function sendLog(guild, action, { ticketNumber, user, channel, category })
         return;
     }
 
-    const emoji = action === 'OPEN' ? '🟢' : action === 'CLOSE' ? '🔴' : action === 'TRANSCRIPT' ? '📋' : '⚫';
+    const emoji = action === 'OPEN' ? '🟢' : action === 'CLOSE' ? '🔴' : action === 'TRANSCRIPT' ? '📋' : action === 'DELETE' ? '🗑️' : '⚫';
     try {
         const accent =
             action === 'OPEN' ? 0x2ecc71 :
                 action === 'CLOSE' ? 0xe74c3c :
                     action === 'TRANSCRIPT' ? 0x5865F2 :
-                        0x2b2d31;
+                        action === 'DELETE' ? 0xe74c3c :
+                            0x2b2d31;
 
         const logCard = new ContainerBuilder()
             .setAccentColor(accent)
