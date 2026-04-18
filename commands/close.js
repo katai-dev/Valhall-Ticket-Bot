@@ -17,7 +17,7 @@ const ALLOWED_ROLES = config.staffRoles || [];
 module.exports = {
     data: new SlashCommandBuilder()
         .setName('close')
-        .setDescription('Close (archive) the current ticket')
+        .setDescription('Close the current ticket')
         .addStringOption(opt =>
             opt.setName('reason')
                 .setDescription('Reason for closing (optional)')
@@ -29,7 +29,7 @@ module.exports = {
         if (!isStaff) return interaction.reply({ content: '⛔ فقط الفريق يمكنهم إغلاق التذاكر.', ephemeral: true });
 
         const ticketData = await Ticket.findOne({ channelId: interaction.channel.id, status: 'open' });
-        if (!ticketData) return interaction.reply({ content: '❌ هذه التذكرة مغلقة بالفعل أو غير مسجلة.', ephemeral: true });
+        if (!ticketData) return interaction.reply({ content: '❌ هذه التذكرة مغلقة بالفعل.', ephemeral: true });
 
         const { executeClose } = require('../utils/closeTicketLogic');
         const reason = interaction.options.getString('reason') || 'لا يوجد سبب محدد';

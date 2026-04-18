@@ -1,5 +1,6 @@
 const { SlashCommandBuilder, PermissionFlagsBits, ContainerBuilder, MessageFlags } = require('discord.js');
 const config = require('../config');
+const Ticket = require('../models/Ticket');
 
 const ALLOWED_ROLES = config.staffRoles || [];
 
@@ -13,8 +14,6 @@ module.exports = {
                 || interaction.member.permissions.has(PermissionFlagsBits.Administrator);
             if (!isStaff) return interaction.reply({ content: '⛔ فقط الفريق يمكنهم استخدام هذا الأمر.', ephemeral: true });
 
-            // Ensure this is a ticket (optional, but good practice since deletion is permanent)
-            const Ticket = require('../models/Ticket');
             const ticket = await Ticket.findOne({ channelId: interaction.channel.id });
             if (!ticket) return interaction.reply({ content: '❌ هذا الأمر يعمل فقط داخل قنوات التذاكر.', ephemeral: true });
 

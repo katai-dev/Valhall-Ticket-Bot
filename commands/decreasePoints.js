@@ -24,7 +24,7 @@ module.exports = {
             const points = await PointsManager.removePoints(userId, amount);
 
             const container = new ContainerBuilder()
-                .setAccentColor(0xe74c3c) // Red color emulator
+                .setAccentColor(0xe74c3c)
                 .addTextDisplayComponents(text => text.setContent(
                     `### ❌ تم خصم نقاط من الإداري\n` +
                     `**${targetUser.tag}** / <@${targetUser.id}>\n\n` +
