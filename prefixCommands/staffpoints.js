@@ -4,7 +4,7 @@ const pointsManager = require("../database/Functions/PointsManager");
 module.exports = {
     name: 'staffpoints',
     description: 'Displays the staff rank based on points.',
-    aliases: ['topstaff', 'ranks', 'sPoints'],
+    aliases: ['topstaff', 'ranks', 'spoints'],
     async execute(client, message, args) {
         try {
             const allUsers = await pointsManager.getTop();
