@@ -67,8 +67,8 @@ module.exports = {
         }
 
         try {
-            const categoryCount = await Counter.nextCount(categoryType);
-            const globalNumber = await Counter.nextCount('global');
+            const categoryCount = await Counter.nextCount(interaction.guild.id, categoryType);
+            const globalNumber = await Counter.nextCount(interaction.guild.id, 'global');
 
             const channel = await interaction.guild.channels.create({
                 name: `ticket-${categoryCount}`,

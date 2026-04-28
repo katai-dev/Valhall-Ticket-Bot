@@ -32,9 +32,9 @@ async function handleTicketOpen(interaction) {
 
     try {
         // Increment per-category counter (for channel name e.g. ticket-5)
-        const categoryCount = await Counter.nextCount(categoryType);
+        const categoryCount = await Counter.nextCount(interaction.guild.id, categoryType);
         // Increment global counter (for log display e.g. #0007)
-        const globalNumber = await Counter.nextCount('global');
+        const globalNumber = await Counter.nextCount(interaction.guild.id, 'global');
 
         const ticketName = `ticket-${categoryCount}`;
 

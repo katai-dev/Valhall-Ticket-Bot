@@ -1,18 +1,22 @@
 const mongoose = require('mongoose');
 
 const counterSchema = new mongoose.Schema({
-    category: { type: String, required: true, unique: true },
-    count: { type: Number, default: 0 }
+    guildId: { type: String, required: true, unique: true },
+    categories: {
+        type: Map,
+        of: Number,
+        default: {}
+    }
 });
 
 // Static helper: atomically increment and return the new count
-counterSchema.statics.nextCount = async function (category) {
+counterSchema.statics.nextCount = async function (guildId, category) {
     const doc = await this.findOneAndUpdate(
-        { category },
-        { $inc: { count: 1 } },
+        { guildId },
+        { $inc: { [`categories.${category}`]: 1 } },
         { new: true, upsert: true }
     );
-    return doc.count;
+    return doc.categories.get(category);
 };
 
 module.exports = mongoose.model('Counter', counterSchema);
