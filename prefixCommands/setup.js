@@ -11,6 +11,7 @@ module.exports = {
     aliases: ['Setup', 'ticketsetup'],
     async execute(client, message, args) {
         try {
+            const channel = message.channel;
             // Permission check: only administrators can run setup
             if (!message.member.permissions.has(PermissionFlagsBits.Administrator)) {
                 return message.reply({ content: '⛔ عذرًا، هذا الأمر مخصص للمسؤولين فقط.', ephemeral: true });
@@ -23,28 +24,28 @@ module.exports = {
                     textDisplay.setContent('### 🎫 **Support Center - مركز الدعم**')
                 )
                 .addSectionComponents((section) => section
-                    .addTextDisplayComponents((td) => td.setContent('<:Help:1492959176719335638> **Help & Guides** - مساعدة وشرح'))
+                    .addTextDisplayComponents((td) => td.setContent('<:Help:1498581396556611634> **Help & Guides** - مساعدة وشرح'))
                     .setButtonAccessory((button) => button.setCustomId('ticket_guide').setLabel('مساعدة').setStyle(ButtonStyle.Primary))
                 )
                 .addSectionComponents((section) => section
-                    .addTextDisplayComponents((td) => td.setContent('<:Contact:1492959175427231906> **Contact Staff** - تواصل مع الادارة'))
+                    .addTextDisplayComponents((td) => td.setContent('<:Contact:1498581391951003751> **Contact Staff** - تواصل مع الادارة'))
                     .setButtonAccessory((button) => button.setCustomId('ticket_contact').setLabel('تواصل').setStyle(ButtonStyle.Success))
                 )
                 .addSectionComponents((section) => section
-                    .addTextDisplayComponents((td) => td.setContent('<:verify:1492959180292624587> **Verify Girls** - توثيق الطالبات'))
+                    .addTextDisplayComponents((td) => td.setContent('<:verify:1498581399291301999> **Verify Girls** - توثيق الطالبات'))
                     .setButtonAccessory((button) => button.setCustomId('ticket_verify').setLabel('Verify').setStyle(ButtonStyle.Secondary))
                 )
                 .addSectionComponents((section) => section
-                    .addTextDisplayComponents((td) => td.setContent('<:Complaint:1492959174219272212> **Complaint** - شكوي'))
+                    .addTextDisplayComponents((td) => td.setContent('<:Complaint:1498581390646710302> **Complaint** - شكوي'))
                     .setButtonAccessory((button) => button.setCustomId('ticket_complaint').setLabel('شكوى').setStyle(ButtonStyle.Danger))
                 )
                 .addSectionComponents((section) => section
-                    .addTextDisplayComponents((td) => td.setContent('<:StaffComplaint:1492959178145140928> **Staff Complaint** - شكوي اداري'))
+                    .addTextDisplayComponents((td) => td.setContent('<:StaffComplaint:1498581397835743333> **Staff Complaint** - شكوي اداري'))
                     .setButtonAccessory((button) => button.setCustomId('ticket_staff_complaint').setLabel('شكوى إداري').setStyle(ButtonStyle.Danger))
                 );
 
             // Send the container replacing traditional embeds
-            await message.reply({
+            await channel.send({
                 components: [ticketContainer],
                 flags: MessageFlags.IsComponentsV2
             });

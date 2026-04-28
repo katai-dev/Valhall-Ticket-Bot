@@ -51,7 +51,7 @@ async function createTicketFromModal(interaction, categoryType, subject, descrip
     try {
         const categoryCount = await Counter.nextCount(interaction.guild.id, categoryType);
         const globalNumber = await Counter.nextCount(interaction.guild.id, 'global');
-        const ticketName = `ticket-${categoryCount}`;
+        const ticketName = `ticket-${globalNumber}`;
 
         // ── Build permission overwrites ────────────────────────────────────────
         const permOverwrites = [
