@@ -3,9 +3,13 @@ const config = require('../config');
 
 async function connectDB() {
     try {
-        await mongoose.connect(config.mongoUri || 'mongodb://localhost:27017/ticketbot', {
+        const dbName = config.isDev ? 'dev' : 'prod';
+
+        await mongoose.connect(config.mongoUri, {
+            dbName: dbName
         });
-        console.log('✅ Connected to MongoDB.');
+
+        console.log(`✅ Connected to MongoDB (${dbName})`);
     } catch (err) {
         console.error('❌ Failed to connect to MongoDB:', err);
     }
