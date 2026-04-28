@@ -6,7 +6,7 @@ class PointsManager {
         this.pointsModel = points;
     }
     /**
-     * ✅ Get user's current points
+     * ✅ Get user's current points 
      * @param {string} userId
      * @returns {Promise<number>} current points
      */
