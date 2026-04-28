@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-const points = require("../Models/Points");
+const points = require("../models/Points");
 
 class PointsManager {
     constructor() {
@@ -93,7 +93,7 @@ class PointsManager {
         try {
             const user = await points.findOne({ userId });
             if (!user) return 'N/A';
-            
+
             const higherPointsCount = await points.countDocuments({ points: { $gt: user.points } });
             return higherPointsCount + 1;
         } catch (err) {
