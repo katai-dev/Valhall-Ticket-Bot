@@ -1,10 +1,24 @@
 {
+  "name": "ticket-bot",
+  "version": "2.0.0",
+  "description": "TicketSystem bot — migrated to GalaxyHandlerV1 architecture.",
+  "main": "src/index.js",
+  "scripts": {
+    "start":     "node .",
+    "dev":       "node --watch .",
+    "shard":     "node src/shard.js",
+    "dev:shard": "node --watch src/shard.js"
+  },
+  "author": "Galaxy Dev",
+  "license": "MIT",
   "dependencies": {
-    "discord-html-transcripts": "^3.2.0",
-    "discord.js": "^14.26.2",
-    "dotenv": "^17.4.2",
-    "groq-sdk": "^1.1.2",
-    "mongoose": "^9.4.1",
-    "puppeteer": "^24.40.0"
+    "chalk":                  "^4.1.2",
+    "discord-html-transcripts":"^3.2.0",
+    "discord.js":             "^14.26.2",
+    "dotenv":                 "^16.4.7",
+    "groq-sdk":               "^1.1.2",
+    "ioredis":                "^5.10.1",
+    "mongoose":               "^9.5.0",
+    "puppeteer":              "^24.40.0"
   }
 }

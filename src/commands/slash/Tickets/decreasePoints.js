@@ -1,0 +1,56 @@
+const SlashCommand = require('../../../structures/SlashCommand');
+const { SlashCommandBuilder, ContainerBuilder, TextDisplayBuilder, MessageFlags, PermissionFlagsBits } = require("discord.js");
+const PointsManager = require('../../../database/Functions/PointsManager');
+
+module.exports = new SlashCommand({
+    data: new SlashCommandBuilder()
+        .setName("decreasepoints")
+        .setDescription("Removes points from a staff member.")
+        .addUserOption(option => 
+            option.setName("user")
+            .setDescription("The staff member to remove points from")
+            .setRequired(true))
+        .addIntegerOption(option => 
+            option.setName("amount")
+            .setDescription("Amount of points to remove")
+            .setRequired(false))
+        .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
+});
+
+module.exports.run = async (client, interaction) => {
+        try {
+            const targetUser = interaction.options.getUser("user");
+            const userId = targetUser.id;
+            let amount = interaction.options.getInteger("amount") || 1;
+
+            const points = await PointsManager.removePoints(userId, amount);
+
+            const container = new ContainerBuilder()
+                .setAccentColor(0xe74c3c)
+                .addTextDisplayComponents(text => text.setContent(
+                    `### ❌ تم خصم نقاط من الإداري\n` +
+                    `**${targetUser.tag}** / <@${targetUser.id}>\n\n` +
+                    `**🎟️ عدد التذاكر السابق:** \`${(points + amount).toLocaleString()}\` نقطة\n` +
+                    `**➖ النقاط المخصومة:** \`${amount.toLocaleString()}\` نقطة\n` +
+                    `**🎫 عدد التذاكر الحالي:** \`${points.toLocaleString()}\` نقطة`
+                ));
+
+            await interaction.reply({ 
+                components: [container],
+                flags: MessageFlags.IsComponentsV2,
+                allowedMentions: { parse: [] }
+            });
+        } catch (error) {
+            console.error("❌ Error in decreasepoints command:", error);
+            
+            const errorContainer = new ContainerBuilder()
+                .setAccentColor(0xe74c3c)
+                .addTextDisplayComponents(text => text.setContent(`⚠️ حدث خطأ أثناء خصم النقاط!`));
+
+            await interaction.reply({
+                components: [errorContainer],
+                flags: MessageFlags.IsComponentsV2,
+                ephemeral: true,
+            }).catch(()=>null);
+        }
+};
