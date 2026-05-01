@@ -12,7 +12,7 @@ module.exports.run = async (client, channel) => {
 
     // ── Ticket Settings from DB ───────────────────────────────────────
     const GuildSettings = client.db.model('GuildSettings');
-    const _guildSettings = interaction?.guildId ? await GuildSettings.getOrCreate(interaction.guildId) : null;
+    const _guildSettings = channel.guildId ? await GuildSettings.getOrCreate(channel.guildId) : null;
     const config = _guildSettings?.modules?.get('tickets') ?? {};
     const ALLOWED_ROLES = config.staffRoles ?? [];
     // ─────────────────────────────────────────────────────────────────

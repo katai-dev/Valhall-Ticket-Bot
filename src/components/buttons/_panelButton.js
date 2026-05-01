@@ -16,7 +16,7 @@ const DIRECT_CATEGORIES = ['guide', 'verify'];
 const CATEGORY_LABELS = {
     guide:          'الشرح',
     contact:        'التواصل',
-    verify:         'التوثيق',
+    verify:         'التوثيق',  
     complaint:      'الشكاوي',
     staffComplaint: 'الشكاوي الادارية'
 };

@@ -5,7 +5,7 @@
  */
 
 const path = require('path');
-const fs   = require('fs');
+const fs = require('fs');
 
 class JobHandler {
     /**
@@ -31,7 +31,7 @@ class JobHandler {
             const fullPath = path.join(dir, entry.name);
             if (entry.isDirectory()) {
                 results.push(...this._readFiles(fullPath));
-            } else if (entry.name.endsWith('.js')) {
+            } else if (entry.name.endsWith('.js') && !entry.name.startsWith('_')) {
                 results.push(fullPath);
             }
         }
@@ -82,7 +82,7 @@ class JobHandler {
             this.logger.success(`Jobs loaded — Total: ${count}`);
         }
     }
-    
+
     /**
      * Stop all jobs.
      */

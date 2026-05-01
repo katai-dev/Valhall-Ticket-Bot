@@ -1,5 +1,5 @@
 const { ContainerBuilder, MessageFlags, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
-const Ticket      = require('../database/models/Ticket');
+const Ticket = require('../database/models/Ticket');
 const { sendLog } = require('./ticketLogger');
 const { safeRename } = require('./safeRename');
 
@@ -33,9 +33,9 @@ async function executeClose(client, ticketData, targetChannel, targetGuild, clos
 
         sendLog(client, targetGuild, 'CLOSE', {
             ticketNumber: ticketData.ticketNumber,
-            user:         closedBy,
-            channel:      targetChannel,
-            category:     ticketData.category
+            user: closedBy,
+            channel: targetChannel,
+            category: ticketData.category
         }).catch(e => console.error('[Close] sendLog error:', e));
 
         // DM the ticket owner
@@ -47,7 +47,7 @@ async function executeClose(client, ticketData, targetChannel, targetGuild, clos
                     .addTextDisplayComponents((td) =>
                         td.setContent(
                             `مرحباً بك، يعلمك فريق الدعم بأنه قد تم إغلاق تذكرتك.\n` +
-                            `إذا كنت بحاجة إلى التواصل معنا مرة أخرى، يمكنك التوجه إلى سيرفرنا وفتح تذكرة جديدة.`
+                            `إذا كنت بحاجة إلى التواصل معنا مرة أخرى، يمكنك التوجه إلى سيرفرنا وفتح تذكرة جديدة.\n <#1382776244130676868>`
                         )
                     );
                 await ticketOwner.send({

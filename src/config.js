@@ -37,9 +37,10 @@ const config = {
     commands: {
         prefix: {
             enabled: true,
-            symbol: process.env.PREFIX || '$'
+            symbol: process.env.PREFIX || '$',
+            deleteCommandMessages: false
         },
-        slash:        { enabled: true },
+        slash: { enabled: true },
         contextMenus: { enabled: false }
     },
 
@@ -67,20 +68,20 @@ const config = {
 
     // ─── Users ────────────────────────────────────────────────────────────────
     users: {
-        ownerId:    process.env.OWNER_ID || '',
+        ownerId: process.env.OWNER_ID || '',
         developers: (process.env.DEV_IDS || '').split(',').filter(Boolean)
     },
 
     // ─── System Messages ──────────────────────────────────────────────────────
     messages: {
-        NOT_BOT_OWNER:        '❌ This command can only be used by the bot owner.',
-        NOT_BOT_DEVELOPER:    '❌ This command can only be used by bot developers.',
-        NOT_GUILD_OWNER:      '❌ This command can only be used by the server owner.',
-        MISSING_PERMISSIONS:  '❌ You do not have the required permissions to use this command.',
-        COMPONENT_AUTHOR_ONLY:'❌ This interaction is not for you.',
-        COOLDOWN:             '⏳ Please wait **{time}s** before using this command again.',
-        COMMAND_ERROR:        '⚠️ An unexpected error occurred while running this command.',
-        NOT_IN_GUILD:         '❌ This command can only be used in a server.'
+        NOT_BOT_OWNER: '❌ This command can only be used by the bot owner.',
+        NOT_BOT_DEVELOPER: '❌ This command can only be used by bot developers.',
+        NOT_GUILD_OWNER: '❌ This command can only be used by the server owner.',
+        MISSING_PERMISSIONS: '❌ You do not have the required permissions to use this command.',
+        COMPONENT_AUTHOR_ONLY: '❌ This interaction is not for you.',
+        COOLDOWN: '⏳ Please wait **{time}s** before using this command again.',
+        COMMAND_ERROR: '⚠️ An unexpected error occurred while running this command.',
+        NOT_IN_GUILD: '❌ This command can only be used in a server.'
     }
 };
 

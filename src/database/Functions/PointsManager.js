@@ -33,9 +33,12 @@ class PointsManager {
      * Add points to a user
      * @param {string} userId
      * @param {number} [amount=1]
+     * @param {import('discord.js').Client} [client]
+     * @param {string} [executorId]
+     * @param {string} [guildId]
      * @returns {Promise<number>} new total
      */
-    async addPoints(userId, amount = 1) {
+    async addPoints(userId, amount = 1, client = null, executorId = null, guildId = null) {
         try {
             const result = await points.findOneAndUpdate(
                 { userId },
@@ -45,6 +48,11 @@ class PointsManager {
                 },
                 { upsert: true, new: true, setDefaultsOnInsert: true }
             );
+
+            if (client && executorId && guildId) {
+                await this._logAction(client, guildId, 'Add', userId, amount, executorId);
+            }
+
             return result.points;
         } catch (err) {
             console.error('❌ Error adding points:', err);
@@ -56,9 +64,12 @@ class PointsManager {
      * Remove points from a user
      * @param {string} userId
      * @param {number} [amount=1]
+     * @param {import('discord.js').Client} [client]
+     * @param {string} [executorId]
+     * @param {string} [guildId]
      * @returns {Promise<number>} new total
      */
-    async removePoints(userId, amount = 1) {
+    async removePoints(userId, amount = 1, client = null, executorId = null, guildId = null) {
         try {
             const result = await points.findOneAndUpdate(
                 { userId },
@@ -72,9 +83,44 @@ class PointsManager {
                 result.points = 0;
                 await result.save();
             }
+
+            if (client && executorId && guildId) {
+                await this._logAction(client, guildId, 'Remove', userId, amount, executorId);
+            }
+
             return result.points;
         } catch (err) {
             console.error('❌ Error removing points:', err);
+            throw err;
+        }
+    }
+
+    /**
+     * Set user's points exactly
+     * @param {string} userId
+     * @param {number} amount
+     * @param {import('discord.js').Client} [client]
+     * @param {string} [executorId]
+     * @param {string} [guildId]
+     * @returns {Promise<number>} new total
+     */
+    async updatePoints(userId, amount, client = null, executorId = null, guildId = null) {
+        try {
+            const result = await points.findOneAndUpdate(
+                { userId },
+                {
+                    $set: { points: Math.max(0, amount), lastUpdated: new Date() }
+                },
+                { upsert: true, new: true, setDefaultsOnInsert: true }
+            );
+
+            if (client && executorId && guildId) {
+                await this._logAction(client, guildId, 'Update', userId, amount, executorId);
+            }
+
+            return result.points;
+        } catch (err) {
+            console.error('❌ Error updating points:', err);
             throw err;
         }
     }
@@ -93,6 +139,43 @@ class PointsManager {
         } catch (err) {
             console.error('❌ Error getting user rank:', err);
             return 'N/A';
+        }
+    }
+
+    /**
+     * Logs the points action to staffpointsLog channel
+     * @private
+     */
+    async _logAction(client, guildId, action, targetUserId, amount, executorId) {
+        try {
+            const guild = client.guilds.cache.get(guildId);
+            if (!guild) return;
+
+            const GuildSettings = client.db.model('GuildSettings');
+            const _guildSettings = await GuildSettings.getOrCreate(guildId);
+            const config = _guildSettings?.modules?.get('tickets') ?? {};
+
+            const logChannelId = config.staffPointsLogChannel;
+            if (!logChannelId) return;
+
+            const logChannel = guild.channels.cache.get(logChannelId);
+            if (!logChannel || !logChannel.isTextBased()) return;
+
+            const { EmbedBuilder } = require('discord.js');
+            const embed = new EmbedBuilder()
+                .setTitle(`Staff Points Log | ${action}`)
+                .addFields(
+                    { name: 'Target User', value: `<@${targetUserId}>`, inline: true },
+                    { name: 'Action', value: action, inline: true },
+                    { name: 'Amount', value: amount.toString(), inline: true },
+                    { name: 'Executor', value: `<@${executorId}>`, inline: true }
+                )
+                .setColor(action === 'Add' ? 0x2ecc71 : action === 'Remove' ? 0xe74c3c : 0x3498db)
+                .setTimestamp();
+
+            await logChannel.send({ embeds: [embed] });
+        } catch (err) {
+            console.error('❌ Error logging points action:', err);
         }
     }
 }

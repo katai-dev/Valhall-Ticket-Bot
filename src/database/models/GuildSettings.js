@@ -27,7 +27,7 @@ const GuildSettingsSchema = new mongoose.Schema({
     // Used by GalaxyClient._resolvePrefix() to support per-guild prefixes.
     prefix: {
         type: String,
-        default: '?',
+        default: process.env.PREFIX || '$',
         maxlength: 5
     },
 
@@ -64,7 +64,7 @@ const GuildSettingsSchema = new mongoose.Schema({
  * @param {string} guildId
  * @returns {Promise<import('mongoose').Document>}
  */
-GuildSettingsSchema.statics.getOrCreate = async function(guildId) {
+GuildSettingsSchema.statics.getOrCreate = async function (guildId) {
     let settings = await this.findOne({ guildId });
     if (!settings) {
         settings = await this.create({ guildId });

@@ -7,15 +7,15 @@ const {
     MessageFlags,
     ActionRowBuilder
 } = require('discord.js');
-const Ticket      = require('../database/models/Ticket');
-const Counter     = require('../database/models/Counter');
+const Ticket = require('../database/models/Ticket');
+const Counter = require('../database/models/Counter');
 const { sendLog } = require('./ticketLogger');
 
 const CATEGORY_LABELS = {
-    guide:          'الشرح',
-    contact:        'التواصل',
-    verify:         'التوثيق',
-    complaint:      'الشكاوي',
+    guide: 'الشرح',
+    contact: 'التواصل',
+    verify: 'التوثيق',
+    complaint: 'الشكاوي',
     staffComplaint: 'الشكاوي الادارية'
 };
 
@@ -37,9 +37,9 @@ async function createTicketFromModal(client, interaction, categoryType, subject,
 
     // Block duplicate open ticket in same category
     const existing = await Ticket.findOne({
-        userId:   interaction.user.id,
+        userId: interaction.user.id,
         category: categoryType,
-        status:   'open'
+        status: 'open'
     });
     if (existing) {
         return interaction.editReply({
@@ -54,8 +54,8 @@ async function createTicketFromModal(client, interaction, categoryType, subject,
 
     try {
         const categoryCount = await Counter.nextCount(interaction.guild.id, categoryType);
-        const globalNumber  = await Counter.nextCount(interaction.guild.id, 'global');
-        const ticketName    = `ticket-${globalNumber}`;
+        const globalNumber = await Counter.nextCount(interaction.guild.id, 'global');
+        const ticketName = `ticket-${globalNumber}`;
 
         // ── Build permission overwrites ──────────────────────────────────────
         const permOverwrites = [
@@ -71,9 +71,9 @@ async function createTicketFromModal(client, interaction, categoryType, subject,
         ];
 
         const channel = await interaction.guild.channels.create({
-            name:               ticketName,
-            type:               ChannelType.GuildText,
-            parent:             parentId,
+            name: ticketName,
+            type: ChannelType.GuildText,
+            parent: parentId,
             permissionOverwrites: permOverwrites
         });
 
@@ -105,26 +105,26 @@ async function createTicketFromModal(client, interaction, categoryType, subject,
         // Save to DB
         await Ticket.create({
             ticketNumber: globalNumber,
-            userId:       interaction.user.id,
-            channelId:    channel.id,
-            category:     categoryType,
+            userId: interaction.user.id,
+            channelId: channel.id,
+            category: categoryType,
             subject,
             description,
-            status:       'open'
+            status: 'open'
         });
 
         await sendLog(client, interaction.guild, 'OPEN', {
             ticketNumber: globalNumber,
-            user:         interaction.user,
+            user: interaction.user,
             channel,
-            category:     categoryType
+            category: categoryType
         });
 
         // ── Welcome message ────────────────────────────────────────────────────
         const pingMention = (categoryRoleId && categoryRoleId !== 'ROLE_ID_HERE')
             ? `<@&${categoryRoleId}>` : '';
 
-        const ticketNum    = `#${String(globalNumber).padStart(4, '0')}`;
+        const ticketNum = `#${String(globalNumber).padStart(4, '0')}`;
         const categoryLabel = CATEGORY_LABELS[categoryType] || categoryType;
 
         const container = new ContainerBuilder()
@@ -134,7 +134,7 @@ async function createTicketFromModal(client, interaction, categoryType, subject,
                 `مرحباً ${interaction.user} 👋 — **شكراً لتواصلك معنا!**\n` +
                 `فريق الدعم سيكون معك في أقرب وقت ممكن.\n\n` +
                 `**القسم:** ${categoryLabel}\n` +
-                (subject     ? `**الموضوع:** ${subject}\n\n`     : '') +
+                (subject ? `**الموضوع:** ${subject}\n\n` : '') +
                 (description ? `**التفاصيل:** ${description}\n\n` : '') +
                 `> **الرجاء الانتظار وعدم عمل منشن للإدارة، شكراً لصبرك.**\n` +
                 (pingMention ? `> ${pingMention}` : '')
@@ -166,7 +166,7 @@ async function createTicketFromModal(client, interaction, categoryType, subject,
         // DM user
         try {
             await interaction.user.send(
-                `👋 مرحباً!\n✅ تم فتح تذكرتك بنجاح في قسم **${categoryLabel}**.\nرابط التذكرة: <#${channel.id}>`
+                `👋 مرحباً!\n✅ تم فتح تذكرتك بنجاح في قسم **${categoryLabel}**.\nرابط التذكرة: \n<#${channel.id}>`
             );
         } catch { /* Ignore DM error */ }
 

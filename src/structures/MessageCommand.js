@@ -41,6 +41,7 @@ class MessageCommand {
         this.guildOwnerOnly = options.guildOwnerOnly ?? false;
         this.nsfw           = options.nsfw ?? false;
         this.guildOnly      = options.guildOnly ?? true;
+        this.deleteCommand  = options.deleteCommand ?? null;
         this.permissions    = options.permissions ?? [];
         this.run            = options.run;
 

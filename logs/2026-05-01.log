@@ -1,0 +1,778 @@
+[2026-05-01T08:59:20.399Z] [WARN] Connecting to Discord... (attempt 1)
+[2026-05-01T08:59:22.303Z] [SUCCESS] MongoDB connected successfully.
+[2026-05-01T08:59:22.320Z] [DEBUG] Models loaded from C:\Users\KATAI\Desktop\GalaxyWorkSpace\TicketSystem\TicketSystem\src\database\models
+[2026-05-01T08:59:22.320Z] [INFO] MongoDB connecting to database: prod
+[2026-05-01T08:59:22.590Z] [SUCCESS] Redis connected successfully.
+[2026-05-01T08:59:24.393Z] [DEBUG] Loaded slash command: adduser
+[2026-05-01T08:59:24.397Z] [DEBUG] Loaded slash command: close
+[2026-05-01T08:59:24.400Z] [DEBUG] Loaded slash command: decreasepoints
+[2026-05-01T08:59:24.402Z] [DEBUG] Loaded slash command: delete
+[2026-05-01T08:59:24.404Z] [DEBUG] Loaded slash command: increasepoints
+[2026-05-01T08:59:24.405Z] [DEBUG] Loaded slash command: ping_message_original
+[2026-05-01T08:59:24.407Z] [DEBUG] Loaded slash command: move
+[2026-05-01T08:59:24.410Z] [DEBUG] Loaded slash command: mypoints
+[2026-05-01T08:59:24.414Z] [DEBUG] Loaded slash command: new
+[2026-05-01T08:59:24.419Z] [DEBUG] Loaded slash command: open
+[2026-05-01T08:59:24.421Z] [DEBUG] Loaded slash command: removeuser
+[2026-05-01T08:59:24.423Z] [DEBUG] Loaded slash command: rename
+[2026-05-01T08:59:24.425Z] [DEBUG] Loaded slash command: ping_slash
+[2026-05-01T08:59:24.428Z] [DEBUG] Loaded slash command: staffpoints
+[2026-05-01T08:59:24.430Z] [DEBUG] Loaded slash command: staffrank
+[2026-05-01T08:59:24.433Z] [DEBUG] Loaded slash command: stats
+[2026-05-01T08:59:24.435Z] [DEBUG] Loaded slash command: tickethelp
+[2026-05-01T08:59:24.439Z] [DEBUG] Loaded slash command: userhelp
+[2026-05-01T08:59:24.442Z] [DEBUG] Loaded prefix command: adduser
+[2026-05-01T08:59:24.445Z] [DEBUG] Loaded prefix command: autoresponder_base
+[2026-05-01T08:59:24.449Z] [DEBUG] Loaded prefix command: close
+[2026-05-01T08:59:24.452Z] [DEBUG] Loaded prefix command: decreasepoints
+[2026-05-01T08:59:24.454Z] [DEBUG] Loaded prefix command: delete
+[2026-05-01T08:59:24.455Z] [DEBUG] Loaded prefix command: increasepoints
+[2026-05-01T08:59:24.457Z] [DEBUG] Loaded prefix command: mypoints
+[2026-05-01T08:59:24.459Z] [DEBUG] Loaded prefix command: open
+[2026-05-01T08:59:24.463Z] [DEBUG] Loaded prefix command: ping
+[2026-05-01T08:59:24.465Z] [DEBUG] Loaded prefix command: remove
+[2026-05-01T08:59:24.467Z] [DEBUG] Loaded prefix command: rename
+[2026-05-01T08:59:24.469Z] [DEBUG] Loaded prefix command: setup
+[2026-05-01T08:59:24.471Z] [DEBUG] Loaded prefix command: staffpoints
+[2026-05-01T08:59:24.472Z] [DEBUG] Loaded prefix command: staffrank
+[2026-05-01T08:59:24.474Z] [DEBUG] Loaded prefix command: stats
+[2026-05-01T08:59:24.476Z] [DEBUG] Loaded prefix command: tickethelp
+[2026-05-01T08:59:24.480Z] [DEBUG] Loaded prefix command: userhelp
+[2026-05-01T08:59:24.481Z] [SUCCESS] Commands loaded — Slash: 18 | Prefix: 17 | Context: 0
+[2026-05-01T08:59:24.485Z] [DEBUG] Loaded button: cancel_close
+[2026-05-01T08:59:24.487Z] [DEBUG] Loaded button: staffButton
+[2026-05-01T08:59:24.489Z] [DEBUG] Loaded button: ticket_close
+[2026-05-01T08:59:24.491Z] [DEBUG] Loaded button: confirm_close
+[2026-05-01T08:59:24.493Z] [DEBUG] Loaded button: ticket_delete
+[2026-05-01T08:59:24.496Z] [DEBUG] Loaded button: ticket_open
+[2026-05-01T08:59:24.499Z] [DEBUG] Loaded button: ticket_complaint
+[2026-05-01T08:59:24.500Z] [DEBUG] Loaded button: ticket_contact
+[2026-05-01T08:59:24.501Z] [DEBUG] Loaded button: ticket_guide
+[2026-05-01T08:59:24.502Z] [DEBUG] Loaded button: ticket_staff_complaint
+[2026-05-01T08:59:24.503Z] [DEBUG] Loaded button: ticket_verify
+[2026-05-01T08:59:25.142Z] [DEBUG] Loaded button: ticket_transcript
+[2026-05-01T08:59:25.146Z] [DEBUG] Loaded modal: /^ticketform_/
+[2026-05-01T08:59:25.147Z] [SUCCESS] Components loaded — Buttons: 12 | Selects: 0 | Modals: 1 | Autocomplete: 0
+[2026-05-01T08:59:25.151Z] [DEBUG] Loaded event: ready (once: true)
+[2026-05-01T08:59:25.154Z] [DEBUG] Loaded event: channelDelete (once: false)
+[2026-05-01T08:59:25.155Z] [DEBUG] Loaded event: guildCreate (once: false)
+[2026-05-01T08:59:25.157Z] [DEBUG] Loaded event: guildDelete (once: false)
+[2026-05-01T08:59:25.157Z] [SUCCESS] Events loaded — Total: 4
+[2026-05-01T08:59:25.162Z] [DEBUG] Loaded job: AutoCloseTickets (interval: 3600000ms)
+[2026-05-01T08:59:25.163Z] [SUCCESS] Jobs loaded — Total: 1
+[2026-05-01T08:59:25.163Z] [WARN] Registering application commands...
+[2026-05-01T08:59:25.293Z] [SUCCESS] Ticket system ready — Logged in as TicketSystem#3897
+[2026-05-01T08:59:25.589Z] [SUCCESS] Registered 18 commands globally.
+[2026-05-01T08:59:25.968Z] [WARN] SIGINT received — shutting down gracefully...
+[2026-05-01T08:59:25.969Z] [WARN] Shutting down gracefully...
+[2026-05-01T08:59:25.974Z] [WARN] MongoDB disconnected.
+[2026-05-01T08:59:25.977Z] [INFO] MongoDB disconnected gracefully.
+[2026-05-01T08:59:26.120Z] [WARN] SIGINT received — shutting down gracefully...
+[2026-05-01T08:59:26.121Z] [WARN] Shutting down gracefully...
+[2026-05-01T08:59:26.174Z] [INFO] Redis disconnected gracefully.
+[2026-05-01T09:03:45.084Z] [WARN] Connecting to Discord... (attempt 1)
+[2026-05-01T09:03:47.020Z] [SUCCESS] MongoDB connected successfully.
+[2026-05-01T09:03:47.035Z] [DEBUG] Models loaded from C:\Users\KATAI\Desktop\GalaxyWorkSpace\TicketSystem\TicketSystem\src\database\models
+[2026-05-01T09:03:47.035Z] [INFO] MongoDB connecting to database: prod
+[2026-05-01T09:03:47.302Z] [SUCCESS] Redis connected successfully.
+[2026-05-01T09:03:48.953Z] [DEBUG] Loaded slash command: adduser
+[2026-05-01T09:03:48.957Z] [DEBUG] Loaded slash command: close
+[2026-05-01T09:03:48.961Z] [DEBUG] Loaded slash command: decreasepoints
+[2026-05-01T09:03:48.963Z] [DEBUG] Loaded slash command: delete
+[2026-05-01T09:03:48.965Z] [DEBUG] Loaded slash command: increasepoints
+[2026-05-01T09:03:48.967Z] [DEBUG] Loaded slash command: ping_message_original
+[2026-05-01T09:03:48.969Z] [DEBUG] Loaded slash command: move
+[2026-05-01T09:03:48.970Z] [DEBUG] Loaded slash command: mypoints
+[2026-05-01T09:03:48.974Z] [DEBUG] Loaded slash command: new
+[2026-05-01T09:03:48.980Z] [DEBUG] Loaded slash command: open
+[2026-05-01T09:03:48.984Z] [DEBUG] Loaded slash command: removeuser
+[2026-05-01T09:03:48.986Z] [DEBUG] Loaded slash command: rename
+[2026-05-01T09:03:48.988Z] [DEBUG] Loaded slash command: ping_slash
+[2026-05-01T09:03:48.991Z] [DEBUG] Loaded slash command: staffpoints
+[2026-05-01T09:03:48.995Z] [DEBUG] Loaded slash command: staffrank
+[2026-05-01T09:03:48.996Z] [DEBUG] Loaded slash command: stats
+[2026-05-01T09:03:48.999Z] [DEBUG] Loaded slash command: tickethelp
+[2026-05-01T09:03:49.002Z] [DEBUG] Loaded slash command: userhelp
+[2026-05-01T09:03:49.004Z] [DEBUG] Loaded prefix command: adduser
+[2026-05-01T09:03:49.007Z] [DEBUG] Loaded prefix command: autoresponder_base
+[2026-05-01T09:03:49.010Z] [DEBUG] Loaded prefix command: close
+[2026-05-01T09:03:49.014Z] [DEBUG] Loaded prefix command: decreasepoints
+[2026-05-01T09:03:49.016Z] [DEBUG] Loaded prefix command: delete
+[2026-05-01T09:03:49.018Z] [DEBUG] Loaded prefix command: increasepoints
+[2026-05-01T09:03:49.020Z] [DEBUG] Loaded prefix command: mypoints
+[2026-05-01T09:03:49.024Z] [DEBUG] Loaded prefix command: open
+[2026-05-01T09:03:49.027Z] [DEBUG] Loaded prefix command: ping
+[2026-05-01T09:03:49.029Z] [DEBUG] Loaded prefix command: remove
+[2026-05-01T09:03:49.030Z] [DEBUG] Loaded prefix command: rename
+[2026-05-01T09:03:49.032Z] [DEBUG] Loaded prefix command: setup
+[2026-05-01T09:03:49.034Z] [DEBUG] Loaded prefix command: staffpoints
+[2026-05-01T09:03:49.035Z] [DEBUG] Loaded prefix command: staffrank
+[2026-05-01T09:03:49.036Z] [DEBUG] Loaded prefix command: stats
+[2026-05-01T09:03:49.038Z] [DEBUG] Loaded prefix command: tickethelp
+[2026-05-01T09:03:49.040Z] [DEBUG] Loaded prefix command: userhelp
+[2026-05-01T09:03:49.041Z] [SUCCESS] Commands loaded — Slash: 18 | Prefix: 17 | Context: 0
+[2026-05-01T09:03:49.045Z] [DEBUG] Loaded button: cancel_close
+[2026-05-01T09:03:49.051Z] [DEBUG] Loaded button: staffButton
+[2026-05-01T09:03:49.053Z] [DEBUG] Loaded button: ticket_close
+[2026-05-01T09:03:49.056Z] [DEBUG] Loaded button: confirm_close
+[2026-05-01T09:03:49.059Z] [DEBUG] Loaded button: ticket_delete
+[2026-05-01T09:03:49.061Z] [DEBUG] Loaded button: ticket_open
+[2026-05-01T09:03:49.064Z] [DEBUG] Loaded button: ticket_complaint
+[2026-05-01T09:03:49.065Z] [DEBUG] Loaded button: ticket_contact
+[2026-05-01T09:03:49.066Z] [DEBUG] Loaded button: ticket_guide
+[2026-05-01T09:03:49.067Z] [DEBUG] Loaded button: ticket_staff_complaint
+[2026-05-01T09:03:49.067Z] [DEBUG] Loaded button: ticket_verify
+[2026-05-01T09:03:49.506Z] [DEBUG] Loaded button: ticket_transcript
+[2026-05-01T09:03:49.508Z] [DEBUG] Loaded modal: /^ticketform_/
+[2026-05-01T09:03:49.508Z] [SUCCESS] Components loaded — Buttons: 12 | Selects: 0 | Modals: 1 | Autocomplete: 0
+[2026-05-01T09:03:49.510Z] [DEBUG] Loaded event: ready (once: true)
+[2026-05-01T09:03:49.512Z] [DEBUG] Loaded event: channelDelete (once: false)
+[2026-05-01T09:03:49.514Z] [DEBUG] Loaded event: guildCreate (once: false)
+[2026-05-01T09:03:49.515Z] [DEBUG] Loaded event: guildDelete (once: false)
+[2026-05-01T09:03:49.516Z] [SUCCESS] Events loaded — Total: 4
+[2026-05-01T09:03:49.520Z] [DEBUG] Loaded job: AutoCloseTickets (interval: 3600000ms)
+[2026-05-01T09:03:49.520Z] [SUCCESS] Jobs loaded — Total: 1
+[2026-05-01T09:03:49.520Z] [WARN] Registering application commands...
+[2026-05-01T09:03:49.669Z] [SUCCESS] Ticket system ready — Logged in as TicketSystem#3897
+[2026-05-01T09:03:49.923Z] [SUCCESS] Registered 18 commands globally.
+[2026-05-01T09:05:41.884Z] [WARN] SIGINT received — shutting down gracefully...
+[2026-05-01T09:05:41.885Z] [WARN] Shutting down gracefully...
+[2026-05-01T09:05:41.892Z] [WARN] MongoDB disconnected.
+[2026-05-01T09:05:41.894Z] [INFO] MongoDB disconnected gracefully.
+[2026-05-01T09:05:42.081Z] [WARN] SIGINT received — shutting down gracefully...
+[2026-05-01T09:05:42.082Z] [WARN] Shutting down gracefully...
+[2026-05-01T09:05:42.093Z] [INFO] Redis disconnected gracefully.
+[2026-05-01T09:07:59.633Z] [WARN] Connecting to Discord... (attempt 1)
+[2026-05-01T09:08:01.452Z] [SUCCESS] MongoDB connected successfully.
+[2026-05-01T09:08:01.470Z] [DEBUG] Models loaded from C:\Users\KATAI\Desktop\GalaxyWorkSpace\TicketSystem\TicketSystem\src\database\models
+[2026-05-01T09:08:01.470Z] [INFO] MongoDB connecting to database: prod
+[2026-05-01T09:08:01.743Z] [SUCCESS] Redis connected successfully.
+[2026-05-01T09:08:03.371Z] [DEBUG] Loaded slash command: adduser
+[2026-05-01T09:08:03.376Z] [DEBUG] Loaded slash command: close
+[2026-05-01T09:08:03.382Z] [DEBUG] Loaded slash command: decreasepoints
+[2026-05-01T09:08:03.386Z] [DEBUG] Loaded slash command: delete
+[2026-05-01T09:08:03.389Z] [DEBUG] Loaded slash command: increasepoints
+[2026-05-01T09:08:03.391Z] [DEBUG] Loaded slash command: ping_message_original
+[2026-05-01T09:08:03.394Z] [DEBUG] Loaded slash command: move
+[2026-05-01T09:08:03.396Z] [DEBUG] Loaded slash command: mypoints
+[2026-05-01T09:08:03.399Z] [DEBUG] Loaded slash command: new
+[2026-05-01T09:08:03.402Z] [DEBUG] Loaded slash command: open
+[2026-05-01T09:08:03.404Z] [DEBUG] Loaded slash command: removeuser
+[2026-05-01T09:08:03.405Z] [DEBUG] Loaded slash command: rename
+[2026-05-01T09:08:03.407Z] [DEBUG] Loaded slash command: ping_slash
+[2026-05-01T09:08:03.408Z] [DEBUG] Loaded slash command: staffpoints
+[2026-05-01T09:08:03.410Z] [DEBUG] Loaded slash command: staffrank
+[2026-05-01T09:08:03.413Z] [DEBUG] Loaded slash command: stats
+[2026-05-01T09:08:03.415Z] [DEBUG] Loaded slash command: tickethelp
+[2026-05-01T09:08:03.418Z] [DEBUG] Loaded slash command: userhelp
+[2026-05-01T09:08:03.421Z] [DEBUG] Loaded prefix command: adduser
+[2026-05-01T09:08:03.423Z] [DEBUG] Loaded prefix command: autoresponder_base
+[2026-05-01T09:08:03.426Z] [DEBUG] Loaded prefix command: close
+[2026-05-01T09:08:03.429Z] [DEBUG] Loaded prefix command: decreasepoints
+[2026-05-01T09:08:03.431Z] [DEBUG] Loaded prefix command: delete
+[2026-05-01T09:08:03.433Z] [DEBUG] Loaded prefix command: increasepoints
+[2026-05-01T09:08:03.434Z] [DEBUG] Loaded prefix command: mypoints
+[2026-05-01T09:08:03.436Z] [DEBUG] Loaded prefix command: open
+[2026-05-01T09:08:03.437Z] [DEBUG] Loaded prefix command: ping
+[2026-05-01T09:08:03.439Z] [DEBUG] Loaded prefix command: remove
+[2026-05-01T09:08:03.440Z] [DEBUG] Loaded prefix command: rename
+[2026-05-01T09:08:03.443Z] [DEBUG] Loaded prefix command: setup
+[2026-05-01T09:08:03.446Z] [DEBUG] Loaded prefix command: staffpoints
+[2026-05-01T09:08:03.448Z] [DEBUG] Loaded prefix command: staffrank
+[2026-05-01T09:08:03.450Z] [DEBUG] Loaded prefix command: stats
+[2026-05-01T09:08:03.452Z] [DEBUG] Loaded prefix command: tickethelp
+[2026-05-01T09:08:03.454Z] [DEBUG] Loaded prefix command: userhelp
+[2026-05-01T09:08:03.454Z] [SUCCESS] Commands loaded — Slash: 18 | Prefix: 17 | Context: 0
+[2026-05-01T09:08:03.457Z] [DEBUG] Loaded button: cancel_close
+[2026-05-01T09:08:03.461Z] [DEBUG] Loaded button: staffButton
+[2026-05-01T09:08:03.464Z] [DEBUG] Loaded button: ticket_close
+[2026-05-01T09:08:03.466Z] [DEBUG] Loaded button: confirm_close
+[2026-05-01T09:08:03.467Z] [DEBUG] Loaded button: ticket_delete
+[2026-05-01T09:08:03.469Z] [DEBUG] Loaded button: ticket_open
+[2026-05-01T09:08:03.471Z] [DEBUG] Loaded button: ticket_complaint
+[2026-05-01T09:08:03.471Z] [DEBUG] Loaded button: ticket_contact
+[2026-05-01T09:08:03.472Z] [DEBUG] Loaded button: ticket_guide
+[2026-05-01T09:08:03.473Z] [DEBUG] Loaded button: ticket_staff_complaint
+[2026-05-01T09:08:03.474Z] [DEBUG] Loaded button: ticket_verify
+[2026-05-01T09:08:03.904Z] [DEBUG] Loaded button: ticket_transcript
+[2026-05-01T09:08:03.906Z] [DEBUG] Loaded modal: /^ticketform_/
+[2026-05-01T09:08:03.906Z] [SUCCESS] Components loaded — Buttons: 12 | Selects: 0 | Modals: 1 | Autocomplete: 0
+[2026-05-01T09:08:03.908Z] [DEBUG] Loaded event: ready (once: true)
+[2026-05-01T09:08:03.911Z] [DEBUG] Loaded event: channelDelete (once: false)
+[2026-05-01T09:08:03.914Z] [DEBUG] Loaded event: guildCreate (once: false)
+[2026-05-01T09:08:03.916Z] [DEBUG] Loaded event: guildDelete (once: false)
+[2026-05-01T09:08:03.916Z] [SUCCESS] Events loaded — Total: 4
+[2026-05-01T09:08:03.920Z] [DEBUG] Loaded job: AutoCloseTickets (interval: 3600000ms)
+[2026-05-01T09:08:03.921Z] [SUCCESS] Jobs loaded — Total: 1
+[2026-05-01T09:08:03.921Z] [WARN] Registering application commands...
+[2026-05-01T09:08:04.041Z] [SUCCESS] Ticket system ready — Logged in as TicketSystem#3897
+[2026-05-01T09:08:04.656Z] [SUCCESS] Registered 18 commands globally.
+[2026-05-01T09:08:46.031Z] [WARN] SIGINT received — shutting down gracefully...
+[2026-05-01T09:08:46.033Z] [WARN] Shutting down gracefully...
+[2026-05-01T09:08:46.041Z] [WARN] MongoDB disconnected.
+[2026-05-01T09:08:46.043Z] [INFO] MongoDB disconnected gracefully.
+[2026-05-01T09:08:46.237Z] [INFO] Redis disconnected gracefully.
+[2026-05-01T09:08:47.995Z] [WARN] Connecting to Discord... (attempt 1)
+[2026-05-01T09:08:49.809Z] [SUCCESS] MongoDB connected successfully.
+[2026-05-01T09:08:49.827Z] [DEBUG] Models loaded from C:\Users\KATAI\Desktop\GalaxyWorkSpace\TicketSystem\TicketSystem\src\database\models
+[2026-05-01T09:08:49.828Z] [INFO] MongoDB connecting to database: prod
+[2026-05-01T09:08:50.094Z] [SUCCESS] Redis connected successfully.
+[2026-05-01T09:08:51.548Z] [DEBUG] Loaded slash command: adduser
+[2026-05-01T09:08:51.551Z] [DEBUG] Loaded slash command: close
+[2026-05-01T09:08:51.554Z] [DEBUG] Loaded slash command: decreasepoints
+[2026-05-01T09:08:51.556Z] [DEBUG] Loaded slash command: delete
+[2026-05-01T09:08:51.557Z] [DEBUG] Loaded slash command: increasepoints
+[2026-05-01T09:08:51.559Z] [DEBUG] Loaded slash command: ping_message_original
+[2026-05-01T09:08:51.561Z] [DEBUG] Loaded slash command: move
+[2026-05-01T09:08:51.563Z] [DEBUG] Loaded slash command: mypoints
+[2026-05-01T09:08:51.565Z] [DEBUG] Loaded slash command: new
+[2026-05-01T09:08:51.567Z] [DEBUG] Loaded slash command: open
+[2026-05-01T09:08:51.569Z] [DEBUG] Loaded slash command: removeuser
+[2026-05-01T09:08:51.570Z] [DEBUG] Loaded slash command: rename
+[2026-05-01T09:08:51.571Z] [DEBUG] Loaded slash command: ping_slash
+[2026-05-01T09:08:51.573Z] [DEBUG] Loaded slash command: staffpoints
+[2026-05-01T09:08:51.575Z] [DEBUG] Loaded slash command: staffrank
+[2026-05-01T09:08:51.577Z] [DEBUG] Loaded slash command: stats
+[2026-05-01T09:08:51.578Z] [DEBUG] Loaded slash command: tickethelp
+[2026-05-01T09:08:51.582Z] [DEBUG] Loaded slash command: userhelp
+[2026-05-01T09:08:51.585Z] [DEBUG] Loaded prefix command: adduser
+[2026-05-01T09:08:51.586Z] [DEBUG] Loaded prefix command: autoresponder_base
+[2026-05-01T09:08:51.588Z] [DEBUG] Loaded prefix command: close
+[2026-05-01T09:08:51.590Z] [DEBUG] Loaded prefix command: decreasepoints
+[2026-05-01T09:08:51.592Z] [DEBUG] Loaded prefix command: delete
+[2026-05-01T09:08:51.594Z] [DEBUG] Loaded prefix command: increasepoints
+[2026-05-01T09:08:51.595Z] [DEBUG] Loaded prefix command: mypoints
+[2026-05-01T09:08:51.597Z] [DEBUG] Loaded prefix command: open
+[2026-05-01T09:08:51.598Z] [DEBUG] Loaded prefix command: ping
+[2026-05-01T09:08:51.599Z] [DEBUG] Loaded prefix command: remove
+[2026-05-01T09:08:51.600Z] [DEBUG] Loaded prefix command: rename
+[2026-05-01T09:08:51.602Z] [DEBUG] Loaded prefix command: setup
+[2026-05-01T09:08:51.604Z] [DEBUG] Loaded prefix command: staffpoints
+[2026-05-01T09:08:51.605Z] [DEBUG] Loaded prefix command: staffrank
+[2026-05-01T09:08:51.606Z] [DEBUG] Loaded prefix command: stats
+[2026-05-01T09:08:51.608Z] [DEBUG] Loaded prefix command: tickethelp
+[2026-05-01T09:08:51.610Z] [DEBUG] Loaded prefix command: userhelp
+[2026-05-01T09:08:51.610Z] [SUCCESS] Commands loaded — Slash: 18 | Prefix: 17 | Context: 0
+[2026-05-01T09:08:51.614Z] [DEBUG] Loaded button: cancel_close
+[2026-05-01T09:08:51.616Z] [DEBUG] Loaded button: staffButton
+[2026-05-01T09:08:51.618Z] [DEBUG] Loaded button: ticket_close
+[2026-05-01T09:08:51.619Z] [DEBUG] Loaded button: confirm_close
+[2026-05-01T09:08:51.620Z] [DEBUG] Loaded button: ticket_delete
+[2026-05-01T09:08:51.622Z] [DEBUG] Loaded button: ticket_open
+[2026-05-01T09:08:51.625Z] [DEBUG] Loaded button: ticket_complaint
+[2026-05-01T09:08:51.626Z] [DEBUG] Loaded button: ticket_contact
+[2026-05-01T09:08:51.627Z] [DEBUG] Loaded button: ticket_guide
+[2026-05-01T09:08:51.628Z] [DEBUG] Loaded button: ticket_staff_complaint
+[2026-05-01T09:08:51.629Z] [DEBUG] Loaded button: ticket_verify
+[2026-05-01T09:08:52.016Z] [DEBUG] Loaded button: ticket_transcript
+[2026-05-01T09:08:52.018Z] [DEBUG] Loaded modal: /^ticketform_/
+[2026-05-01T09:08:52.018Z] [SUCCESS] Components loaded — Buttons: 12 | Selects: 0 | Modals: 1 | Autocomplete: 0
+[2026-05-01T09:08:52.020Z] [DEBUG] Loaded event: ready (once: true)
+[2026-05-01T09:08:52.022Z] [DEBUG] Loaded event: channelDelete (once: false)
+[2026-05-01T09:08:52.023Z] [DEBUG] Loaded event: guildCreate (once: false)
+[2026-05-01T09:08:52.024Z] [DEBUG] Loaded event: guildDelete (once: false)
+[2026-05-01T09:08:52.024Z] [SUCCESS] Events loaded — Total: 4
+[2026-05-01T09:08:52.028Z] [DEBUG] Loaded job: AutoCloseTickets (interval: 3600000ms)
+[2026-05-01T09:08:52.028Z] [SUCCESS] Jobs loaded — Total: 1
+[2026-05-01T09:08:52.028Z] [WARN] Registering application commands...
+[2026-05-01T09:08:52.149Z] [SUCCESS] Ticket system ready — Logged in as TicketSystem#3897
+[2026-05-01T09:08:52.425Z] [SUCCESS] Registered 18 commands globally.
+[2026-05-01T09:12:04.689Z] [WARN] SIGINT received — shutting down gracefully...
+[2026-05-01T09:12:04.690Z] [WARN] Shutting down gracefully...
+[2026-05-01T09:12:04.697Z] [WARN] MongoDB disconnected.
+[2026-05-01T09:12:04.699Z] [INFO] MongoDB disconnected gracefully.
+[2026-05-01T09:12:04.839Z] [WARN] SIGINT received — shutting down gracefully...
+[2026-05-01T09:12:04.840Z] [WARN] Shutting down gracefully...
+[2026-05-01T09:12:04.891Z] [INFO] Redis disconnected gracefully.
+[2026-05-01T09:16:10.656Z] [WARN] Connecting to Discord... (attempt 1)
+[2026-05-01T09:16:12.510Z] [SUCCESS] MongoDB connected successfully.
+[2026-05-01T09:16:12.526Z] [DEBUG] Models loaded from C:\Users\KATAI\Desktop\GalaxyWorkSpace\TicketSystem\TicketSystem\src\database\models
+[2026-05-01T09:16:12.527Z] [INFO] MongoDB connecting to database: prod
+[2026-05-01T09:16:12.791Z] [SUCCESS] Redis connected successfully.
+[2026-05-01T09:16:14.328Z] [DEBUG] Loaded slash command: adduser
+[2026-05-01T09:16:14.331Z] [DEBUG] Loaded slash command: close
+[2026-05-01T09:16:14.334Z] [DEBUG] Loaded slash command: decreasepoints
+[2026-05-01T09:16:14.336Z] [DEBUG] Loaded slash command: delete
+[2026-05-01T09:16:14.338Z] [DEBUG] Loaded slash command: increasepoints
+[2026-05-01T09:16:14.340Z] [DEBUG] Loaded slash command: ping_message_original
+[2026-05-01T09:16:14.342Z] [DEBUG] Loaded slash command: move
+[2026-05-01T09:16:14.344Z] [DEBUG] Loaded slash command: mypoints
+[2026-05-01T09:16:14.347Z] [DEBUG] Loaded slash command: new
+[2026-05-01T09:16:14.352Z] [DEBUG] Loaded slash command: open
+[2026-05-01T09:16:14.355Z] [DEBUG] Loaded slash command: removeuser
+[2026-05-01T09:16:14.357Z] [DEBUG] Loaded slash command: rename
+[2026-05-01T09:16:14.359Z] [DEBUG] Loaded slash command: ping_slash
+[2026-05-01T09:16:14.360Z] [DEBUG] Loaded slash command: staffpoints
+[2026-05-01T09:16:14.361Z] [DEBUG] Loaded slash command: staffrank
+[2026-05-01T09:16:14.363Z] [DEBUG] Loaded slash command: stats
+[2026-05-01T09:16:14.364Z] [DEBUG] Loaded slash command: tickethelp
+[2026-05-01T09:16:14.367Z] [DEBUG] Loaded slash command: userhelp
+[2026-05-01T09:16:14.370Z] [DEBUG] Loaded prefix command: adduser
+[2026-05-01T09:16:14.372Z] [DEBUG] Loaded prefix command: autoresponder_base
+[2026-05-01T09:16:14.373Z] [DEBUG] Loaded prefix command: close
+[2026-05-01T09:16:14.375Z] [DEBUG] Loaded prefix command: decreasepoints
+[2026-05-01T09:16:14.377Z] [DEBUG] Loaded prefix command: delete
+[2026-05-01T09:16:14.378Z] [DEBUG] Loaded prefix command: increasepoints
+[2026-05-01T09:16:14.380Z] [DEBUG] Loaded prefix command: mypoints
+[2026-05-01T09:16:14.383Z] [DEBUG] Loaded prefix command: open
+[2026-05-01T09:16:14.384Z] [DEBUG] Loaded prefix command: ping
+[2026-05-01T09:16:14.386Z] [DEBUG] Loaded prefix command: remove
+[2026-05-01T09:16:14.387Z] [DEBUG] Loaded prefix command: rename
+[2026-05-01T09:16:14.390Z] [DEBUG] Loaded prefix command: setup
+[2026-05-01T09:16:14.392Z] [DEBUG] Loaded prefix command: staffpoints
+[2026-05-01T09:16:14.394Z] [DEBUG] Loaded prefix command: staffrank
+[2026-05-01T09:16:14.396Z] [DEBUG] Loaded prefix command: stats
+[2026-05-01T09:16:14.397Z] [DEBUG] Loaded prefix command: tickethelp
+[2026-05-01T09:16:14.400Z] [DEBUG] Loaded prefix command: userhelp
+[2026-05-01T09:16:14.400Z] [SUCCESS] Commands loaded — Slash: 18 | Prefix: 17 | Context: 0
+[2026-05-01T09:16:14.404Z] [DEBUG] Loaded button: cancel_close
+[2026-05-01T09:16:14.407Z] [DEBUG] Loaded button: staffButton
+[2026-05-01T09:16:14.409Z] [DEBUG] Loaded button: ticket_close
+[2026-05-01T09:16:14.411Z] [DEBUG] Loaded button: confirm_close
+[2026-05-01T09:16:14.413Z] [DEBUG] Loaded button: ticket_delete
+[2026-05-01T09:16:14.415Z] [DEBUG] Loaded button: ticket_open
+[2026-05-01T09:16:14.418Z] [DEBUG] Loaded button: ticket_complaint
+[2026-05-01T09:16:14.419Z] [DEBUG] Loaded button: ticket_contact
+[2026-05-01T09:16:14.421Z] [DEBUG] Loaded button: ticket_guide
+[2026-05-01T09:16:14.422Z] [DEBUG] Loaded button: ticket_staff_complaint
+[2026-05-01T09:16:14.424Z] [DEBUG] Loaded button: ticket_verify
+[2026-05-01T09:16:14.828Z] [DEBUG] Loaded button: ticket_transcript
+[2026-05-01T09:16:14.830Z] [DEBUG] Loaded modal: /^ticketform_/
+[2026-05-01T09:16:14.830Z] [SUCCESS] Components loaded — Buttons: 12 | Selects: 0 | Modals: 1 | Autocomplete: 0
+[2026-05-01T09:16:14.832Z] [DEBUG] Loaded event: ready (once: true)
+[2026-05-01T09:16:14.834Z] [DEBUG] Loaded event: channelDelete (once: false)
+[2026-05-01T09:16:14.835Z] [DEBUG] Loaded event: guildCreate (once: false)
+[2026-05-01T09:16:14.836Z] [DEBUG] Loaded event: guildDelete (once: false)
+[2026-05-01T09:16:14.836Z] [SUCCESS] Events loaded — Total: 4
+[2026-05-01T09:16:14.840Z] [DEBUG] Loaded job: AutoCloseTickets (interval: 3600000ms)
+[2026-05-01T09:16:14.840Z] [SUCCESS] Jobs loaded — Total: 1
+[2026-05-01T09:16:14.841Z] [WARN] Registering application commands...
+[2026-05-01T09:16:14.961Z] [SUCCESS] Ticket system ready — Logged in as TicketSystem#3897
+[2026-05-01T09:16:15.273Z] [SUCCESS] Registered 18 commands globally.
+[2026-05-01T09:22:08.657Z] [WARN] SIGINT received — shutting down gracefully...
+[2026-05-01T09:22:08.658Z] [WARN] Shutting down gracefully...
+[2026-05-01T09:22:08.666Z] [WARN] MongoDB disconnected.
+[2026-05-01T09:22:08.668Z] [INFO] MongoDB disconnected gracefully.
+[2026-05-01T09:22:08.818Z] [WARN] SIGINT received — shutting down gracefully...
+[2026-05-01T09:22:08.819Z] [WARN] Shutting down gracefully...
+[2026-05-01T09:22:08.864Z] [INFO] Redis disconnected gracefully.
+[2026-05-01T09:23:25.017Z] [WARN] Connecting to Discord... (attempt 1)
+[2026-05-01T09:23:26.818Z] [SUCCESS] MongoDB connected successfully.
+[2026-05-01T09:23:26.833Z] [DEBUG] Models loaded from C:\Users\KATAI\Desktop\GalaxyWorkSpace\TicketSystem\TicketSystem\src\database\models
+[2026-05-01T09:23:26.834Z] [INFO] MongoDB connecting to database: prod
+[2026-05-01T09:23:27.097Z] [SUCCESS] Redis connected successfully.
+[2026-05-01T09:23:28.620Z] [DEBUG] Loaded slash command: adduser
+[2026-05-01T09:23:28.623Z] [DEBUG] Loaded slash command: close
+[2026-05-01T09:23:28.626Z] [DEBUG] Loaded slash command: decreasepoints
+[2026-05-01T09:23:28.628Z] [DEBUG] Loaded slash command: delete
+[2026-05-01T09:23:28.630Z] [DEBUG] Loaded slash command: increasepoints
+[2026-05-01T09:23:28.632Z] [DEBUG] Loaded slash command: ping_message_original
+[2026-05-01T09:23:28.634Z] [DEBUG] Loaded slash command: move
+[2026-05-01T09:23:28.636Z] [DEBUG] Loaded slash command: mypoints
+[2026-05-01T09:23:28.639Z] [DEBUG] Loaded slash command: new
+[2026-05-01T09:23:28.641Z] [DEBUG] Loaded slash command: open
+[2026-05-01T09:23:28.643Z] [DEBUG] Loaded slash command: removeuser
+[2026-05-01T09:23:28.644Z] [DEBUG] Loaded slash command: rename
+[2026-05-01T09:23:28.646Z] [DEBUG] Loaded slash command: ping_slash
+[2026-05-01T09:23:28.647Z] [DEBUG] Loaded slash command: staffpoints
+[2026-05-01T09:23:28.649Z] [DEBUG] Loaded slash command: staffrank
+[2026-05-01T09:23:28.651Z] [DEBUG] Loaded slash command: stats
+[2026-05-01T09:23:28.652Z] [DEBUG] Loaded slash command: tickethelp
+[2026-05-01T09:23:28.655Z] [DEBUG] Loaded slash command: userhelp
+[2026-05-01T09:23:28.658Z] [DEBUG] Loaded prefix command: adduser
+[2026-05-01T09:23:28.659Z] [DEBUG] Loaded prefix command: autoresponder_base
+[2026-05-01T09:23:28.660Z] [DEBUG] Loaded prefix command: close
+[2026-05-01T09:23:28.662Z] [DEBUG] Loaded prefix command: decreasepoints
+[2026-05-01T09:23:28.663Z] [DEBUG] Loaded prefix command: delete
+[2026-05-01T09:23:28.666Z] [DEBUG] Loaded prefix command: increasepoints
+[2026-05-01T09:23:28.667Z] [DEBUG] Loaded prefix command: mypoints
+[2026-05-01T09:23:28.669Z] [DEBUG] Loaded prefix command: open
+[2026-05-01T09:23:28.670Z] [DEBUG] Loaded prefix command: ping
+[2026-05-01T09:23:28.672Z] [DEBUG] Loaded prefix command: remove
+[2026-05-01T09:23:28.673Z] [DEBUG] Loaded prefix command: rename
+[2026-05-01T09:23:28.675Z] [DEBUG] Loaded prefix command: setup
+[2026-05-01T09:23:28.678Z] [DEBUG] Loaded prefix command: staffpoints
+[2026-05-01T09:23:28.679Z] [DEBUG] Loaded prefix command: staffrank
+[2026-05-01T09:23:28.681Z] [DEBUG] Loaded prefix command: stats
+[2026-05-01T09:23:28.683Z] [DEBUG] Loaded prefix command: tickethelp
+[2026-05-01T09:23:28.684Z] [DEBUG] Loaded prefix command: userhelp
+[2026-05-01T09:23:28.685Z] [SUCCESS] Commands loaded — Slash: 18 | Prefix: 17 | Context: 0
+[2026-05-01T09:23:28.689Z] [DEBUG] Loaded button: cancel_close
+[2026-05-01T09:23:28.691Z] [DEBUG] Loaded button: staffButton
+[2026-05-01T09:23:28.692Z] [DEBUG] Loaded button: ticket_close
+[2026-05-01T09:23:28.693Z] [DEBUG] Loaded button: confirm_close
+[2026-05-01T09:23:28.695Z] [DEBUG] Loaded button: ticket_delete
+[2026-05-01T09:23:28.696Z] [DEBUG] Loaded button: ticket_open
+[2026-05-01T09:23:28.699Z] [DEBUG] Loaded button: ticket_complaint
+[2026-05-01T09:23:28.700Z] [DEBUG] Loaded button: ticket_contact
+[2026-05-01T09:23:28.701Z] [DEBUG] Loaded button: ticket_guide
+[2026-05-01T09:23:28.702Z] [DEBUG] Loaded button: ticket_staff_complaint
+[2026-05-01T09:23:28.702Z] [DEBUG] Loaded button: ticket_verify
+[2026-05-01T09:23:29.072Z] [DEBUG] Loaded button: ticket_transcript
+[2026-05-01T09:23:29.074Z] [DEBUG] Loaded modal: /^ticketform_/
+[2026-05-01T09:23:29.074Z] [SUCCESS] Components loaded — Buttons: 12 | Selects: 0 | Modals: 1 | Autocomplete: 0
+[2026-05-01T09:23:29.076Z] [DEBUG] Loaded event: ready (once: true)
+[2026-05-01T09:23:29.077Z] [DEBUG] Loaded event: channelDelete (once: false)
+[2026-05-01T09:23:29.078Z] [DEBUG] Loaded event: guildCreate (once: false)
+[2026-05-01T09:23:29.079Z] [DEBUG] Loaded event: guildDelete (once: false)
+[2026-05-01T09:23:29.079Z] [SUCCESS] Events loaded — Total: 4
+[2026-05-01T09:23:29.083Z] [DEBUG] Loaded job: AutoCloseTickets (interval: 3600000ms)
+[2026-05-01T09:23:29.084Z] [SUCCESS] Jobs loaded — Total: 1
+[2026-05-01T09:23:29.084Z] [WARN] Registering application commands...
+[2026-05-01T09:23:29.202Z] [SUCCESS] Ticket system ready — Logged in as TicketSystem#3897
+[2026-05-01T09:23:29.481Z] [SUCCESS] Registered 18 commands globally.
+[2026-05-01T09:30:57.439Z] [WARN] SIGINT received — shutting down gracefully...
+[2026-05-01T09:30:57.441Z] [WARN] Shutting down gracefully...
+[2026-05-01T09:30:57.449Z] [WARN] MongoDB disconnected.
+[2026-05-01T09:30:57.451Z] [INFO] MongoDB disconnected gracefully.
+[2026-05-01T09:30:57.644Z] [INFO] Redis disconnected gracefully.
+[2026-05-01T09:30:59.577Z] [WARN] Connecting to Discord... (attempt 1)
+[2026-05-01T09:31:01.416Z] [SUCCESS] MongoDB connected successfully.
+[2026-05-01T09:31:01.432Z] [DEBUG] Models loaded from C:\Users\KATAI\Desktop\GalaxyWorkSpace\TicketSystem\TicketSystem\src\database\models
+[2026-05-01T09:31:01.433Z] [INFO] MongoDB connecting to database: prod
+[2026-05-01T09:31:01.700Z] [SUCCESS] Redis connected successfully.
+[2026-05-01T09:31:03.509Z] [DEBUG] Loaded slash command: adduser
+[2026-05-01T09:31:03.512Z] [DEBUG] Loaded slash command: close
+[2026-05-01T09:31:03.515Z] [DEBUG] Loaded slash command: decreasepoints
+[2026-05-01T09:31:03.517Z] [DEBUG] Loaded slash command: delete
+[2026-05-01T09:31:03.518Z] [DEBUG] Loaded slash command: increasepoints
+[2026-05-01T09:31:03.520Z] [DEBUG] Loaded slash command: ping_message_original
+[2026-05-01T09:31:03.522Z] [DEBUG] Loaded slash command: move
+[2026-05-01T09:31:03.523Z] [DEBUG] Loaded slash command: mypoints
+[2026-05-01T09:31:03.525Z] [DEBUG] Loaded slash command: new
+[2026-05-01T09:31:03.528Z] [DEBUG] Loaded slash command: open
+[2026-05-01T09:31:03.530Z] [DEBUG] Loaded slash command: removeuser
+[2026-05-01T09:31:03.532Z] [DEBUG] Loaded slash command: rename
+[2026-05-01T09:31:03.534Z] [DEBUG] Loaded slash command: ping_slash
+[2026-05-01T09:31:03.535Z] [DEBUG] Loaded slash command: staffpoints
+[2026-05-01T09:31:03.537Z] [DEBUG] Loaded slash command: staffrank
+[2026-05-01T09:31:03.538Z] [DEBUG] Loaded slash command: stats
+[2026-05-01T09:31:03.539Z] [DEBUG] Loaded slash command: tickethelp
+[2026-05-01T09:31:03.542Z] [DEBUG] Loaded slash command: userhelp
+[2026-05-01T09:31:03.545Z] [DEBUG] Loaded prefix command: adduser
+[2026-05-01T09:31:03.546Z] [DEBUG] Loaded prefix command: autoresponder_base
+[2026-05-01T09:31:03.548Z] [DEBUG] Loaded prefix command: close
+[2026-05-01T09:31:03.550Z] [DEBUG] Loaded prefix command: decreasepoints
+[2026-05-01T09:31:03.552Z] [DEBUG] Loaded prefix command: delete
+[2026-05-01T09:31:03.554Z] [DEBUG] Loaded prefix command: increasepoints
+[2026-05-01T09:31:03.555Z] [DEBUG] Loaded prefix command: mypoints
+[2026-05-01T09:31:03.557Z] [DEBUG] Loaded prefix command: open
+[2026-05-01T09:31:03.558Z] [DEBUG] Loaded prefix command: ping
+[2026-05-01T09:31:03.559Z] [DEBUG] Loaded prefix command: remove
+[2026-05-01T09:31:03.561Z] [DEBUG] Loaded prefix command: rename
+[2026-05-01T09:31:03.562Z] [DEBUG] Loaded prefix command: setup
+[2026-05-01T09:31:03.564Z] [DEBUG] Loaded prefix command: staffpoints
+[2026-05-01T09:31:03.565Z] [DEBUG] Loaded prefix command: staffrank
+[2026-05-01T09:31:03.567Z] [DEBUG] Loaded prefix command: stats
+[2026-05-01T09:31:03.569Z] [DEBUG] Loaded prefix command: tickethelp
+[2026-05-01T09:31:03.571Z] [DEBUG] Loaded prefix command: userhelp
+[2026-05-01T09:31:03.571Z] [SUCCESS] Commands loaded — Slash: 18 | Prefix: 17 | Context: 0
+[2026-05-01T09:31:03.574Z] [DEBUG] Loaded button: cancel_close
+[2026-05-01T09:31:03.575Z] [DEBUG] Loaded button: staffButton
+[2026-05-01T09:31:03.577Z] [DEBUG] Loaded button: ticket_close
+[2026-05-01T09:31:03.578Z] [DEBUG] Loaded button: confirm_close
+[2026-05-01T09:31:03.580Z] [DEBUG] Loaded button: ticket_delete
+[2026-05-01T09:31:03.581Z] [DEBUG] Loaded button: ticket_open
+[2026-05-01T09:31:03.584Z] [DEBUG] Loaded button: ticket_complaint
+[2026-05-01T09:31:03.585Z] [DEBUG] Loaded button: ticket_contact
+[2026-05-01T09:31:03.586Z] [DEBUG] Loaded button: ticket_guide
+[2026-05-01T09:31:03.587Z] [DEBUG] Loaded button: ticket_staff_complaint
+[2026-05-01T09:31:03.587Z] [DEBUG] Loaded button: ticket_verify
+[2026-05-01T09:31:03.989Z] [DEBUG] Loaded button: ticket_transcript
+[2026-05-01T09:31:03.990Z] [DEBUG] Loaded modal: /^ticketform_/
+[2026-05-01T09:31:03.991Z] [SUCCESS] Components loaded — Buttons: 12 | Selects: 0 | Modals: 1 | Autocomplete: 0
+[2026-05-01T09:31:03.993Z] [DEBUG] Loaded event: ready (once: true)
+[2026-05-01T09:31:03.994Z] [DEBUG] Loaded event: channelDelete (once: false)
+[2026-05-01T09:31:03.995Z] [DEBUG] Loaded event: guildCreate (once: false)
+[2026-05-01T09:31:03.996Z] [DEBUG] Loaded event: guildDelete (once: false)
+[2026-05-01T09:31:03.996Z] [SUCCESS] Events loaded — Total: 4
+[2026-05-01T09:31:04.000Z] [DEBUG] Loaded job: AutoCloseTickets (interval: 3600000ms)
+[2026-05-01T09:31:04.000Z] [SUCCESS] Jobs loaded — Total: 1
+[2026-05-01T09:31:04.001Z] [WARN] Registering application commands...
+[2026-05-01T09:31:04.121Z] [SUCCESS] Ticket system ready — Logged in as TicketSystem#3897
+[2026-05-01T09:31:04.431Z] [SUCCESS] Registered 18 commands globally.
+[2026-05-01T09:31:13.235Z] [WARN] SIGINT received — shutting down gracefully...
+[2026-05-01T09:31:13.236Z] [WARN] Shutting down gracefully...
+[2026-05-01T09:31:13.243Z] [WARN] MongoDB disconnected.
+[2026-05-01T09:31:13.245Z] [INFO] MongoDB disconnected gracefully.
+[2026-05-01T09:31:13.438Z] [INFO] Redis disconnected gracefully.
+[2026-05-01T09:31:15.089Z] [WARN] Connecting to Discord... (attempt 1)
+[2026-05-01T09:31:16.841Z] [SUCCESS] MongoDB connected successfully.
+[2026-05-01T09:31:16.857Z] [DEBUG] Models loaded from C:\Users\KATAI\Desktop\GalaxyWorkSpace\TicketSystem\TicketSystem\src\database\models
+[2026-05-01T09:31:16.857Z] [INFO] MongoDB connecting to database: test
+[2026-05-01T09:31:17.123Z] [SUCCESS] Redis connected successfully.
+[2026-05-01T09:31:18.551Z] [DEBUG] Loaded slash command: adduser
+[2026-05-01T09:31:18.555Z] [DEBUG] Loaded slash command: close
+[2026-05-01T09:31:18.558Z] [DEBUG] Loaded slash command: decreasepoints
+[2026-05-01T09:31:18.559Z] [DEBUG] Loaded slash command: delete
+[2026-05-01T09:31:18.561Z] [DEBUG] Loaded slash command: increasepoints
+[2026-05-01T09:31:18.563Z] [DEBUG] Loaded slash command: ping_message_original
+[2026-05-01T09:31:18.565Z] [DEBUG] Loaded slash command: move
+[2026-05-01T09:31:18.567Z] [DEBUG] Loaded slash command: mypoints
+[2026-05-01T09:31:18.570Z] [DEBUG] Loaded slash command: new
+[2026-05-01T09:31:18.574Z] [DEBUG] Loaded slash command: open
+[2026-05-01T09:31:18.576Z] [DEBUG] Loaded slash command: removeuser
+[2026-05-01T09:31:18.577Z] [DEBUG] Loaded slash command: rename
+[2026-05-01T09:31:18.578Z] [DEBUG] Loaded slash command: ping_slash
+[2026-05-01T09:31:18.579Z] [DEBUG] Loaded slash command: staffpoints
+[2026-05-01T09:31:18.580Z] [DEBUG] Loaded slash command: staffrank
+[2026-05-01T09:31:18.582Z] [DEBUG] Loaded slash command: stats
+[2026-05-01T09:31:18.584Z] [DEBUG] Loaded slash command: tickethelp
+[2026-05-01T09:31:18.587Z] [DEBUG] Loaded slash command: userhelp
+[2026-05-01T09:31:18.589Z] [DEBUG] Loaded prefix command: adduser
+[2026-05-01T09:31:18.590Z] [DEBUG] Loaded prefix command: autoresponder_base
+[2026-05-01T09:31:18.593Z] [DEBUG] Loaded prefix command: close
+[2026-05-01T09:31:18.594Z] [DEBUG] Loaded prefix command: decreasepoints
+[2026-05-01T09:31:18.596Z] [DEBUG] Loaded prefix command: delete
+[2026-05-01T09:31:18.597Z] [DEBUG] Loaded prefix command: increasepoints
+[2026-05-01T09:31:18.600Z] [DEBUG] Loaded prefix command: mypoints
+[2026-05-01T09:31:18.602Z] [DEBUG] Loaded prefix command: open
+[2026-05-01T09:31:18.604Z] [DEBUG] Loaded prefix command: ping
+[2026-05-01T09:31:18.606Z] [DEBUG] Loaded prefix command: remove
+[2026-05-01T09:31:18.607Z] [DEBUG] Loaded prefix command: rename
+[2026-05-01T09:31:18.609Z] [DEBUG] Loaded prefix command: setup
+[2026-05-01T09:31:18.610Z] [DEBUG] Loaded prefix command: staffpoints
+[2026-05-01T09:31:18.612Z] [DEBUG] Loaded prefix command: staffrank
+[2026-05-01T09:31:18.613Z] [DEBUG] Loaded prefix command: stats
+[2026-05-01T09:31:18.615Z] [DEBUG] Loaded prefix command: tickethelp
+[2026-05-01T09:31:18.617Z] [DEBUG] Loaded prefix command: userhelp
+[2026-05-01T09:31:18.618Z] [SUCCESS] Commands loaded — Slash: 18 | Prefix: 17 | Context: 0
+[2026-05-01T09:31:18.620Z] [DEBUG] Loaded button: cancel_close
+[2026-05-01T09:31:18.622Z] [DEBUG] Loaded button: staffButton
+[2026-05-01T09:31:18.624Z] [DEBUG] Loaded button: ticket_close
+[2026-05-01T09:31:18.625Z] [DEBUG] Loaded button: confirm_close
+[2026-05-01T09:31:18.626Z] [DEBUG] Loaded button: ticket_delete
+[2026-05-01T09:31:18.628Z] [DEBUG] Loaded button: ticket_open
+[2026-05-01T09:31:18.629Z] [DEBUG] Loaded button: ticket_complaint
+[2026-05-01T09:31:18.630Z] [DEBUG] Loaded button: ticket_contact
+[2026-05-01T09:31:18.631Z] [DEBUG] Loaded button: ticket_guide
+[2026-05-01T09:31:18.633Z] [DEBUG] Loaded button: ticket_staff_complaint
+[2026-05-01T09:31:18.634Z] [DEBUG] Loaded button: ticket_verify
+[2026-05-01T09:31:19.002Z] [DEBUG] Loaded button: ticket_transcript
+[2026-05-01T09:31:19.003Z] [DEBUG] Loaded modal: /^ticketform_/
+[2026-05-01T09:31:19.004Z] [SUCCESS] Components loaded — Buttons: 12 | Selects: 0 | Modals: 1 | Autocomplete: 0
+[2026-05-01T09:31:19.005Z] [DEBUG] Loaded event: ready (once: true)
+[2026-05-01T09:31:19.007Z] [DEBUG] Loaded event: channelDelete (once: false)
+[2026-05-01T09:31:19.008Z] [DEBUG] Loaded event: guildCreate (once: false)
+[2026-05-01T09:31:19.009Z] [DEBUG] Loaded event: guildDelete (once: false)
+[2026-05-01T09:31:19.009Z] [SUCCESS] Events loaded — Total: 4
+[2026-05-01T09:31:19.013Z] [DEBUG] Loaded job: AutoCloseTickets (interval: 3600000ms)
+[2026-05-01T09:31:19.014Z] [SUCCESS] Jobs loaded — Total: 1
+[2026-05-01T09:31:19.014Z] [WARN] Registering application commands...
+[2026-05-01T09:31:19.134Z] [SUCCESS] Ticket system ready — Logged in as TicketSystem#3897
+[2026-05-01T09:31:19.558Z] [SUCCESS] Registered 18 commands globally.
+[2026-05-01T09:31:36.719Z] [WARN] SIGINT received — shutting down gracefully...
+[2026-05-01T09:31:36.720Z] [WARN] Shutting down gracefully...
+[2026-05-01T09:31:36.729Z] [WARN] MongoDB disconnected.
+[2026-05-01T09:31:36.731Z] [INFO] MongoDB disconnected gracefully.
+[2026-05-01T09:31:36.927Z] [INFO] Redis disconnected gracefully.
+[2026-05-01T09:31:38.504Z] [WARN] Connecting to Discord... (attempt 1)
+[2026-05-01T09:31:40.267Z] [SUCCESS] MongoDB connected successfully.
+[2026-05-01T09:31:40.284Z] [DEBUG] Models loaded from C:\Users\KATAI\Desktop\GalaxyWorkSpace\TicketSystem\TicketSystem\src\database\models
+[2026-05-01T09:31:40.285Z] [INFO] MongoDB connecting to database: prod
+[2026-05-01T09:31:40.552Z] [SUCCESS] Redis connected successfully.
+[2026-05-01T09:31:42.027Z] [DEBUG] Loaded slash command: adduser
+[2026-05-01T09:31:42.030Z] [DEBUG] Loaded slash command: close
+[2026-05-01T09:31:42.033Z] [DEBUG] Loaded slash command: decreasepoints
+[2026-05-01T09:31:42.035Z] [DEBUG] Loaded slash command: delete
+[2026-05-01T09:31:42.037Z] [DEBUG] Loaded slash command: increasepoints
+[2026-05-01T09:31:42.038Z] [DEBUG] Loaded slash command: ping_message_original
+[2026-05-01T09:31:42.041Z] [DEBUG] Loaded slash command: move
+[2026-05-01T09:31:42.043Z] [DEBUG] Loaded slash command: mypoints
+[2026-05-01T09:31:42.046Z] [DEBUG] Loaded slash command: new
+[2026-05-01T09:31:42.049Z] [DEBUG] Loaded slash command: open
+[2026-05-01T09:31:42.051Z] [DEBUG] Loaded slash command: removeuser
+[2026-05-01T09:31:42.052Z] [DEBUG] Loaded slash command: rename
+[2026-05-01T09:31:42.054Z] [DEBUG] Loaded slash command: ping_slash
+[2026-05-01T09:31:42.056Z] [DEBUG] Loaded slash command: staffpoints
+[2026-05-01T09:31:42.058Z] [DEBUG] Loaded slash command: staffrank
+[2026-05-01T09:31:42.060Z] [DEBUG] Loaded slash command: stats
+[2026-05-01T09:31:42.061Z] [DEBUG] Loaded slash command: tickethelp
+[2026-05-01T09:31:42.064Z] [DEBUG] Loaded slash command: userhelp
+[2026-05-01T09:31:42.066Z] [DEBUG] Loaded prefix command: adduser
+[2026-05-01T09:31:42.067Z] [DEBUG] Loaded prefix command: autoresponder_base
+[2026-05-01T09:31:42.069Z] [DEBUG] Loaded prefix command: close
+[2026-05-01T09:31:42.070Z] [DEBUG] Loaded prefix command: decreasepoints
+[2026-05-01T09:31:42.072Z] [DEBUG] Loaded prefix command: delete
+[2026-05-01T09:31:42.074Z] [DEBUG] Loaded prefix command: increasepoints
+[2026-05-01T09:31:42.076Z] [DEBUG] Loaded prefix command: mypoints
+[2026-05-01T09:31:42.078Z] [DEBUG] Loaded prefix command: open
+[2026-05-01T09:31:42.079Z] [DEBUG] Loaded prefix command: ping
+[2026-05-01T09:31:42.081Z] [DEBUG] Loaded prefix command: remove
+[2026-05-01T09:31:42.082Z] [DEBUG] Loaded prefix command: rename
+[2026-05-01T09:31:42.084Z] [DEBUG] Loaded prefix command: setup
+[2026-05-01T09:31:42.086Z] [DEBUG] Loaded prefix command: staffpoints
+[2026-05-01T09:31:42.087Z] [DEBUG] Loaded prefix command: staffrank
+[2026-05-01T09:31:42.089Z] [DEBUG] Loaded prefix command: stats
+[2026-05-01T09:31:42.092Z] [DEBUG] Loaded prefix command: tickethelp
+[2026-05-01T09:31:42.094Z] [DEBUG] Loaded prefix command: userhelp
+[2026-05-01T09:31:42.095Z] [SUCCESS] Commands loaded — Slash: 18 | Prefix: 17 | Context: 0
+[2026-05-01T09:31:42.097Z] [DEBUG] Loaded button: cancel_close
+[2026-05-01T09:31:42.099Z] [DEBUG] Loaded button: staffButton
+[2026-05-01T09:31:42.100Z] [DEBUG] Loaded button: ticket_close
+[2026-05-01T09:31:42.102Z] [DEBUG] Loaded button: confirm_close
+[2026-05-01T09:31:42.103Z] [DEBUG] Loaded button: ticket_delete
+[2026-05-01T09:31:42.104Z] [DEBUG] Loaded button: ticket_open
+[2026-05-01T09:31:42.108Z] [DEBUG] Loaded button: ticket_complaint
+[2026-05-01T09:31:42.109Z] [DEBUG] Loaded button: ticket_contact
+[2026-05-01T09:31:42.110Z] [DEBUG] Loaded button: ticket_guide
+[2026-05-01T09:31:42.110Z] [DEBUG] Loaded button: ticket_staff_complaint
+[2026-05-01T09:31:42.111Z] [DEBUG] Loaded button: ticket_verify
+[2026-05-01T09:31:42.480Z] [DEBUG] Loaded button: ticket_transcript
+[2026-05-01T09:31:42.482Z] [DEBUG] Loaded modal: /^ticketform_/
+[2026-05-01T09:31:42.482Z] [SUCCESS] Components loaded — Buttons: 12 | Selects: 0 | Modals: 1 | Autocomplete: 0
+[2026-05-01T09:31:42.484Z] [DEBUG] Loaded event: ready (once: true)
+[2026-05-01T09:31:42.486Z] [DEBUG] Loaded event: channelDelete (once: false)
+[2026-05-01T09:31:42.486Z] [DEBUG] Loaded event: guildCreate (once: false)
+[2026-05-01T09:31:42.487Z] [DEBUG] Loaded event: guildDelete (once: false)
+[2026-05-01T09:31:42.488Z] [SUCCESS] Events loaded — Total: 4
+[2026-05-01T09:31:42.492Z] [DEBUG] Loaded job: AutoCloseTickets (interval: 3600000ms)
+[2026-05-01T09:31:42.492Z] [SUCCESS] Jobs loaded — Total: 1
+[2026-05-01T09:31:42.493Z] [WARN] Registering application commands...
+[2026-05-01T09:31:42.622Z] [SUCCESS] Ticket system ready — Logged in as TicketSystem#3897
+[2026-05-01T09:31:42.886Z] [SUCCESS] Registered 18 commands globally.
+[2026-05-01T09:31:44.263Z] [WARN] SIGINT received — shutting down gracefully...
+[2026-05-01T09:31:44.264Z] [WARN] Shutting down gracefully...
+[2026-05-01T09:31:44.270Z] [WARN] MongoDB disconnected.
+[2026-05-01T09:31:44.274Z] [INFO] MongoDB disconnected gracefully.
+[2026-05-01T09:31:44.471Z] [INFO] Redis disconnected gracefully.
+[2026-05-01T09:34:53.061Z] [WARN] Connecting to Discord... (attempt 1)
+[2026-05-01T09:34:54.856Z] [SUCCESS] MongoDB connected successfully.
+[2026-05-01T09:34:54.872Z] [DEBUG] Models loaded from C:\Users\KATAI\Desktop\GalaxyWorkSpace\TicketSystem\TicketSystem\src\database\models
+[2026-05-01T09:34:54.872Z] [INFO] MongoDB connecting to database: prod
+[2026-05-01T09:34:55.139Z] [SUCCESS] Redis connected successfully.
+[2026-05-01T09:34:57.755Z] [DEBUG] Loaded slash command: adduser
+[2026-05-01T09:34:57.758Z] [DEBUG] Loaded slash command: close
+[2026-05-01T09:34:57.761Z] [DEBUG] Loaded slash command: decreasepoints
+[2026-05-01T09:34:57.763Z] [DEBUG] Loaded slash command: delete
+[2026-05-01T09:34:57.764Z] [DEBUG] Loaded slash command: increasepoints
+[2026-05-01T09:34:57.766Z] [DEBUG] Loaded slash command: ping_message_original
+[2026-05-01T09:34:57.768Z] [DEBUG] Loaded slash command: move
+[2026-05-01T09:34:57.770Z] [DEBUG] Loaded slash command: mypoints
+[2026-05-01T09:34:57.772Z] [DEBUG] Loaded slash command: new
+[2026-05-01T09:34:57.776Z] [DEBUG] Loaded slash command: open
+[2026-05-01T09:34:57.778Z] [DEBUG] Loaded slash command: removeuser
+[2026-05-01T09:34:57.779Z] [DEBUG] Loaded slash command: rename
+[2026-05-01T09:34:57.781Z] [DEBUG] Loaded slash command: ping_slash
+[2026-05-01T09:34:57.782Z] [DEBUG] Loaded slash command: staffpoints
+[2026-05-01T09:34:57.784Z] [DEBUG] Loaded slash command: staffrank
+[2026-05-01T09:34:57.786Z] [DEBUG] Loaded slash command: stats
+[2026-05-01T09:34:57.788Z] [DEBUG] Loaded slash command: tickethelp
+[2026-05-01T09:34:57.791Z] [DEBUG] Loaded slash command: userhelp
+[2026-05-01T09:34:57.794Z] [DEBUG] Loaded prefix command: adduser
+[2026-05-01T09:34:57.796Z] [DEBUG] Loaded prefix command: autoresponder_base
+[2026-05-01T09:34:57.797Z] [DEBUG] Loaded prefix command: close
+[2026-05-01T09:34:57.799Z] [DEBUG] Loaded prefix command: decreasepoints
+[2026-05-01T09:34:57.801Z] [DEBUG] Loaded prefix command: delete
+[2026-05-01T09:34:57.803Z] [DEBUG] Loaded prefix command: increasepoints
+[2026-05-01T09:34:57.806Z] [DEBUG] Loaded prefix command: mypoints
+[2026-05-01T09:34:57.808Z] [DEBUG] Loaded prefix command: open
+[2026-05-01T09:34:57.809Z] [DEBUG] Loaded prefix command: ping
+[2026-05-01T09:34:57.811Z] [DEBUG] Loaded prefix command: remove
+[2026-05-01T09:34:57.813Z] [DEBUG] Loaded prefix command: rename
+[2026-05-01T09:34:57.814Z] [DEBUG] Loaded prefix command: setup
+[2026-05-01T09:34:57.816Z] [DEBUG] Loaded prefix command: staffpoints
+[2026-05-01T09:34:57.818Z] [DEBUG] Loaded prefix command: staffrank
+[2026-05-01T09:34:57.820Z] [DEBUG] Loaded prefix command: stats
+[2026-05-01T09:34:57.821Z] [DEBUG] Loaded prefix command: tickethelp
+[2026-05-01T09:34:57.823Z] [DEBUG] Loaded prefix command: userhelp
+[2026-05-01T09:34:57.823Z] [SUCCESS] Commands loaded — Slash: 18 | Prefix: 17 | Context: 0
+[2026-05-01T09:34:57.826Z] [DEBUG] Loaded button: cancel_close
+[2026-05-01T09:34:57.827Z] [DEBUG] Loaded button: staffButton
+[2026-05-01T09:34:57.829Z] [DEBUG] Loaded button: ticket_close
+[2026-05-01T09:34:57.831Z] [DEBUG] Loaded button: confirm_close
+[2026-05-01T09:34:57.832Z] [DEBUG] Loaded button: ticket_delete
+[2026-05-01T09:34:57.833Z] [DEBUG] Loaded button: ticket_open
+[2026-05-01T09:34:57.836Z] [DEBUG] Loaded button: ticket_complaint
+[2026-05-01T09:34:57.837Z] [DEBUG] Loaded button: ticket_contact
+[2026-05-01T09:34:57.838Z] [DEBUG] Loaded button: ticket_guide
+[2026-05-01T09:34:57.839Z] [DEBUG] Loaded button: ticket_staff_complaint
+[2026-05-01T09:34:57.840Z] [DEBUG] Loaded button: ticket_verify
+[2026-05-01T09:34:58.247Z] [DEBUG] Loaded button: ticket_transcript
+[2026-05-01T09:34:58.254Z] [DEBUG] Loaded modal: /^ticketform_/
+[2026-05-01T09:34:58.254Z] [SUCCESS] Components loaded — Buttons: 12 | Selects: 0 | Modals: 1 | Autocomplete: 0
+[2026-05-01T09:34:58.257Z] [DEBUG] Loaded event: ready (once: true)
+[2026-05-01T09:34:58.258Z] [DEBUG] Loaded event: channelDelete (once: false)
+[2026-05-01T09:34:58.259Z] [DEBUG] Loaded event: guildCreate (once: false)
+[2026-05-01T09:34:58.260Z] [DEBUG] Loaded event: guildDelete (once: false)
+[2026-05-01T09:34:58.260Z] [SUCCESS] Events loaded — Total: 4
+[2026-05-01T09:34:58.270Z] [DEBUG] Loaded job: AutoCloseTickets (interval: 3600000ms)
+[2026-05-01T09:34:58.270Z] [SUCCESS] Jobs loaded — Total: 1
+[2026-05-01T09:34:58.270Z] [WARN] Registering application commands...
+[2026-05-01T09:34:58.391Z] [SUCCESS] Ticket system ready — Logged in as TicketSystem#3897
+[2026-05-01T09:34:58.707Z] [SUCCESS] Registered 18 commands globally.
+[2026-05-01T09:36:27.770Z] [WARN] SIGINT received — shutting down gracefully...
+[2026-05-01T09:36:27.772Z] [WARN] Shutting down gracefully...
+[2026-05-01T09:36:27.779Z] [WARN] MongoDB disconnected.
+[2026-05-01T09:36:27.780Z] [INFO] MongoDB disconnected gracefully.
+[2026-05-01T09:36:27.977Z] [INFO] Redis disconnected gracefully.
+[2026-05-01T09:36:29.744Z] [WARN] Connecting to Discord... (attempt 1)
+[2026-05-01T09:36:31.583Z] [SUCCESS] MongoDB connected successfully.
+[2026-05-01T09:36:31.604Z] [DEBUG] Models loaded from C:\Users\KATAI\Desktop\GalaxyWorkSpace\TicketSystem\TicketSystem\src\database\models
+[2026-05-01T09:36:31.605Z] [INFO] MongoDB connecting to database: prod
+[2026-05-01T09:36:31.876Z] [SUCCESS] Redis connected successfully.
+[2026-05-01T09:36:33.363Z] [DEBUG] Loaded slash command: adduser
+[2026-05-01T09:36:33.367Z] [DEBUG] Loaded slash command: close
+[2026-05-01T09:36:33.370Z] [DEBUG] Loaded slash command: decreasepoints
+[2026-05-01T09:36:33.372Z] [DEBUG] Loaded slash command: delete
+[2026-05-01T09:36:33.374Z] [DEBUG] Loaded slash command: increasepoints
+[2026-05-01T09:36:33.375Z] [DEBUG] Loaded slash command: ping_message_original
+[2026-05-01T09:36:33.377Z] [DEBUG] Loaded slash command: move
+[2026-05-01T09:36:33.380Z] [DEBUG] Loaded slash command: mypoints
+[2026-05-01T09:36:33.383Z] [DEBUG] Loaded slash command: new
+[2026-05-01T09:36:33.387Z] [DEBUG] Loaded slash command: open
+[2026-05-01T09:36:33.389Z] [DEBUG] Loaded slash command: removeuser
+[2026-05-01T09:36:33.390Z] [DEBUG] Loaded slash command: rename
+[2026-05-01T09:36:33.392Z] [DEBUG] Loaded slash command: ping_slash
+[2026-05-01T09:36:33.393Z] [DEBUG] Loaded slash command: staffpoints
+[2026-05-01T09:36:33.395Z] [DEBUG] Loaded slash command: staffrank
+[2026-05-01T09:36:33.397Z] [DEBUG] Loaded slash command: stats
+[2026-05-01T09:36:33.399Z] [DEBUG] Loaded slash command: tickethelp
+[2026-05-01T09:36:33.402Z] [DEBUG] Loaded slash command: userhelp
+[2026-05-01T09:36:33.405Z] [DEBUG] Loaded prefix command: adduser
+[2026-05-01T09:36:33.406Z] [DEBUG] Loaded prefix command: autoresponder_base
+[2026-05-01T09:36:33.408Z] [DEBUG] Loaded prefix command: close
+[2026-05-01T09:36:33.409Z] [DEBUG] Loaded prefix command: decreasepoints
+[2026-05-01T09:36:33.411Z] [DEBUG] Loaded prefix command: delete
+[2026-05-01T09:36:33.412Z] [DEBUG] Loaded prefix command: increasepoints
+[2026-05-01T09:36:33.415Z] [DEBUG] Loaded prefix command: mypoints
+[2026-05-01T09:36:33.417Z] [DEBUG] Loaded prefix command: open
+[2026-05-01T09:36:33.419Z] [DEBUG] Loaded prefix command: ping
+[2026-05-01T09:36:33.421Z] [DEBUG] Loaded prefix command: remove
+[2026-05-01T09:36:33.423Z] [DEBUG] Loaded prefix command: rename
+[2026-05-01T09:36:33.425Z] [DEBUG] Loaded prefix command: setup
+[2026-05-01T09:36:33.427Z] [DEBUG] Loaded prefix command: staffpoints
+[2026-05-01T09:36:33.430Z] [DEBUG] Loaded prefix command: staffrank
+[2026-05-01T09:36:33.432Z] [DEBUG] Loaded prefix command: stats
+[2026-05-01T09:36:33.434Z] [DEBUG] Loaded prefix command: tickethelp
+[2026-05-01T09:36:33.436Z] [DEBUG] Loaded prefix command: userhelp
+[2026-05-01T09:36:33.437Z] [SUCCESS] Commands loaded — Slash: 18 | Prefix: 17 | Context: 0
+[2026-05-01T09:36:33.439Z] [DEBUG] Loaded button: cancel_close
+[2026-05-01T09:36:33.441Z] [DEBUG] Loaded button: staffButton
+[2026-05-01T09:36:33.443Z] [DEBUG] Loaded button: ticket_close
+[2026-05-01T09:36:33.444Z] [DEBUG] Loaded button: confirm_close
+[2026-05-01T09:36:33.446Z] [DEBUG] Loaded button: ticket_delete
+[2026-05-01T09:36:33.449Z] [DEBUG] Loaded button: ticket_open
+[2026-05-01T09:36:33.452Z] [DEBUG] Loaded button: ticket_complaint
+[2026-05-01T09:36:33.453Z] [DEBUG] Loaded button: ticket_contact
+[2026-05-01T09:36:33.454Z] [DEBUG] Loaded button: ticket_guide
+[2026-05-01T09:36:33.454Z] [DEBUG] Loaded button: ticket_staff_complaint
+[2026-05-01T09:36:33.455Z] [DEBUG] Loaded button: ticket_verify
+[2026-05-01T09:36:33.864Z] [DEBUG] Loaded button: ticket_transcript
+[2026-05-01T09:36:33.866Z] [DEBUG] Loaded modal: /^ticketform_/
+[2026-05-01T09:36:33.866Z] [SUCCESS] Components loaded — Buttons: 12 | Selects: 0 | Modals: 1 | Autocomplete: 0
+[2026-05-01T09:36:33.868Z] [DEBUG] Loaded event: ready (once: true)
+[2026-05-01T09:36:33.869Z] [DEBUG] Loaded event: channelDelete (once: false)
+[2026-05-01T09:36:33.871Z] [DEBUG] Loaded event: guildCreate (once: false)
+[2026-05-01T09:36:33.872Z] [DEBUG] Loaded event: guildDelete (once: false)
+[2026-05-01T09:36:33.873Z] [SUCCESS] Events loaded — Total: 4
+[2026-05-01T09:36:33.878Z] [DEBUG] Loaded job: AutoCloseTickets (interval: 3600000ms)
+[2026-05-01T09:36:33.879Z] [SUCCESS] Jobs loaded — Total: 1
+[2026-05-01T09:36:33.879Z] [WARN] Registering application commands...
+[2026-05-01T09:36:34.011Z] [SUCCESS] Ticket system ready — Logged in as TicketSystem#3897
+[2026-05-01T09:36:34.365Z] [SUCCESS] Registered 18 commands globally.
+[2026-05-01T09:51:26.360Z] [WARN] SIGINT received — shutting down gracefully...
+[2026-05-01T09:51:26.361Z] [WARN] Shutting down gracefully...
+[2026-05-01T09:51:26.368Z] [WARN] MongoDB disconnected.
+[2026-05-01T09:51:26.369Z] [INFO] MongoDB disconnected gracefully.
+[2026-05-01T09:51:26.565Z] [INFO] Redis disconnected gracefully.

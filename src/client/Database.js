@@ -8,17 +8,17 @@
  */
 
 const mongoose = require('mongoose');
-const path     = require('path');
-const fs       = require('fs');
+const path = require('path');
+const fs = require('fs');
 
 class Database {
     /**
      * @param {import('../client/GalaxyClient')} client
      */
     constructor(client) {
-        this.client    = client;
-        this.logger    = client.logger;
-        this.mongoose  = mongoose;
+        this.client = client;
+        this.logger = client.logger;
+        this.mongoose = mongoose;
 
         /** @type {mongoose.Connection} */
         this.connection = mongoose.connection;
