@@ -108,14 +108,14 @@ module.exports.run = async (client, interaction) => {
             }).catch(() => null);
         }
 
-        // Staff roles: access, no ping
-        for (const roleId of ALLOWED_ROLES) {
-            if (roleId && roleId !== 'ROLE_ID_HERE') {
-                await channel.permissionOverwrites.edit(roleId, {
-                    ViewChannel: true, SendMessages: true, ReadMessageHistory: true
-                }).catch(() => null);
-            }
-        }
+        // // Staff roles: access, no ping
+        // for (const roleId of ALLOWED_ROLES) {
+        //     if (roleId && roleId !== 'ROLE_ID_HERE') {
+        //         await channel.permissionOverwrites.edit(roleId, {
+        //             ViewChannel: true, SendMessages: true, ReadMessageHistory: true
+        //         }).catch(() => null);
+        //     }
+        // }
 
         const pingMention = (categoryRoleId && categoryRoleId !== 'ROLE_ID_HERE')
             ? `<@&${categoryRoleId}>` : '';
