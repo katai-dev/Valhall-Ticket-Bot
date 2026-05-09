@@ -93,14 +93,14 @@ async function createTicketFromModal(client, interaction, categoryType, subject,
             }).catch(() => null);
         }
 
-        // General staff roles: access only, no ping
-        for (const roleId of ALLOWED_ROLES) {
-            if (roleId && roleId !== 'ROLE_ID_HERE') {
-                await channel.permissionOverwrites.edit(roleId, {
-                    ViewChannel: true, SendMessages: true, ReadMessageHistory: true
-                }).catch(() => null);
-            }
-        }
+        // // General staff roles: access only, no ping
+        // for (const roleId of ALLOWED_ROLES) {
+        //     if (roleId && roleId !== 'ROLE_ID_HERE') {
+        //         await channel.permissionOverwrites.edit(roleId, {
+        //             ViewChannel: true, SendMessages: true, ReadMessageHistory: true
+        //         }).catch(() => null);
+        //     }
+        // }
 
         // Save to DB
         await Ticket.create({
