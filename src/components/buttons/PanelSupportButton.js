@@ -1,2 +1,2 @@
 const { makePanelButton } = require('./_panelButton');
-module.exports = makePanelButton('ticket_verify');
+module.exports = makePanelButton('ticket_support');

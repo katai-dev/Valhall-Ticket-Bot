@@ -14,7 +14,7 @@ const { safeRename } = require('../../../utils/safeRename');
 module.exports = new MessageCommand({
     name: 'close',
     description: 'Close (archive) the current ticket',
-    aliases: ['ticketclose', 'closeticket', 'اغلاق', 'close'],
+    aliases: ['ticketclose', 'closeticket', 'close'],
     deleteCommand: true,
 });
 
@@ -28,18 +28,18 @@ module.exports.run = async (client, message, args) => {
     // ─────────────────────────────────────────────────────────────────
 
     const isStaff = message.member.roles.cache.some(r => ALLOWED_ROLES.includes(r.id));
-    if (!isStaff) return message.reply('⛔ فقط الفريق يمكنهم إغلاق التذاكر.');
+    if (!isStaff) return message.reply('⛔ Only staff members can close tickets.');
 
     const ticketData = await Ticket.findOne({ channelId: message.channel.id, status: 'open' });
-    if (!ticketData) return message.reply('❌ هذه التذكرة مغلقة بالفعل أو غير مسجلة.');
+    if (!ticketData) return message.reply('❌ This ticket is already closed or not registered.');
 
     client.closeLocks = client.closeLocks || new Set();
     if (client.closeLocks.has(message.channel.id)) {
-        return message.reply('⏳ التذكرة قيد الإغلاق بالفعل، يرجى الانتظار...');
+        return message.reply('⏳ This ticket is already being closed, please wait...');
     }
     client.closeLocks.add(message.channel.id);
 
-    const reason = args.join(' ') || 'لا يوجد سبب محدد';
+    const reason = args.join(' ') || 'No reason provided';
     const targetChannel = message.channel;
     const targetGuild = message.guild;
     const closedBy = message.author;

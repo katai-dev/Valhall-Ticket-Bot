@@ -3,7 +3,7 @@ const Ticket = require('../database/models/Ticket');
 const { sendLog } = require('./ticketLogger');
 const { safeRename } = require('./safeRename');
 
-async function executeClose(client, ticketData, targetChannel, targetGuild, closedBy, reason = 'لا يوجد سبب محدد') {
+async function executeClose(client, ticketData, targetChannel, targetGuild, closedBy, reason = 'No reason provided') {
     // ── Ticket Settings from DB ───────────────────────────────────────
     const GuildSettings = client.db.model('GuildSettings');
     const _guildSettings = targetGuild?.id ? await GuildSettings.getOrCreate(targetGuild.id) : null;
@@ -46,8 +46,8 @@ async function executeClose(client, ticketData, targetChannel, targetGuild, clos
                     .setAccentColor(0x2b2d31)
                     .addTextDisplayComponents((td) =>
                         td.setContent(
-                            `مرحباً بك، يعلمك فريق الدعم بأنه قد تم إغلاق تذكرتك.\n` +
-                            `إذا كنت بحاجة إلى التواصل معنا مرة أخرى، يمكنك التوجه إلى سيرفرنا وفتح تذكرة جديدة.\n <#1382776244130676868>`
+                            `Your ticket has been closed by our support team.\n` +
+                            `If you need to contact us again, please visit our server and open a new ticket.\n <#1382776244130676868>`
                         )
                     );
                 await ticketOwner.send({

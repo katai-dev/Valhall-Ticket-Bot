@@ -3,7 +3,7 @@ const { PermissionFlagsBits } = require('discord.js');
 
 module.exports = new MessageCommand({
     name: 'reload',
-    description: 'إعادة تحميل ورفع أوامر البوت والتحديثات (للمطورين فقط)',
+    description: 'Reload and redeploy bot commands (developers only)',
     aliases: ['redeploy', 'refreshcmds'],
     deleteCommand: true,
     ownerOnly: true,
@@ -12,27 +12,27 @@ module.exports = new MessageCommand({
 
 module.exports.run = async (client, message, args) => {
 
-    const msg = await message.reply('🔄 جاري إعادة تحميل الأوامر وتحديثها في الديسكورد...');
+    const msg = await message.reply('🔄 Reloading commands and updating Discord...');
 
     try {
-        // مسح الكاش عشان لو في أوامر اتعدلت يقراها من جديد
+        // Clear cache so any edited commands are re-read
         client.commands.prefix.clear();
         client.commands.slash.clear();
         client.commands.context.clear();
         client.commands.aliases.clear();
 
-        // لازم نفضي دي عشان ميعملش Duplicate
+        // Clear this to avoid duplicate registrations
         client.restCommandsBody = [];
 
-        // إعادة تحميل الملفات
+        // Reload files
         client._commandHandler.load();
 
-        // رفع الأوامر لواجهة برمجة الديسكورد (Discord API)
+        // Push commands to the Discord API
         await client._commandHandler.register({ enabled: false });
 
-        await msg.edit('✅ **تمت العملية بنجاح!**\nتم إعادة تحميل الأوامر وتحديثها في نظام الديسكورد.');
+        await msg.edit('✅ **Done!**\nCommands reloaded and updated successfully.');
     } catch (error) {
         console.error('❌ Error during redeploy:', error);
-        await msg.edit(`⚠️ حدث خطأ أثناء التحديث:\n\`\`\`js\n${error.message}\n\`\`\``);
+        await msg.edit(`⚠️ An error occurred during reload:\n\`\`\`js\n${error.message}\n\`\`\``);
     }
 };

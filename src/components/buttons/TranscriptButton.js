@@ -83,7 +83,7 @@ module.exports.run = async (client, interaction) => {
 
             const participantLines = [...userCounts.values()]
                 .sort((a, b) => b.count - a.count)
-                .map(({ user, count }) => `> <@${user.id}> — **${count}** رسالة`)
+                .map(({ user, count }) => `> <@${user.id}> — **${count}** messages`)
                 .join('\n');
 
             // ── Step 3: Polyfill V2 Components for Transcript ────────────────────────
@@ -201,8 +201,8 @@ module.exports.run = async (client, interaction) => {
                 .addSeparatorComponents((sep) => sep)
                 .addTextDisplayComponents((td) =>
                     td.setContent(
-                        `👥 **المشاركون في التذكرة:**\n` +
-                        (participantLines || '> لا يوجد مشاركون من المستخدمين.')
+                        `👥 **Ticket Participants:**\n` +
+                        (participantLines || '> No user participants.')
                     )
                 )
                 .addSeparatorComponents((sep) => sep)

@@ -22,11 +22,11 @@ module.exports.run = async (client, interaction) => {
         try {
             const isStaff = interaction.member.roles.cache.some(r => ALLOWED_ROLES.includes(r.id))
                 || interaction.member.permissions.has(PermissionFlagsBits.Administrator);
-            if (!isStaff) return interaction.reply({ content: '⛔ فقط فريق العمل يمكنهم إعادة فتح التذاكر.', ephemeral: true });
+            if (!isStaff) return interaction.reply({ content: '⛔ Only staff members can reopen tickets.', ephemeral: true });
 
             const ticketData = await Ticket.findOne({ channelId: interaction.channel.id });
-            if (!ticketData) return interaction.reply({ content: '❌ لم يتم العثور على بيانات لهذه التذكرة.', ephemeral: true });
-            if (ticketData.status === 'open') return interaction.reply({ content: '⚠️ هذه التذكرة مفتوحة بالفعل.', ephemeral: true });
+            if (!ticketData) return interaction.reply({ content: '❌ No ticket data found for this channel.', ephemeral: true });
+            if (ticketData.status === 'open') return interaction.reply({ content: '⚠️ This ticket is already open.', ephemeral: true });
 
             await interaction.deferReply({ ephemeral: true });
 
@@ -35,18 +35,18 @@ module.exports.run = async (client, interaction) => {
             if (result.success) {
                 const renameResult = result.renameResult;
                 if (renameResult && !renameResult.success) {
-                    await interaction.editReply({ content: `✅ تمت إعادة فتح التذكرة بنجاح.\n⚠️ **ملاحظة:** لم يتم تغيير اسم القناة بسبب قيود ديسكورد (Rate Limit). يرجى المحاولة بعد **${renameResult.timeoutStr}**.` }).catch(() => null);
+                    await interaction.editReply({ content: `✅ Ticket reopened successfully.\n⚠️ **Note:** The channel could not be renamed due to Discord rate limits. Please try again after **${renameResult.timeoutStr}**.` }).catch(() => null);
                 } else {
-                    await interaction.editReply({ content: '✅ تمت إعادة فتح التذكرة بنجاح.' }).catch(() => null);
+                    await interaction.editReply({ content: '✅ Ticket reopened successfully.' }).catch(() => null);
                 }
             } else {
-                await interaction.editReply({ content: '❌ حدث خطأ أثناء إعادة فتح التذكرة.' }).catch(() => null);
+                await interaction.editReply({ content: '❌ An error occurred while reopening the ticket.' }).catch(() => null);
             }
 
         } catch (error) {
             console.error('/open error:', error);
             const method = interaction.deferred || interaction.replied ? 'editReply' : 'reply';
-            await interaction[method]({ content: '❌ حدث خطأ داخلي.', ephemeral: true }).catch(() => null);
+            await interaction[method]({ content: '❌ An internal error occurred.', ephemeral: true }).catch(() => null);
         }
     }
 

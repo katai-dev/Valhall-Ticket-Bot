@@ -11,37 +11,35 @@ const mongoose = require('mongoose');
 const GuildSettings = require('./src/database/models/GuildSettings');
 
 const MONGO_URI = process.env.MONGODB_URI || process.env.MONGO_URI;
-const GUILD_ID = '1354888286014799902'; // s4c guild
+const GUILD_ID = '685097729080164392'; // Valhalla Guild
 
 const ticketSettings = {
     categories: {
-        guide: '1496154912747159702',
-        contact: '1385959947879186462',
-        verify: '1478132037872521367',
-        complaint: '1385959436345938091',
-        staffComplaint: '1382775637613481984',
-        closed: '1385960439829106804'
+        order: '1580354601545113792',
+        support: '1580354652338266222',
+        contact: '1580354692960223373',
+        complaint: '1580354780289564763',
+        closed: '1580354824241946705'
     },
     categoryRoles: {
-        guide: '1496155478089269370',
-        contact: '1496155481159368796',
-        verify: '1496155484304969907',
-        complaint: '1496155486901239899',
-        staffComplaint: '1496155500373344439'
+        order: '1580354926956249223',
+        support: '1580354974796488834',
+        contact: '1580354992282402858',
+        complaint: '1580354998687240243'
     },
-    ticketsManagerRole: '1496157225826127942',
-    staffRoles: ['1382774902402322472'],
-    pointsManagers: ['597786610331025410'],
-    logChannel: '1382776704749011005',
-    transcriptChannel: '1382776711313100830',
-    staffPointsLogChannel: '1499719052250058782', // قم بتغييرها للأي دي الخاص باللوج
+    ticketsManagerRole: '1580355350085763083',
+    staffRoles: ['1580355438443233441','1580355350085763083'],
+    pointsManagers: ['1580355350085763083'],
+    logChannel: '1580348448287236147',
+    transcriptChannel: '1580348495418757250',
+    staffPointsLogChannel: '1580355948512284732',
     ratingChannel: null,   // channel_id was placeholder
     autoCloseHours: 72
 };
 
 async function seed() {
     console.log('Connecting to MongoDB...');
-    await mongoose.connect(MONGO_URI, { dbName: 'prod' });
+    await mongoose.connect(MONGO_URI, { dbName: 'bot' });
     console.log('Connected!');
 
     const settings = await GuildSettings.getOrCreate(GUILD_ID);

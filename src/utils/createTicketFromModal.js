@@ -12,11 +12,10 @@ const Counter = require('../database/models/Counter');
 const { sendLog } = require('./ticketLogger');
 
 const CATEGORY_LABELS = {
-    guide: 'الشرح',
-    contact: 'التواصل',
-    verify: 'التوثيق',
-    complaint: 'الشكاوي',
-    staffComplaint: 'الشكاوي الادارية'
+    order:    'Order',
+    support:  'Support',
+    contact:  'Contact',
+    complaint: 'Complaint'
 };
 
 /**
@@ -27,6 +26,8 @@ const CATEGORY_LABELS = {
  */
 async function createTicketFromModal(client, interaction, categoryType, subject, description) {
     // ── Ticket Settings from DB ───────────────────────────────────────
+    if (!client?.db) {
+    throw new Error('[TicketSystem] client.db is not initialized.');}
     const GuildSettings = client.db.model('GuildSettings');
     const _guildSettings = interaction?.guildId ? await GuildSettings.getOrCreate(interaction.guildId) : null;
     const config = _guildSettings?.modules?.get('tickets') ?? {};
@@ -43,13 +44,13 @@ async function createTicketFromModal(client, interaction, categoryType, subject,
     });
     if (existing) {
         return interaction.editReply({
-            content: `أنت بالفعل تمتلك تذكرة مفتوحة في هذا القسم: <#${existing.channelId}>`
+            content: `You already have an open ticket in this category: <#${existing.channelId}>`
         });
     }
 
     const parentId = config.categories?.[categoryType];
     if (!parentId || parentId === 'CATEGORY_ID') {
-        return interaction.editReply({ content: '❌ هذا القسم غير مُهيأ من قِبَل الإدارة.' });
+        return interaction.editReply({ content: '❌ This category has not been configured by the admins.' });
     }
 
     try {
@@ -130,13 +131,13 @@ async function createTicketFromModal(client, interaction, categoryType, subject,
         const container = new ContainerBuilder()
             .setAccentColor(0x2b2d31)
             .addTextDisplayComponents(text => text.setContent(
-                `## 🎫 مرحباً بك في التذكرة ${ticketNum}\n` +
-                `مرحباً ${interaction.user} 👋 — **شكراً لتواصلك معنا!**\n` +
-                `فريق الدعم سيكون معك في أقرب وقت ممكن.\n\n` +
-                `**القسم:** ${categoryLabel}\n` +
-                (subject ? `**الموضوع:** ${subject}\n\n` : '') +
-                (description ? `**التفاصيل:** ${description}\n\n` : '') +
-                `> **الرجاء الانتظار وعدم عمل منشن للإدارة، شكراً لصبرك.**\n` +
+                `## 🎫 Welcome to Ticket ${ticketNum}\n` +
+                `Hey ${interaction.user} 👋 — **Thanks for reaching out!**\n` +
+                `Our support team will be with you as soon as possible.\n\n` +
+                `**Category:** ${categoryLabel}\n` +
+                (subject ? `**Subject:** ${subject}\n\n` : '') +
+                (description ? `**Details:** ${description}\n\n` : '') +
+                `> **Please wait and do not mention the staff. Thank you for your patience.**\n` +
                 (pingMention ? `> ${pingMention}` : '')
             ));
 
@@ -161,18 +162,18 @@ async function createTicketFromModal(client, interaction, categoryType, subject,
             flags: MessageFlags.IsComponentsV2
         });
 
-        await interaction.editReply({ content: `✅ تم انشاء التذكرة بنجاح! انتقل إليها من هنا: <#${channel.id}>` });
+        await interaction.editReply({ content: `✅ Ticket created successfully! Jump in here: <#${channel.id}>` });
 
         // DM user
         try {
             await interaction.user.send(
-                `👋 مرحباً!\n✅ تم فتح تذكرتك بنجاح في قسم **${categoryLabel}**.\nرابط التذكرة: \n<#${channel.id}>`
+                `👋 Hey there!\n✅ Your ticket has been opened in the **${categoryLabel}** category.\nTicket link: \n<#${channel.id}>`
             );
         } catch { /* Ignore DM error */ }
 
     } catch (error) {
         console.error('createTicketFromModal error:', error);
-        await interaction.editReply({ content: '❌ حدث خطأ أثناء فتح التذكرة.' });
+        await interaction.editReply({ content: '❌ An error occurred while opening the ticket.' });
     }
 }
 

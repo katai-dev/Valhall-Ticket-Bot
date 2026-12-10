@@ -15,11 +15,10 @@ const { sendLog } = require('../../../utils/ticketLogger');
 
 
 const CATEGORY_LABELS = {
-    guide: 'الشرح',
-    contact: 'التواصل',
-    verify: 'التوثيق',
-    complaint: 'الشكاوي',
-    staffComplaint: 'الشكاوي الادارية'
+    order:    'Order',
+    support:  'Support',
+    contact:  'Contact',
+    complaint: 'Complaint'
 };
 
 module.exports = new SlashCommand({
@@ -31,11 +30,10 @@ module.exports = new SlashCommand({
                 .setDescription('Ticket category')
                 .setRequired(true)
                 .addChoices(
-                    { name: '📖 الشرح', value: 'guide' },
-                    { name: '💬 التواصل', value: 'contact' },
-                    { name: '✅ التوثيق', value: 'verify' },
-                    { name: '📧 شكوى', value: 'complaint' },
-                    { name: '🛡️ شكوى إداري', value: 'staffComplaint' }
+                    { name: '📦 Order', value: 'order' },
+                    { name: '🛠️ Support', value: 'support' },
+                    { name: '💬 Contact', value: 'contact' },
+                    { name: '❗ Complaint', value: 'complaint' }
                 )
         )
         .addUserOption(opt =>
@@ -62,17 +60,17 @@ module.exports.run = async (client, interaction) => {
 
     const isStaff = interaction.member.roles.cache.some(r => ALLOWED_ROLES.includes(r.id))
         || interaction.member.permissions.has(PermissionFlagsBits.Administrator);
-    if (!isStaff) return interaction.reply({ content: '⛔ فقط الفريق يمكنهم استخدام هذا الأمر.', ephemeral: true });
+    if (!isStaff) return interaction.reply({ content: '⛔ Only staff members can use this command.', ephemeral: true });
 
     await interaction.deferReply({ ephemeral: true });
 
     const categoryType = interaction.options.getString('category');
     const targetUser = interaction.options.getUser('user') || interaction.user;
-    const subject = interaction.options.getString('subject') || 'تذكرة مفتوحة بواسطة الفريق';
+    const subject = interaction.options.getString('subject') || 'Ticket opened by staff';
 
     const parentId = config.categories[categoryType];
     if (!parentId || parentId === 'CATEGORY_ID') {
-        return interaction.editReply({ content: '❌ هذا القسم غير مُهيأ في `config`.' });
+        return interaction.editReply({ content: '❌ This category has not been configured in `config`.' });
     }
 
     try {
@@ -148,12 +146,12 @@ module.exports.run = async (client, interaction) => {
             .setAccentColor(0x2b2d31)
             .addTextDisplayComponents((td) =>
                 td.setContent(
-                    `## 🎫 مرحباً بك في التذكرة ${ticketNum}\n` +
-                    `مرحباً ${targetUser} 👋 — **شكراً لتواصلك معنا!**\n` +
-                    `فريق الدعم سيكون معك في أقرب وقت ممكن.\n\n` +
-                    `**القسم:** ${categoryLabel}\n\n` +
-                    `**الموضوع:** ${subject}\n\n` +
-                    `> **الرجاء الانتظار وعدم عمل منشن للإدارة، شكراً لصبرك.**\n` +
+                    `## 🎫 Welcome to Ticket ${ticketNum}\n` +
+                    `Hey ${targetUser} 👋 — **Thanks for reaching out!**\n` +
+                    `Our support team will be with you as soon as possible.\n\n` +
+                    `**Category:** ${categoryLabel}\n\n` +
+                    `**Subject:** ${subject}\n\n` +
+                    `> **Please wait and do not mention the staff. Thank you for your patience.**\n` +
                     (pingMention ? `> ${pingMention}` : '')
                 )
             );
@@ -161,11 +159,11 @@ module.exports.run = async (client, interaction) => {
 
         welcomeCard.addActionRowComponents(row => row.addComponents(
             new ButtonBuilder()
-                .setLabel('استلام (Claim)')
+                .setLabel('Claim')
                 .setCustomId('staffButton')
                 .setStyle(ButtonStyle.Success),
             new ButtonBuilder()
-                .setLabel('إغلاق (Close)')
+                .setLabel('Close')
                 .setCustomId('ticket_close')
                 .setStyle(ButtonStyle.Danger)
         ));
@@ -179,18 +177,18 @@ module.exports.run = async (client, interaction) => {
             flags: MessageFlags.IsComponentsV2
         });
 
-        await interaction.editReply({ content: `✅ تم فتح التذكرة لـ ${targetUser}: <#${channel.id}>` });
+        await interaction.editReply({ content: `✅ Ticket opened for ${targetUser}: <#${channel.id}>` });
 
         // Send DM
         try {
-            await targetUser.send(`👋 مرحباً!\n✅ تم فتح تذكرة لك بواسطة الفريق في قسم **${categoryLabel}**.\nرابط التذكرة: \n<#${channel.id}>`);
+            await targetUser.send(`👋 Hey!\n✅ A ticket has been opened for you by staff in the **${categoryLabel}** category.\nTicket link: \n<#${channel.id}>`);
         } catch (dmError) {
             // Ignore DM error
         }
 
     } catch (e) {
         console.error('/new error:', e);
-        await interaction.editReply({ content: '❌ حدث خطأ أثناء فتح التذكرة.' });
+        await interaction.editReply({ content: '❌ An error occurred while opening the ticket.' });
     }
 }
 

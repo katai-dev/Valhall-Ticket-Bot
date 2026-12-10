@@ -24,18 +24,18 @@ module.exports.run = async (client, interaction) => {
                 || interaction.member.permissions.has(PermissionFlagsBits.Administrator);
 
             if (!isStaff) {
-                return interaction.reply({ content: '⛔ فقط الفريق يمكنهم إغلاق التذاكر.', ephemeral: true });
+                return interaction.reply({ content: '⛔ Only staff members can close tickets.', ephemeral: true });
             }
 
             const ticketData = await Ticket.findOne({ channelId: interaction.channel.id, status: 'open' });
             if (!ticketData) {
-                return interaction.reply({ content: '❌ التذكرة غير موجودة أو تم إغلاقها بالفعل.', ephemeral: true });
+                return interaction.reply({ content: '❌ Ticket not found or already closed.', ephemeral: true });
             }
 
             // Anti-Spam Lock
             client.closeLocks = client.closeLocks || new Set();
             if (client.closeLocks.has(interaction.channel.id)) {
-                return interaction.reply({ content: '⏳ التذكرة قيد الإغلاق بالفعل...', ephemeral: true });
+                return interaction.reply({ content: '⏳ This ticket is already being closed...', ephemeral: true });
             }
             client.closeLocks.add(interaction.channel.id);
 

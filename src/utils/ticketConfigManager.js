@@ -5,19 +5,17 @@
 
 const DEFAULT_TICKET_CONFIG = {
     categories: {
-        guide: null,
+        order: null,
+        support: null,
         contact: null,
-        verify: null,
         complaint: null,
-        staffComplaint: null,
         closed: null
     },
     categoryRoles: {
-        guide: null,
+        order: null,
+        support: null,
         contact: null,
-        verify: null,
-        complaint: null,
-        staffComplaint: null
+        complaint: null
     },
     ticketsManagerRole: null,
     staffRoles: [],

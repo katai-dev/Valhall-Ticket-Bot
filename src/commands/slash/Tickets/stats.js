@@ -23,20 +23,18 @@ module.exports.run = async (client, interaction) => {
             totalTickets,
             openTickets,
             closedTickets,
-            helpCount,
-            adminCount,
-            ordersCount,
-            complaintCount,
-            staffComplaintCount
+            orderCount,
+            supportCount,
+            contactCount,
+            complaintCount
         ] = await Promise.all([
             Ticket.countDocuments({}),
             Ticket.countDocuments({ status: 'open' }),
             Ticket.countDocuments({ status: 'closed' }),
-            Ticket.countDocuments({ category: 'guide' }),
+            Ticket.countDocuments({ category: 'order' }),
+            Ticket.countDocuments({ category: 'support' }),
             Ticket.countDocuments({ category: 'contact' }),
-            Ticket.countDocuments({ category: 'verify' }),
-            Ticket.countDocuments({ category: 'complaint' }),
-            Ticket.countDocuments({ category: 'staffComplaint' })
+            Ticket.countDocuments({ category: 'complaint' })
         ]);
 
         // Top 5 staff claimers
@@ -49,34 +47,32 @@ module.exports.run = async (client, interaction) => {
 
 
         const topStaffLines = topStaff.length
-            ? topStaff.map((s, i) => `\`${i + 1}.\` <@${s._id}> — ${s.count} تذكرة`).join('\n')
-            : '> لا توجد بيانات بعد';
+            ? topStaff.map((s, i) => `\`${i + 1}.\` <@${s._id}> — ${s.count} tickets`).join('\n')
+            : '> No data yet';
 
         const statsContainer = new ContainerBuilder()
             .setAccentColor(0x5865F2)
             .addTextDisplayComponents(text => text.setContent(
-                `## 📊 إحصائيات نظام التذاكر`
+                `## 📊 Ticket System Statistics`
             ))
             .addSeparatorComponents(sep => sep)
             .addTextDisplayComponents(text => text.setContent(
-                `**جميع التذاكر**\n` +
-                `> 📋 الإجمالي: **${totalTickets}**\n` +
-                `> 🟢 مفتوحة: **${openTickets}**\n` +
-                `> 🔴 مغلقة: **${closedTickets}**`
+                `**All Tickets**\n` +
+                `> 📋 Total: **${totalTickets}**\n` +
+                `> 🟢 Open: **${openTickets}**\n` +
+                `> 🔴 Closed: **${closedTickets}**`
             ))
             .addSeparatorComponents(sep => sep)
             .addTextDisplayComponents(text => text.setContent(
-                `**حسب القسم**\n` +
-                `> 📖 الشرح: **${helpCount}**\n` +
-                `> 💬 التواصل: **${adminCount}**\n` +
-                `> ✅ التوثيق: **${ordersCount}**\n` +
-                `> 📧 شكوى: **${complaintCount}**\n` +
-                `> 🛡️ شكوى إداري: **${staffComplaintCount}**`
+                `**By Category**\n` +
+                `> 📦 Order: **${orderCount}**\n` +
+                `> 🛠️ Support: **${supportCount}**\n` +
+                `> 💬 Contact: **${contactCount}**\n` +
+                `> ❗ Complaint: **${complaintCount}**`
             ))
-
             .addSeparatorComponents(sep => sep)
             .addTextDisplayComponents(text => text.setContent(
-                `**أكثر المستلِمين نشاطاً** 🏆\n${topStaffLines}`
+                `**Most Active Claimers** 🏆\n${topStaffLines}`
             ));
 
         await interaction.editReply({

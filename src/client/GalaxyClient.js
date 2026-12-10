@@ -185,7 +185,8 @@ class GalaxyClient extends Client {
                 // ── Cooldowns ─────────────────────────────────────────────────
                 const cooldown = await this.systems.cooldowns.check(message, command, this);
                 if (!cooldown.allowed) {
-                    const msg = this.systems.locale.t(message.locale, 'common.COOLDOWN', { time: cooldown.remaining })
+                    const translated = this.systems.locale.t(message.locale, 'common.COOLDOWN', { time: cooldown.remaining });
+                    const msg = (translated !== 'common.COOLDOWN' ? translated : null)
                         || this.config.messages.COOLDOWN.replace('{time}', cooldown.remaining);
                     return message.reply({ content: msg }).catch(() => { });
                 }

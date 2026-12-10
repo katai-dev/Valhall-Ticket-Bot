@@ -21,16 +21,16 @@ module.exports.run = async (client, message, args) => {
 
     const isStaff = message.member.roles.cache.some(r => ALLOWED_ROLES.includes(r.id))
         || message.member.permissions.has(PermissionFlagsBits.Administrator);
-    if (!isStaff) return message.reply('⛔ فقط الفريق يمكنهم استخدام هذا الأمر.');
+    if (!isStaff) return message.reply('⛔ Only staff members can use this command.');
 
     const ticket = await Ticket.findOne({ channelId: message.channel.id });
-    if (!ticket) return message.reply('❌ هذا الأمر يعمل فقط داخل قنوات التذاكر.');
+    if (!ticket) return message.reply('❌ This command only works inside ticket channels.');
 
     const user = message.mentions.users.first() || client.users.cache.get(args[0]);
-    if (!user) return message.reply('❌ يرجى الإشارة إلى شخص أو إدخال الآي دي الخاص به.');
+    if (!user) return message.reply('❌ Please mention a user or provide their ID.');
 
     if (user.id === ticket.userId) {
-        return message.reply('⚠️ لا يمكن إزالة صاحب التذكرة.');
+        return message.reply('⚠️ You cannot remove the ticket owner.');
     }
 
     await message.channel.permissionOverwrites.edit(user.id, {
@@ -39,6 +39,6 @@ module.exports.run = async (client, message, args) => {
         ReadMessageHistory: null
     }).catch(() => null);
 
-    await message.reply(`✅ تم إزالة ${user} من التذكرة.`);
+    await message.reply(`✅ ${user} has been removed from the ticket.`);
 }
 

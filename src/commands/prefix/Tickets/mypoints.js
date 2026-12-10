@@ -38,7 +38,7 @@ module.exports.run = async (client, message, args) => {
 
             const errorContainer = new ContainerBuilder()
                 .setAccentColor(0xe74c3c)
-                .addTextDisplayComponents(text => text.setContent(`⚠️ حدث خطأ أثناء جلب نقاطك!`));
+                .addTextDisplayComponents(text => text.setContent(`⚠️ An error occurred while fetching your points!`));
 
             await message.reply({
                 components: [errorContainer],

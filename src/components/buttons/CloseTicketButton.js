@@ -29,13 +29,13 @@ module.exports.run = async (client, interaction) => {
         // ── Permission check ───────────────────────────────────────────────────
         const isStaff = interaction.member.roles.cache.some(r => ALLOWED_ROLES.includes(r.id));
         if (!isStaff) {
-            return interaction.reply({ content: '⛔ فقط أعضاء الفريق يمكنهم إغلاق التذاكر.', ephemeral: true });
+            return interaction.reply({ content: '⛔ Only staff members can close tickets.', ephemeral: true });
         }
 
         // ── Status check ───────────────────────────────────────────────────────
         const ticketData = await Ticket.findOne({ channelId: interaction.channel.id, status: 'open' });
         if (!ticketData) {
-            return interaction.reply({ content: '❌ هذه التذكرة مغلقة بالفعل.', ephemeral: true });
+            return interaction.reply({ content: '❌ This ticket is already closed.', ephemeral: true });
         }
 
         const confirmRow = new ActionRowBuilder().addComponents(

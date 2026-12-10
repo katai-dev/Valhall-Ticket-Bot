@@ -28,7 +28,7 @@ module.exports.run = async (client, interaction) => {
         // ─────────────────────────────────────────────────────────────────
 
         if (!managersIds.includes(interaction.user.id)) {
-            return interaction.reply({ content: "⛔ لا تملك الصلاحية لاستخدام هذا الأمر.", ephemeral: true });
+            return interaction.reply({ content: "⛔ You do not have permission to use this command.", ephemeral: true });
         }
 
         const targetUser = interaction.options.getUser("user");
@@ -40,11 +40,11 @@ module.exports.run = async (client, interaction) => {
         const container = new ContainerBuilder()
             .setAccentColor(0xe74c3c)
             .addTextDisplayComponents(text => text.setContent(
-                `### ❌ تم خصم نقاط من الإداري\n` +
+                `### ❌ Points Deducted from Staff\n` +
                 `**${targetUser.tag}** / <@${targetUser.id}>\n\n` +
-                `**🎟️ عدد التذاكر السابق:** \`${(points + amount).toLocaleString()}\` نقطة\n` +
-                `**➖ النقاط المخصومة:** \`${amount.toLocaleString()}\` نقطة\n` +
-                `**🎫 عدد التذاكر الحالي:** \`${points.toLocaleString()}\` نقطة`
+                `**🎟️ Previous Points:** \`${(points + amount).toLocaleString()}\`\n` +
+                `**➖ Points Deducted:** \`${amount.toLocaleString()}\`\n` +
+                `**🎫 Current Points:** \`${points.toLocaleString()}\``
             ));
 
         await interaction.reply({
@@ -57,7 +57,7 @@ module.exports.run = async (client, interaction) => {
 
         const errorContainer = new ContainerBuilder()
             .setAccentColor(0xe74c3c)
-            .addTextDisplayComponents(text => text.setContent(`⚠️ حدث خطأ أثناء خصم النقاط!`));
+            .addTextDisplayComponents(text => text.setContent(`⚠️ An error occurred while deducting points!`));
 
         await interaction.reply({
             components: [errorContainer],

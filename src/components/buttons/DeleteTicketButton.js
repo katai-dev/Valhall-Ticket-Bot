@@ -22,7 +22,7 @@ module.exports.run = async (client, interaction) => {
                 || interaction.member.permissions.has(PermissionFlagsBits.Administrator);
 
             if (!isStaff) {
-                return interaction.reply({ content: '⛔ فقط أعضاء الفريق يمكنهم حذف التذاكر.', ephemeral: true });
+                return interaction.reply({ content: '⛔ Only staff members can delete tickets.', ephemeral: true });
             }
 
             // Warn once before deleting
@@ -32,10 +32,10 @@ module.exports.run = async (client, interaction) => {
                         .setAccentColor(0x2b2d31)
                         .addTextDisplayComponents((td) =>
                             td.setContent(
-                                `جاري حذف التذكرة\n` +
-                                `> سيتم حذف هذه القناة نهائياً بواسطة ${interaction.user}.\n` +
+                                `Deleting ticket...\n` +
+                                `> This channel will be permanently deleted by ${interaction.user}.\n` +
                                 `\n` +
-                                `سيتم الحذف بعد **3 ثواني**...`
+                                `Deletion in **3 seconds**...`
                             )
                         )
                 ],
@@ -54,7 +54,7 @@ module.exports.run = async (client, interaction) => {
         } catch (error) {
             console.error('DeleteTicketButton error:', error);
             const method = interaction.deferred ? 'editReply' : 'reply';
-            await interaction[method]({ content: '❌ حدث خطأ أثناء حذف التذكرة.', ephemeral: true }).catch(() => null);
+            await interaction[method]({ content: '❌ An error occurred while deleting the ticket.', ephemeral: true }).catch(() => null);
         }
     }
 

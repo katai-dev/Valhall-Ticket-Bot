@@ -34,7 +34,7 @@ module.exports.run = async (client, interaction) => {
 
     if (!isStaff) {
         return interaction.reply({
-            content: "⛔ **عذراً!**\n> الرجاء انتظار الدعم الفني للرد على تذكرتك\n> شكراً لصبرك 💙",
+            content: "⛔ **Sorry!**\n> Please wait for a support team member to respond to your ticket.\n> Thank you for your patience 💙",
             ephemeral: true
         });
     }
@@ -43,14 +43,14 @@ module.exports.run = async (client, interaction) => {
     const ticketData = await Ticket.findOne({ channelId: channel.id });
     if (!ticketData || ticketData.status !== 'open') {
         return interaction.reply({
-            content: "⚠️ لا يمكن استلام هذه التذكرة حالياً.",
+            content: "⚠️ This ticket cannot be claimed right now.",
             ephemeral: true
         });
     }
 
     if (ticketData.claimedBy) {
         return interaction.reply({
-            content: "⚠️ **تنبيه**\n> تم استلام هذه التذكرة مسبقاً من قبل أحد أعضاء الفريق",
+            content: "⚠️ **Notice**\n> This ticket has already been claimed by a team member.",
             ephemeral: true
         });
     }
@@ -58,7 +58,7 @@ module.exports.run = async (client, interaction) => {
     // 3. Prevent Double-Click (In-memory lock)
     if (claimLocks.has(message.id)) {
         return interaction.reply({
-            content: "⚠️ تم استلام هذه التذكرة مسبقاً من قبل أحد أعضاء الفريق",
+            content: "⚠️ This ticket has already been claimed by a team member.",
             ephemeral: true
         });
     }
@@ -117,12 +117,12 @@ module.exports.run = async (client, interaction) => {
             .setAccentColor(0x2b2d31)
             .addTextDisplayComponents((td) =>
                 td.setContent(
-                    `### ✅ تم استلام التذكرة بنجاح\n` +
-                    `تم استلام هذه التذكرة من قبل فريق الدعم الفني.\n\n` +
+                    `### ✅ Ticket Claimed Successfully\n` +
+                    `This ticket has been claimed by a support team member.\n\n` +
                     `╭─────────────────────╮\n` +
-                    `│ **👤 الإداري:** ${user}\n` +
-                    `│ **📊 إجمالي النقاط:** \`${totalPoints}\` نقطة\n` +
-                    `│ **⏰ وقت الاستلام:** <t:${Math.floor(Date.now() / 1000)}:R>\n` +
+                    `│ **👤 Staff:** ${user}\n` +
+                    `│ **📊 Total Points:** \`${totalPoints}\`\n` +
+                    `│ **⏰ Claimed At:** <t:${Math.floor(Date.now() / 1000)}:R>\n` +
                     `╰─────────────────────╯`
                 )
             );
@@ -133,7 +133,7 @@ module.exports.run = async (client, interaction) => {
                 flags: MessageFlags.IsComponentsV2
             }),
             interaction.editReply({
-                content: "✅ **تم بنجاح!**\n> لقد قمت باستلام التذكرة\n> تم إضافة نقطة إلى رصيدك 🎯"
+                content: "✅ **Done!**\n> You have claimed this ticket.\n> A point has been added to your score 🎯"
             })
         ]);
 
@@ -141,7 +141,7 @@ module.exports.run = async (client, interaction) => {
         console.error("Claim button error:", error);
         const method = interaction.deferred ? "editReply" : "reply";
         await interaction[method]({
-            content: "❌ حدث خطأ في النظام أثناء استلام التذكرة.",
+            content: "❌ A system error occurred while claiming the ticket.",
             ephemeral: true
         }).catch(() => null);
     } finally {

@@ -5,11 +5,10 @@ const Counter = require('../../database/models/Counter');
 const { sendLog } = require('../../utils/ticketLogger');
 
 const CATEGORY_LABELS = {
-    guide: 'الشرح',
-    contact: 'التواصل',
-    verify: 'التوثيق',
-    complaint: 'الشكاوي',
-    staffComplaint: 'الشكاوي الادارية'
+    order:    'Order',
+    support:  'Support',
+    contact:  'Contact',
+    complaint: 'Complaint'
 };
 
 module.exports = new SelectMenu({
@@ -28,15 +27,15 @@ module.exports = new SelectMenu({
         const targetUserId = interaction.customId.replace('new_ticket_category_', '');
         const targetUser = await client.users.fetch(targetUserId).catch(() => null);
         const categoryType = interaction.values[0];
-        const subject = 'تذكرة مفتوحة بواسطة الفريق';
+        const subject = 'Ticket opened by staff';
 
         if (!targetUser) {
-            return interaction.editReply({ content: '❌ تعذر العثور على المستخدم.' });
+            return interaction.editReply({ content: '❌ Could not find the user.' });
         }
 
         const parentId = config.categories[categoryType];
         if (!parentId || parentId === 'CATEGORY_ID') {
-            return interaction.editReply({ content: '❌ هذا القسم غير مُهيأ في `config`.' });
+            return interaction.editReply({ content: '❌ This category has not been configured in `config`.' });
         }
 
         try {
@@ -103,23 +102,23 @@ module.exports = new SelectMenu({
                 .setAccentColor(0x2b2d31)
                 .addTextDisplayComponents((td) =>
                     td.setContent(
-                        `## 🎫 مرحباً بك في التذكرة ${ticketNum}\n` +
-                        `مرحباً ${targetUser} 👋 — **شكراً لتواصلك معنا!**\n` +
-                        `فريق الدعم سيكون معك في أقرب وقت ممكن.\n\n` +
-                        `**القسم:** ${categoryLabel}\n\n` +
-                        `**الموضوع:** ${subject}\n\n` +
-                        `> **الرجاء الانتظار وعدم عمل منشن للإدارة، شكراً لصبرك.**\n` +
+                        `## 🎫 Welcome to Ticket ${ticketNum}\n` +
+                        `Hey ${targetUser} 👋 — **Thanks for reaching out!**\n` +
+                        `Our support team will be with you as soon as possible.\n\n` +
+                        `**Category:** ${categoryLabel}\n\n` +
+                        `**Subject:** ${subject}\n\n` +
+                        `> **Please wait and do not mention the staff. Thank you for your patience.**\n` +
                         (pingMention ? `> ${pingMention}` : '')
                     )
                 );
 
             welcomeCard.addActionRowComponents(row => row.addComponents(
                 new ButtonBuilder()
-                    .setLabel('استلام (Claim)')
+                    .setLabel('Claim')
                     .setCustomId('staffButton')
                     .setStyle(ButtonStyle.Success),
                 new ButtonBuilder()
-                    .setLabel('إغلاق (Close)')
+                    .setLabel('Close')
                     .setCustomId('ticket_close')
                     .setStyle(ButtonStyle.Danger)
             ));
@@ -133,18 +132,16 @@ module.exports = new SelectMenu({
                 flags: MessageFlags.IsComponentsV2
             });
 
-            // Update interaction message
-            await interaction.message.delete().catch(() => { });
-            await interaction.editReply({ content: `✅ تم إنشاء التذكرة بنجاح: <#${channel.id}>` });
+            await interaction.editReply({ content: `✅ Ticket created successfully: <#${channel.id}>` });
 
             // DM user
             try {
-                await targetUser.send(`👋 مرحباً!\n✅ تم فتح تذكرة لك بواسطة الفريق في قسم **${categoryLabel}**.\nرابط التذكرة: \n<#${channel.id}>`);
+                await targetUser.send(`👋 Hey!\n✅ A ticket has been opened for you by staff in the **${categoryLabel}** category.\nTicket link: \n<#${channel.id}>`);
             } catch (e) { }
 
         } catch (e) {
             console.error('New Ticket Select error:', e);
-            await interaction.editReply({ content: '❌ حدث خطأ أثناء فتح التذكرة.' });
+            await interaction.editReply({ content: '❌ An error occurred while opening the ticket.' });
         }
     }
 });

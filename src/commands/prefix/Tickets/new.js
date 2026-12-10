@@ -19,48 +19,44 @@ module.exports.run = async (client, message, args) => {
     const isStaff = message.member.roles.cache.some(r => ALLOWED_ROLES.includes(r.id))
         || message.member.permissions.has(PermissionFlagsBits.Administrator);
 
-    if (!isStaff) return message.reply({ content: '⛔ فقط الفريق يمكنهم استخدام هذا الأمر.' });
+    if (!isStaff) return message.reply({ content: '⛔ Only staff members can use this command.' });
 
     const targetUser = message.mentions.users.first() || client.users.cache.get(args[0]);
 
     if (!targetUser) {
-        return message.reply({ content: '❌ يرجى الإشارة إلى مستخدم (Mention) لفتح التذكرة له.' });
+        return message.reply({ content: '❌ Please mention a user to open a ticket for.' });
     }
 
     if (targetUser.bot) {
-        return message.reply({ content: '❌ لا يمكنك فتح تذكرة لبوت.' });
+        return message.reply({ content: '❌ You cannot open a ticket for a bot.' });
     }
 
     const selectMenu = new StringSelectMenuBuilder()
         .setCustomId(`new_ticket_category_${targetUser.id}`)
-        .setPlaceholder('اختر القسم المناسب...')
+        .setPlaceholder('Select the appropriate category...')
         .addOptions(
             new StringSelectMenuOptionBuilder()
-                .setLabel('📖 الشرح')
-                .setValue('guide')
-                .setDescription('تذكرة استفسار عن الشرح'),
+                .setLabel('📦 Order')
+                .setValue('order')
+                .setDescription('Open an order ticket'),
             new StringSelectMenuOptionBuilder()
-                .setLabel('💬 التواصل')
+                .setLabel('🛠️ Support')
+                .setValue('support')
+                .setDescription('Technical support or help'),
+            new StringSelectMenuOptionBuilder()
+                .setLabel('💬 Contact')
                 .setValue('contact')
-                .setDescription('تواصل مع الإدارة'),
+                .setDescription('Contact the staff'),
             new StringSelectMenuOptionBuilder()
-                .setLabel('✅ التوثيق')
-                .setValue('verify')
-                .setDescription('توثيق الطالبات'),
-            new StringSelectMenuOptionBuilder()
-                .setLabel('📧 شكوى')
+                .setLabel('❗ Complaint')
                 .setValue('complaint')
-                .setDescription('تقديم شكوى'),
-            new StringSelectMenuOptionBuilder()
-                .setLabel('🛡️ شكوى إداري')
-                .setValue('staffComplaint')
-                .setDescription('شكوى على أحد أفراد الطاقم')
+                .setDescription('Submit a complaint')
         );
 
     const row = new ActionRowBuilder().addComponents(selectMenu);
 
     await message.channel.send({
-        content: `🎫 يرجى تحديد القسم الخاص بتذكرة **${targetUser.username}**:`,
+        content: `🎫 Please select a category for **${targetUser.username}**'s ticket:`,
         components: [row]
     });
 };

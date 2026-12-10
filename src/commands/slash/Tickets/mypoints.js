@@ -21,9 +21,9 @@ module.exports.run = async (client, interaction) => {
                 .setAccentColor(0x2ecc71)
                 .addTextDisplayComponents(text => text.setContent(
                     `### 🎫 Staff Ticket Points\n` +
-                    `**المشرف:** ${targetUser} \n\n` +
-                    `**✅ عدد التذاكر المغلقة:** \`${points.toLocaleString()}\` تذكرة\n\n` +
-                    `> شكراً لمجهودك وتفانيك في مساعدة الأعضاء! 💙`
+                    `**Staff:** ${targetUser} \n\n` +
+                    `**✅ Tickets Resolved:** \`${points.toLocaleString()}\`\n\n` +
+                    `> Thank you for your dedication and hard work! 💙`
                 ));
 
             await interaction.reply({ 
@@ -35,7 +35,7 @@ module.exports.run = async (client, interaction) => {
             
             const errorContainer = new ContainerBuilder()
                 .setAccentColor(0xe74c3c)
-                .addTextDisplayComponents(text => text.setContent(`⚠️ حدث خطأ أثناء جلب نقاطك!`));
+                .addTextDisplayComponents(text => text.setContent(`⚠️ An error occurred while fetching points!`));
 
             await interaction.reply({
                 components: [errorContainer],

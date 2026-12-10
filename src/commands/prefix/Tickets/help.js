@@ -15,28 +15,28 @@ module.exports.run = async (client, message, args) => {
             .addTextDisplayComponents(text => text.setContent(
                 `## 🎟️ Ticket System — Commands\n\n` +
                 `**🎫 Tickets**\n` +
-                `> \`/new\` · \`${prefix}new\` — فتح تذكرة لمستخدم\n` +
-                `> \`/close\` · \`${prefix}close\` — إغلاق التذكرة الحالية\n` +
-                `> \`/open\` · \`${prefix}open\` — إعادة فتح تذكرة مغلقة\n` +
-                `> \`/delete\` · \`${prefix}delete\` — حذف التذكرة نهائياً\n` +
-                `> \`/userhelp\` · \`${prefix}userhelp\` — قائمة الدعم للمستخدمين\n\n` +
+                `> \`/new\` · \`${prefix}new\` — Open a ticket for a user\n` +
+                `> \`/close\` · \`${prefix}close\` — Close the current ticket\n` +
+                `> \`/open\` · \`${prefix}open\` — Reopen a closed ticket\n` +
+                `> \`/delete\` · \`${prefix}delete\` — Permanently delete a ticket\n` +
+                `> \`/userhelp\` · \`${prefix}userhelp\` — Send a support message to a user\n\n` +
                 `**👥 Users**\n` +
-                `> \`/adduser\` · \`${prefix}adduser\` — إضافة مستخدم للتذكرة\n` +
-                `> \`/removeuser\` · \`${prefix}remove\` — إزالة مستخدم من التذكرة\n\n` +
+                `> \`/adduser\` · \`${prefix}adduser\` — Add a user to the ticket\n` +
+                `> \`/removeuser\` · \`${prefix}remove\` — Remove a user from the ticket\n\n` +
                 `**⚙️ Administration**\n` +
-                `> \`/rename\` · \`${prefix}rename\` — إعادة تسمية التذكرة\n` +
-                `> \`/move\` — نقل التذكرة لقسم آخر *(Slash Only)*\n` +
-                `> \`${prefix}setup\` — إعداد نظام التذاكر بالكامل *(Prefix Only)*\n\n` +
+                `> \`/rename\` · \`${prefix}rename\` — Rename the ticket channel\n` +
+                `> \`/move\` — Move the ticket to another category *(Slash Only)*\n` +
+                `> \`${prefix}setup\` — Set up the ticket panel *(Prefix Only)*\n\n` +
                 `**🏆 Staff Points**\n` +
-                `> \`/mypoints\` · \`${prefix}mypoints\` — عرض نقاطك\n` +
-                `> \`/staffpoints\` · \`${prefix}staffpoints\` — عرض نقاط إداري معين\n` +
-                `> \`/staffrank\` · \`${prefix}staffrank\` — ترتيب الإداريين حسب النقاط\n` +
-                `> \`/increasepoints\` · \`${prefix}increasepoints\` — إضافة نقاط\n` +
-                `> \`/decreasepoints\` · \`${prefix}decreasepoints\` — خصم نقاط\n\n` +
+                `> \`/mypoints\` · \`${prefix}mypoints\` — View your points\n` +
+                `> \`/staffpoints\` · \`${prefix}staffpoints\` — View a staff member's points\n` +
+                `> \`/staffrank\` · \`${prefix}staffrank\` — Staff leaderboard by points\n` +
+                `> \`/increasepoints\` · \`${prefix}increasepoints\` — Add points\n` +
+                `> \`/decreasepoints\` · \`${prefix}decreasepoints\` — Deduct points\n\n` +
                 `**📊 System & Utilities**\n` +
-                `> \`/stats\` · \`${prefix}stats\` — إحصائيات التذاكر\n` +
-                `> \`/ping_slash\` · \`${prefix}ping\` — سرعة البوت (Ping)\n` +
-                `> \`${prefix}role\` · \`${prefix}رول\` — نظام الردود التلقائية *(Prefix Only)*`
+                `> \`/stats\` · \`${prefix}stats\` — Ticket statistics\n` +
+                `> \`/ping_slash\` · \`${prefix}ping\` — Bot latency (Ping)\n` +
+                `> \`${prefix}role\` — Auto-responder system *(Prefix Only)*`
             ));
 
         await message.reply({

@@ -18,34 +18,30 @@ module.exports.run = async (client, message, args) => {
         const channel = message.channel;
         // Permission check: only administrators can run setup
         if (!message.member.permissions.has(PermissionFlagsBits.Administrator)) {
-            return message.reply({ content: '⛔ عذرًا، هذا الأمر مخصص للمسؤولين فقط.', ephemeral: true });
+            return message.reply({ content: '⛔ You do not have permission to use this command.', ephemeral: true });
         }
 
         // Embed-like gray card using Components V2 (ContainerBuilder)
         const ticketContainer = new ContainerBuilder()
-            .setAccentColor(0x2b2d31) // Left color accent like embeds
+            .setAccentColor(0x2b2d31)
             .addTextDisplayComponents((textDisplay) =>
-                textDisplay.setContent('### 🎫 **Support Center - مركز الدعم**')
+                textDisplay.setContent('### 🎫 **Support Center**')
             )
             .addSectionComponents((section) => section
-                .addTextDisplayComponents((td) => td.setContent('<:Help:1498581396556611634> **Help & Guides** - مساعدة وشرح'))
-                .setButtonAccessory((button) => button.setCustomId('ticket_guide').setLabel('مساعدة').setStyle(ButtonStyle.Primary))
+                .addTextDisplayComponents((td) => td.setContent('📦 **Order** — Place an order'))
+                .setButtonAccessory((button) => button.setCustomId('ticket_order').setLabel('Order').setStyle(ButtonStyle.Primary))
             )
             .addSectionComponents((section) => section
-                .addTextDisplayComponents((td) => td.setContent('<:Contact:1498581391951003751> **Contact Staff** - تواصل مع الادارة'))
-                .setButtonAccessory((button) => button.setCustomId('ticket_contact').setLabel('تواصل').setStyle(ButtonStyle.Success))
+                .addTextDisplayComponents((td) => td.setContent('🛠️ **Support** — Get help or technical support'))
+                .setButtonAccessory((button) => button.setCustomId('ticket_support').setLabel('Support').setStyle(ButtonStyle.Secondary))
             )
             .addSectionComponents((section) => section
-                .addTextDisplayComponents((td) => td.setContent('<:verify:1498581399291301999> **Verify Girls** - توثيق الطالبات'))
-                .setButtonAccessory((button) => button.setCustomId('ticket_verify').setLabel('Verify').setStyle(ButtonStyle.Secondary))
+                .addTextDisplayComponents((td) => td.setContent('💬 **Contact Staff** — Reach out to the team'))
+                .setButtonAccessory((button) => button.setCustomId('ticket_contact').setLabel('Contact').setStyle(ButtonStyle.Success))
             )
             .addSectionComponents((section) => section
-                .addTextDisplayComponents((td) => td.setContent('<:Complaint:1498581390646710302> **Complaint** - شكوي'))
-                .setButtonAccessory((button) => button.setCustomId('ticket_complaint').setLabel('شكوى').setStyle(ButtonStyle.Danger))
-            )
-            .addSectionComponents((section) => section
-                .addTextDisplayComponents((td) => td.setContent('<:StaffComplaint:1498581397835743333> **Staff Complaint** - شكوي اداري'))
-                .setButtonAccessory((button) => button.setCustomId('ticket_staff_complaint').setLabel('شكوى إداري').setStyle(ButtonStyle.Danger))
+                .addTextDisplayComponents((td) => td.setContent('❗ **Complaint** — Submit a complaint'))
+                .setButtonAccessory((button) => button.setCustomId('ticket_complaint').setLabel('Complaint').setStyle(ButtonStyle.Danger))
             );
 
         // Send the container replacing traditional embeds
@@ -55,6 +51,6 @@ module.exports.run = async (client, message, args) => {
         });
     } catch (error) {
         console.error('❌ Error in setup command:', error);
-        await message.reply({ content: '❌ حدث خطأ أثناء تشغيل أمر الإعداد.' }).catch(() => null);
+        await message.reply({ content: '❌ An error occurred while running the setup command.' }).catch(() => null);
     }
 };

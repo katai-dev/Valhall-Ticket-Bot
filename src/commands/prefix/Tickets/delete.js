@@ -21,12 +21,11 @@ module.exports.run = async (client, message, args) => {
     try {
         const isStaff = message.member.roles.cache.some(r => ALLOWED_ROLES.includes(r.id))
             || message.member.permissions.has(PermissionFlagsBits.Administrator);
-        if (!isStaff) return message.reply({ content: '⛔ فقط الفريق يمكنهم استخدام هذا الأمر.', ephemeral: true });
+        if (!isStaff) return message.reply({ content: '⛔ Only staff members can use this command.', ephemeral: true });
 
-        // Ensure this is a ticket (optional, but good practice since deletion is permanent)
         const Ticket = require('../../../database/models/Ticket');
         const ticket = await Ticket.findOne({ channelId: message.channel.id });
-        if (!ticket) return message.reply({ content: '❌ هذا الأمر يعمل فقط داخل قنوات التذاكر.', ephemeral: true });
+        if (!ticket) return message.reply({ content: '❌ This command only works inside ticket channels.', ephemeral: true });
 
         await message.reply({
             components: [
@@ -34,10 +33,10 @@ module.exports.run = async (client, message, args) => {
                     .setAccentColor(0x2b2d31)
                     .addTextDisplayComponents((td) =>
                         td.setContent(
-                            `جاري حذف التذكرة\n` +
-                            `> سيتم حذف هذه القناة نهائياً بواسطة ${message.author}.\n` +
+                            `Deleting ticket...\n` +
+                            `> This channel will be permanently deleted by ${message.author}.\n` +
                             `\n` +
-                            `سيتم الحذف بعد **3 ثواني**...`
+                            `Deletion in **3 seconds**...`
                         )
                     )
             ],
@@ -52,7 +51,7 @@ module.exports.run = async (client, message, args) => {
 
     } catch (error) {
         console.error('!delete error:', error);
-        await message.reply({ content: '❌ حدث خطأ أثناء الحذف.', allowedMentions: { parse: [] } }).catch(() => null);
+        await message.reply({ content: '❌ An error occurred while deleting the ticket.', allowedMentions: { parse: [] } }).catch(() => null);
     }
 }
 

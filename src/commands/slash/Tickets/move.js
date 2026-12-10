@@ -12,11 +12,10 @@ module.exports = new SlashCommand({
                 .setDescription('Target category')
                 .setRequired(true)
                 .addChoices(
-                    { name: '📖 الشرح', value: 'guide' },
-                    { name: '💬 التواصل', value: 'contact' },
-                    { name: '✅ التوثيق', value: 'verify' },
-                    { name: '📧 شكوى', value: 'complaint' },
-                    { name: '🛡️ شكوى إداري', value: 'staffComplaint' }
+                    { name: '📦 Order', value: 'order' },
+                    { name: '🛠️ Support', value: 'support' },
+                    { name: '💬 Contact', value: 'contact' },
+                    { name: '❗ Complaint', value: 'complaint' }
                 )
         )
 });
@@ -32,20 +31,20 @@ module.exports.run = async (client, interaction) => {
 
         const isStaff = interaction.member.roles.cache.some(r => ALLOWED_ROLES.includes(r.id))
             || interaction.member.permissions.has(PermissionFlagsBits.Administrator);
-        if (!isStaff) return interaction.reply({ content: '⛔ فقط الفريق يمكنهم استخدام هذا الأمر.', ephemeral: true });
+        if (!isStaff) return interaction.reply({ content: '⛔ Only staff members can use this command.', ephemeral: true });
 
         const ticket = await Ticket.findOne({ channelId: interaction.channel.id });
-        if (!ticket) return interaction.reply({ content: '❌ هذا الأمر يعمل فقط داخل قنوات التذاكر.', ephemeral: true });
+        if (!ticket) return interaction.reply({ content: '❌ This command only works inside ticket channels.', ephemeral: true });
 
         const targetCategory = interaction.options.getString('category');
         const targetCategoryId = config.categories[targetCategory];
 
         if (!targetCategoryId || targetCategoryId === 'CATEGORY_ID') {
-            return interaction.reply({ content: '❌ القسم المحدد غير مُهيأ في `config`.', ephemeral: true });
+            return interaction.reply({ content: '❌ The selected category is not configured in `config`.', ephemeral: true });
         }
 
         if (ticket.category === targetCategory) {
-            return interaction.reply({ content: '⚠️ التذكرة موجودة بالفعل في هذا القسم.', ephemeral: true });
+            return interaction.reply({ content: '⚠️ This ticket is already in that category.', ephemeral: true });
         }
 
         const oldCategory = ticket.category;
@@ -70,7 +69,7 @@ module.exports.run = async (client, interaction) => {
         }
 
         await interaction.reply({
-            content: `📦 تم نقل التذكرة إلى قسم \`${targetCategory}\` بواسطة ${interaction.user}.`
+            content: `📦 Ticket moved to the \`${targetCategory}\` category by ${interaction.user}.`
         });
     }
 

@@ -23,16 +23,15 @@ module.exports.run = async (client, interaction) => {
 
         const isStaff = interaction.member.roles.cache.some(r => ALLOWED_ROLES.includes(r.id))
             || interaction.member.permissions.has(PermissionFlagsBits.Administrator);
-        if (!isStaff) return interaction.reply({ content: '⛔ فقط الفريق يمكنهم استخدام هذا الأمر.', ephemeral: true });
+        if (!isStaff) return interaction.reply({ content: '⛔ Only staff members can use this command.', ephemeral: true });
 
         const ticket = await Ticket.findOne({ channelId: interaction.channel.id });
-        if (!ticket) return interaction.reply({ content: '❌ هذا الأمر يعمل فقط داخل قنوات التذاكر.', ephemeral: true });
+        if (!ticket) return interaction.reply({ content: '❌ This command only works inside ticket channels.', ephemeral: true });
 
         const user = interaction.options.getUser('user');
 
-        // Don't remove the original ticket owner
         if (user.id === ticket.userId) {
-            return interaction.reply({ content: '⚠️ لا يمكن إزالة صاحب التذكرة.', ephemeral: true });
+            return interaction.reply({ content: '⚠️ You cannot remove the ticket owner.', ephemeral: true });
         }
 
         await interaction.channel.permissionOverwrites.edit(user.id, {
@@ -41,6 +40,6 @@ module.exports.run = async (client, interaction) => {
             ReadMessageHistory: null
         }).catch(() => null);
 
-        await interaction.reply({ content: `✅ تم إزالة ${user} من التذكرة.` });
+        await interaction.reply({ content: `✅ ${user} has been removed from the ticket.` });
     }
 

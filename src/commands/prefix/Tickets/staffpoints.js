@@ -22,8 +22,8 @@ module.exports.run = async (client, message, args) => {
             const container = new ContainerBuilder()
                 .setAccentColor(0x2b2d31)
                 .addTextDisplayComponents(text => text.setContent(
-                    `### 🏆 نقط الإداريين\n` +
-                    `> نقاط جميع طاقم عمل الادارة (${allUsers.length} إداري)\n\n` +
+                    `### 🏆 Staff Points\n` +
+                    `> Points for all staff members (${allUsers.length} staff)\n\n` +
                     (description || "No data available.")
                 ));
 

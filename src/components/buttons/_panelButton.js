@@ -8,26 +8,24 @@ const {
 const { createTicketFromModal } = require('../../utils/createTicketFromModal');
 
 // Panel buttons that show a modal before creating ticket
-const MODAL_CATEGORIES = ['contact', 'complaint', 'staffComplaint'];
+const MODAL_CATEGORIES = ['contact', 'complaint'];
 
 // Panel buttons that create ticket directly (no modal needed)
-const DIRECT_CATEGORIES = ['guide', 'verify'];
+const DIRECT_CATEGORIES = ['order', 'support'];
 
 const CATEGORY_LABELS = {
-    guide:          'الشرح',
-    contact:        'التواصل',
-    verify:         'التوثيق',  
-    complaint:      'الشكاوي',
-    staffComplaint: 'الشكاوي الادارية'
+    order:    'Order',
+    support:  'Support',
+    contact:  'Contact',
+    complaint: 'Complaint'
 };
 
 // Maps customId -> category key
 const PANEL_MAP = {
-    ticket_guide:           'guide',
-    ticket_contact:         'contact',
-    ticket_verify:          'verify',
-    ticket_complaint:       'complaint',
-    ticket_staff_complaint: 'staffComplaint'
+    ticket_order:    'order',
+    ticket_support:  'support',
+    ticket_contact:  'contact',
+    ticket_complaint: 'complaint'
 };
 
 // We create one handler per customId
@@ -45,23 +43,23 @@ function makePanelButton(customId) {
             // Show intake modal
             const modal = new ModalBuilder()
                 .setCustomId(`ticketform_${category}`)
-                .setTitle(`🎫 فتح تذكرة — ${CATEGORY_LABELS[category]}`)
+                .setTitle(`🎫 Open Ticket — ${CATEGORY_LABELS[category]}`)
                 .addComponents(
                     new ActionRowBuilder().addComponents(
                         new TextInputBuilder()
                             .setCustomId('subject')
-                            .setLabel('الموضوع')
+                            .setLabel('Subject')
                             .setStyle(TextInputStyle.Short)
-                            .setPlaceholder('مثال: مشكلة في...')
+                            .setPlaceholder('e.g. Issue with...')
                             .setRequired(true)
                             .setMaxLength(100)
                     ),
                     new ActionRowBuilder().addComponents(
                         new TextInputBuilder()
                             .setCustomId('description')
-                            .setLabel('اشرح لنا أكثر عن مشكلتك')
+                            .setLabel('Describe your issue')
                             .setStyle(TextInputStyle.Paragraph)
-                            .setPlaceholder('اكتب التفاصيل هنا...')
+                            .setPlaceholder('Write the details here...')
                             .setRequired(true)
                             .setMaxLength(1000)
                     )

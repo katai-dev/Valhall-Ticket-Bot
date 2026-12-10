@@ -6,7 +6,7 @@ const Ticket = require('../../../database/models/Ticket');
 module.exports = new MessageCommand({
     name: 'adduser',
     description: 'Add a user to the current ticket channel',
-    aliases: ['add', 'اضافة']
+    aliases: ['add']
 });
 
 module.exports.run = async (client, message, args) => {
@@ -20,13 +20,13 @@ module.exports.run = async (client, message, args) => {
 
         const isStaff = message.member.roles.cache.some(r => ALLOWED_ROLES.includes(r.id))
             || message.member.permissions.has(PermissionFlagsBits.Administrator);
-        if (!isStaff) return message.reply('⛔ فقط الفريق يمكنهم استخدام هذا الأمر.');
+        if (!isStaff) return message.reply('⛔ Only staff members can use this command.');
 
         const ticket = await Ticket.findOne({ channelId: message.channel.id });
-        if (!ticket) return message.reply('❌ هذا الأمر يعمل فقط داخل قنوات التذاكر.');
+        if (!ticket) return message.reply('❌ This command only works inside ticket channels.');
 
         const user = message.mentions.users.first() || client.users.cache.get(args[0]);
-        if (!user) return message.reply('❌ يرجى الإشارة إلى شخص أو إدخال الآي دي الخاص به.');
+        if (!user) return message.reply('❌ Please mention a user or provide their ID.');
 
         await message.channel.permissionOverwrites.edit(user.id, {
             ViewChannel: true,
@@ -34,6 +34,6 @@ module.exports.run = async (client, message, args) => {
             ReadMessageHistory: true
         }).catch(() => null);
 
-        await message.reply(`✅ تم إضافة ${user} إلى التذكرة.`);
+        await message.reply(`✅ ${user} has been added to the ticket.`);
     }
 

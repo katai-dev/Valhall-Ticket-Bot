@@ -2,13 +2,8 @@ const MessageCommand = require('../../../structures/MessageCommand');
 const { ContainerBuilder, MessageFlags } = require('discord.js');
 
 const autoResponses = {
-    'رول': {
-        content: `** اصنع الرول الخاصة بك ** <:Shiningstar:1413611938004467764> \n\n* **اولا اختار اسم للورل الخاصة بك ** \n* **ثانيا اختار شكل الرول الخاصة بك من هنا :**\nhttps://emoji.gg/`,
-        useContainer: false,
-        deleteMsg: true,
-    },
-    'role': {
-        content: `** اصنع الرول الخاصة بك ** <:Shiningstar:1413611938004467764> \n\n* **اولا اختار اسم للورل الخاصة بك ** \n* **ثانيا اختار شكل الرول الخاصة بك من هنا :**\nhttps://emoji.gg/`,
+    'testmybot': {
+        content: `** Create your own role ** <:Shiningstar:1413611938004467764> \n\n* **First, choose a name for your role** \n* **Second, choose a style for your role from here:**\nhttps://emoji.gg/`,
         useContainer: false,
         deleteMsg: true,
     }

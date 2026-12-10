@@ -19,7 +19,7 @@ module.exports.run = async (client, message, args) => {
     // ─────────────────────────────────────────────────────────────────
 
     if (!managersIds.includes(message.author.id)) {
-        return message.reply("⛔ لا تملك الصلاحية لاستخدام هذا الأمر.");
+        return message.reply("⛔ You do not have permission to use this command.");
     }
 
     try {
@@ -33,21 +33,21 @@ module.exports.run = async (client, message, args) => {
         const container = new ContainerBuilder()
             .setAccentColor(0x2ecc71)
             .addTextDisplayComponents(text => text.setContent(
-                `## ✅ تم تحديث نقاط الاداري بنجاح\n` +
+                `## ✅ Staff Points Updated Successfully\n` +
                 `**${targetUser.tag}**\n` +
                 `**<@${targetUser.id}>**\n` +
-                `### 🎫 ${points.toLocaleString()} تذكرة\n\n` +
-                `تمت إضافة **+${amount.toLocaleString()}** نقطة`
+                `### 🎫 ${points.toLocaleString()} tickets\n\n` +
+                `**+${amount.toLocaleString()}** point(s) added`
             ))
             .addSeparatorComponents(sep => sep)
             .addTextDisplayComponents(text => text.setContent(
-                `**🎟️ عدد التذاكر السابق:** \`${(points - amount).toLocaleString()}\` نقطة\n` +
-                `**➕ النقاط المضافة:** \`+${amount.toLocaleString()}\` نقطة\n` +
-                `**🎫 عدد التذاكر الحالي:** \`${points.toLocaleString()}\` نقطة`
+                `**🎟️ Previous Points:** \`${(points - amount).toLocaleString()}\`\n` +
+                `**➕ Points Added:** \`+${amount.toLocaleString()}\`\n` +
+                `**🎫 Current Points:** \`${points.toLocaleString()}\``
             ))
             .addSeparatorComponents(sep => sep)
             .addTextDisplayComponents(text => text.setContent(
-                `*تم التحديث بواسطة ${message.author.tag}*`
+                `*Updated by ${message.author.tag}*`
             ));
 
         await message.reply({
@@ -60,7 +60,7 @@ module.exports.run = async (client, message, args) => {
 
         const errorContainer = new ContainerBuilder()
             .setAccentColor(0xe74c3c)
-            .addTextDisplayComponents(text => text.setContent(`⚠️ حدث خطأ أثناء تحديث النقاط!`));
+            .addTextDisplayComponents(text => text.setContent(`⚠️ An error occurred while updating points!`));
 
         await message.reply({
             components: [errorContainer],

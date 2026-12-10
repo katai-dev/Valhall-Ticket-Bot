@@ -25,7 +25,7 @@ module.exports.run = async (client, interaction) => {
                 .setAccentColor(0x2b2d31)
                 .addTextDisplayComponents(text => text.setContent(
                     `### 🏆 Staff Leaderboard\n` +
-                    `> الأفضل من بين فريق الادارة\n\n` +
+                    `> Top performers from the staff team\n\n` +
                     (description || "No data available.")
                 ));
 

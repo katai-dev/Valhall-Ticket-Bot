@@ -94,7 +94,7 @@ async function executeOpen(client, guild, channel, user) {
         const reopenedCard = new ContainerBuilder()
             .setAccentColor(0x2b2d31)
             .addTextDisplayComponents((td) =>
-                td.setContent(`### 🔓 تم إعادة فتح التذكرة\n> **بواسطة:** ${user}`)
+                td.setContent(`### 🔓 Ticket Reopened\n> **By:** ${user}`)
             );
 
         await channel.send({

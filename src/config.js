@@ -23,7 +23,7 @@ const config = {
         ],
         presence: {
             status: 'online',
-            activities: [{ name: 'Study & Chill Tickets 🎫', type: 4 }]
+            activities: [{ name: 'Valhalla Tickets 🎫', type: 4 }]
         }
     },
 

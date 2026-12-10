@@ -35,13 +35,13 @@ module.exports.run = async (client, interaction) => {
     // ─────────────────────────────────────────────────────────────────
 
         const isStaff = interaction.member.roles.cache.some(r => ALLOWED_ROLES.includes(r.id))
-        if (!isStaff) return interaction.reply({ content: '⛔ فقط الفريق يمكنهم إغلاق التذاكر.', ephemeral: true });
+        if (!isStaff) return interaction.reply({ content: '⛔ Only staff members can close tickets.', ephemeral: true });
 
         const ticketData = await Ticket.findOne({ channelId: interaction.channel.id, status: 'open' });
-        if (!ticketData) return interaction.reply({ content: '❌ هذه التذكرة مغلقة بالفعل.', ephemeral: true });
+        if (!ticketData) return interaction.reply({ content: '❌ This ticket is already closed.', ephemeral: true });
 
         const { executeClose } = require('../../../utils/closeTicketLogic');
-        const reason = interaction.options.getString('reason') || 'لا يوجد سبب محدد';
+        const reason = interaction.options.getString('reason') || 'No reason provided';
 
         await interaction.deferReply({ ephemeral: true });
 

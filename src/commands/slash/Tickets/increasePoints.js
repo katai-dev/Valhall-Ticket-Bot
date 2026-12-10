@@ -28,7 +28,7 @@ module.exports.run = async (client, interaction) => {
         // ─────────────────────────────────────────────────────────────────
 
         if (!managersIds.includes(interaction.user.id)) {
-            return interaction.reply({ content: "⛔ لا تملك الصلاحية لاستخدام هذا الأمر.", ephemeral: true });
+            return interaction.reply({ content: "⛔ You do not have permission to use this command.", ephemeral: true });
         }
 
         const targetUser = interaction.options.getUser("user");
@@ -38,13 +38,13 @@ module.exports.run = async (client, interaction) => {
         const newPoints = await PointsManager.addPoints(userId, amount, client, interaction.user.id, interaction.guildId);
 
         const container = new ContainerBuilder()
-            .setAccentColor(0x2ecc71) // Green color equivalent
+            .setAccentColor(0x2ecc71)
             .addTextDisplayComponents(text => text.setContent(
-                `### ✅ تم تحديث نقاط الاداري بنجاح\n` +
+                `### ✅ Staff Points Updated Successfully\n` +
                 `**${targetUser.tag}** / <@${targetUser.id}>\n\n` +
-                `**🎟️ عدد التذاكر السابق:** \`${(newPoints - amount).toLocaleString()}\` نقطة\n` +
-                `**➕ النقاط المضافة:** \`+${amount.toLocaleString()}\` نقطة\n` +
-                `**🎫 عدد التذاكر الحالي:** \`${newPoints.toLocaleString()}\` نقطة`
+                `**🎟️ Previous Points:** \`${(newPoints - amount).toLocaleString()}\`\n` +
+                `**➕ Points Added:** \`+${amount.toLocaleString()}\`\n` +
+                `**🎫 Current Points:** \`${newPoints.toLocaleString()}\``
             ));
 
         await interaction.reply({
@@ -57,7 +57,7 @@ module.exports.run = async (client, interaction) => {
 
         const errorContainer = new ContainerBuilder()
             .setAccentColor(0xe74c3c)
-            .addTextDisplayComponents(text => text.setContent(`⚠️ حدث خطأ أثناء تحديث النقاط!`));
+            .addTextDisplayComponents(text => text.setContent(`⚠️ An error occurred while updating points!`));
 
         await interaction.reply({
             components: [errorContainer],

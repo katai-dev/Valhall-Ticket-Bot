@@ -21,10 +21,10 @@ module.exports.run = async (client, interaction) => {
         try {
             const isStaff = interaction.member.roles.cache.some(r => ALLOWED_ROLES.includes(r.id))
                 || interaction.member.permissions.has(PermissionFlagsBits.Administrator);
-            if (!isStaff) return interaction.reply({ content: '⛔ فقط الفريق يمكنهم استخدام هذا الأمر.', ephemeral: true });
+            if (!isStaff) return interaction.reply({ content: '⛔ Only staff members can use this command.', ephemeral: true });
 
             const ticket = await Ticket.findOne({ channelId: interaction.channel.id });
-            if (!ticket) return interaction.reply({ content: '❌ هذا الأمر يعمل فقط داخل قنوات التذاكر.', ephemeral: true });
+            if (!ticket) return interaction.reply({ content: '❌ This command only works inside ticket channels.', ephemeral: true });
 
             await interaction.reply({
                 components: [
@@ -32,10 +32,10 @@ module.exports.run = async (client, interaction) => {
                         .setAccentColor(0x2b2d31)
                         .addTextDisplayComponents((td) =>
                             td.setContent(
-                                `جاري حذف التذكرة\n` +
-                                `> سيتم حذف هذه القناة نهائياً بواسطة ${interaction.user}.\n` +
+                                `Deleting ticket...\n` +
+                                `> This channel will be permanently deleted by ${interaction.user}.\n` +
                                 `\n` +
-                                `سيتم الحذف بعد **3 ثواني**...`
+                                `Deletion in **3 seconds**...`
                             )
                         )
                 ],
@@ -51,7 +51,7 @@ module.exports.run = async (client, interaction) => {
         } catch (error) {
             console.error('/delete error:', error);
             const method = interaction.deferred || interaction.replied ? 'editReply' : 'reply';
-            await interaction[method]({ content: '❌ حدث خطأ أثناء الحذف.', ephemeral: true }).catch(() => null);
+            await interaction[method]({ content: '❌ An error occurred while deleting the ticket.', ephemeral: true }).catch(() => null);
         }
     }
 
