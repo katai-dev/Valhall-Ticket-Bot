@@ -156,10 +156,17 @@ class PointsManager {
             const config = _guildSettings?.modules?.get('tickets') ?? {};
 
             const logChannelId = config.staffPointsLogChannel;
-            if (!logChannelId) return;
+            if (!logChannelId) {
+                console.warn(`⚠️ Staff points log channel is not configured for guild ${guildId}.`);
+                return;
+            }
 
-            const logChannel = guild.channels.cache.get(logChannelId);
-            if (!logChannel || !logChannel.isTextBased()) return;
+            const logChannel = guild.channels.cache.get(logChannelId)
+                || await guild.channels.fetch(logChannelId).catch(() => null);
+            if (!logChannel || !logChannel.isTextBased()) {
+                console.warn(`⚠️ Staff points log channel ${logChannelId} could not be found or is not text-based.`);
+                return;
+            }
 
             const { EmbedBuilder } = require('discord.js');
             const embed = new EmbedBuilder()

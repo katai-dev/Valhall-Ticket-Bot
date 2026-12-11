@@ -15,7 +15,9 @@ const GUILD_ID = "685097729080164392"; // Valhalla Guild
 const PAYMENT_CODE_CHANNEL_ID = process.env.PAYMENT_CODE_CHANNEL_ID;
 
 if (!/^\d{16,22}$/.test(PAYMENT_CODE_CHANNEL_ID || "")) {
-  throw new Error("PAYMENT_CODE_CHANNEL_ID must be set to the restricted payment-code channel ID in .env");
+  throw new Error(
+    "PAYMENT_CODE_CHANNEL_ID must be set to the restricted payment-code channel ID in .env",
+  );
 }
 
 const ticketSettings = {
