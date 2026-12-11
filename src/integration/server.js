@@ -83,6 +83,14 @@ function startIntegrationServer(client) {
                 const ticket = await Ticket.findOne({ websiteOrderId: no }).lean();
                 return response(res, 200, { ticket: ticket ? ticketDto(ticket, guildId) : null });
             }
+            if (req.method === 'POST' && url.pathname === '/internal/v1/tickets/statuses') {
+                let input;
+                try { input = JSON.parse(raw.toString('utf8')); } catch { return response(res, 400, { error: 'invalid_json' }); }
+                if (!input || !Array.isArray(input.orderNos) || input.orderNos.length > 200 || input.orderNos.some((no) => typeof no !== 'string' || !/^VH-\d{4,8}$/.test(no))) return response(res, 400, { error: 'invalid_order_numbers' });
+                const orderNos = [...new Set(input.orderNos)];
+                const tickets = orderNos.length ? await Ticket.find({ websiteOrderId: { $in: orderNos } }).lean() : [];
+                return response(res, 200, { tickets: tickets.map((ticket) => ticketDto(ticket, guildId)) });
+            }
             if (req.method === 'POST' && url.pathname === '/internal/v1/finance-log') {
                 let input;
                 try { input = JSON.parse(raw.toString('utf8')); } catch { return response(res, 400, { error: 'invalid_json' }); }

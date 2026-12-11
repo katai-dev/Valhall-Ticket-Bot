@@ -17,22 +17,28 @@ module.exports = new MessageCommand({
         const authorized = await PaymentStaff.exists({ guildId: message.guild.id, discordUserId: message.author.id, active: true });
         if (!authorized) return respond('⛔ You are not authorized to release keys.');
 
-        const ticket = await Ticket.findOne({ channelId: message.channel.id, guildId: message.guild.id, category: 'order', status: 'open' });
-        if (!ticket?.websiteOrderId) return respond('This must be an open order ticket linked to a Website order.');
-        const orderNo = args.length === 1 ? ticket.websiteOrderId : args.length === 2 ? args[0] : null;
+        const orderNo = args.length === 2 ? args[0] : null;
         const code = args.length === 1 ? args[0] : args.length === 2 ? args[1] : '';
-        if (!orderNo || orderNo !== ticket.websiteOrderId) return respond('Usage: `$release [code]` or `$release [orderId] [code]` for this ticket’s order.');
+        if (args.length !== 1 && args.length !== 2) return respond('Usage: `$release [code]` in an order ticket or `$release [orderId] [code]` from any channel in this server.');
+        const ticket = args.length === 2
+            ? await Ticket.findOne({ websiteOrderId: orderNo, guildId: message.guild.id, category: 'order', status: 'open' })
+            : await Ticket.findOne({ channelId: message.channel.id, guildId: message.guild.id, category: 'order', status: 'open' });
+        if (!ticket?.websiteOrderId) return respond(args.length === 2
+            ? `No open order ticket in this server is linked to **${orderNo}**.`
+            : 'This must be an open order ticket linked to a Website order.');
+        if (args.length === 2 && orderNo !== ticket.websiteOrderId) return respond('The supplied order number does not match its linked ticket.');
+        const ticketChannelId = ticket.channelId;
 
         let currentOrder;
         try {
-            currentOrder = (await getOrderStatus(orderNo, { ticketChannelId: message.channel.id })).order;
+            currentOrder = (await getOrderStatus(ticket.websiteOrderId, { ticketChannelId })).order;
         } catch {
             return respond('Could not verify this order’s current status. No code was used; try again shortly.');
         }
-        if (currentOrder.status === 'paid') return respond(`Order **${orderNo}** has already been paid and its keys have already been released.`);
-        if (currentOrder.status === 'pending') return respond(`Order **${orderNo}** has not been marked paid yet. Confirm payment with \`$paid [code]\` first.`);
-        if (currentOrder.status === 'paid_processing') return respond(`Key release for order **${orderNo}** is already in progress. Please check again shortly.`);
-        if (!['paid_unreleased', 'paid_no_stock'].includes(currentOrder.status)) return respond(`Order **${orderNo}** cannot release keys because its status is **${currentOrder.status}**.`);
+        if (currentOrder.status === 'paid') return respond(`Order **${ticket.websiteOrderId}** has already been paid and its keys have already been released.`);
+        if (currentOrder.status === 'pending') return respond(`Order **${ticket.websiteOrderId}** has not been marked paid yet. Confirm payment with \`$paid [code]\` first.`);
+        if (currentOrder.status === 'paid_processing') return respond(`Key release for order **${ticket.websiteOrderId}** is already in progress. Please check again shortly.`);
+        if (!['paid_unreleased', 'paid_no_stock'].includes(currentOrder.status)) return respond(`Order **${ticket.websiteOrderId}** cannot release keys because its status is **${currentOrder.status}**.`);
 
         const windowId = Math.floor(Date.now() / 60_000);
         const attemptKey = `${windowId}:${message.author.id}`;
@@ -48,7 +54,7 @@ module.exports = new MessageCommand({
         let audit;
         try {
             audit = await logFinanceAction(client, {
-                source: 'bot', action: 'keys_released', orderNo,
+                source: 'bot', action: 'keys_released', orderNo: ticket.websiteOrderId,
                 actor: `${message.author.tag} (${message.author.id})`
             });
         } catch (error) {
@@ -65,9 +71,9 @@ module.exports = new MessageCommand({
         await refreshPaymentCodeBoard(client).catch(() => {});
 
         try {
-            const result = await releaseKeys(orderNo, {
+            const result = await releaseKeys(ticket.websiteOrderId, {
                 staffDiscordId: message.author.id,
-                ticketChannelId: message.channel.id,
+                ticketChannelId,
                 confirmationWindow: validWindow,
                 auditId: audit.eventId
             });

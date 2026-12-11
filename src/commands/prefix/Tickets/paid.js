@@ -20,15 +20,24 @@ module.exports = new MessageCommand({
         const authorized = await PaymentStaff.exists({ guildId: message.guild.id, discordUserId: message.author.id, active: true });
         if (!authorized) return respond('⛔ You are not authorized to confirm payments.');
 
-        const ticket = await Ticket.findOne({ channelId: message.channel.id, guildId: message.guild.id, category: 'order', status: 'open' });
-        if (!ticket?.websiteOrderId) return respond('This must be an open order ticket linked to a Website order.');
-        const orderNo = args.length === 1 ? ticket.websiteOrderId : args.length === 2 ? args[0] : null;
+        const requestedOrderNo = args.length === 2 ? args[0] : null;
         const code = args.length === 1 ? args[0] : args.length === 2 ? args[1] : '';
-        if (!orderNo || orderNo !== ticket.websiteOrderId) return respond('Usage: `$paid [code]` or `$paid [orderId] [code]` for this ticket’s order.');
+        if (args.length !== 1 && args.length !== 2) return respond('Usage: `$paid [code]` in an order ticket or `$paid [orderId] [code]` from any channel in this server.');
+        const ticket = args.length === 2
+            ? await Ticket.findOne({ websiteOrderId: requestedOrderNo, guildId: message.guild.id, category: 'order', status: 'open' })
+            : await Ticket.findOne({ channelId: message.channel.id, guildId: message.guild.id, category: 'order', status: 'open' });
+        if (!ticket?.websiteOrderId) return respond(args.length === 2
+            ? `No open order ticket in this server is linked to **${requestedOrderNo}**.`
+            : 'This must be an open order ticket linked to a Website order.');
+        if (args.length === 2 && requestedOrderNo !== ticket.websiteOrderId) {
+            return respond('The supplied order number does not match its linked ticket.');
+        }
+        const orderNo = ticket.websiteOrderId;
+        const ticketChannelId = ticket.channelId;
 
         let currentOrder;
         try {
-            currentOrder = (await getOrderStatus(orderNo, { ticketChannelId: message.channel.id })).order;
+            currentOrder = (await getOrderStatus(orderNo, { ticketChannelId })).order;
         } catch {
             return respond('Could not verify this order’s current status. No code was used; try again shortly.');
         }
@@ -72,7 +81,7 @@ module.exports = new MessageCommand({
         try {
             const result = await confirmPaid(orderNo, {
                 staffDiscordId: message.author.id,
-                ticketChannelId: message.channel.id,
+                ticketChannelId,
                 confirmationWindow: validWindow,
                 auditId: audit.eventId
             });
