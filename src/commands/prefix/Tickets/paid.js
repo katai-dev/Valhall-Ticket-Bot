@@ -58,6 +58,16 @@ module.exports = new MessageCommand({
         }
         if (validWindow !== Math.floor(Date.now() / 60_000)) return respond('The payment code expired. Use the current code for this minute.');
 
+        const consumedAt = new Date();
+        const consumed = await PaymentCodeWindow.findOneAndUpdate(
+            { _id: validWindow, consumed: false, expiresAt: { $gt: new Date() } },
+            { $set: { consumed: true, consumedAt } },
+            { new: true }
+        );
+        if (!consumed) return respond('This confirmation code has already been used.');
+        const { refreshPaymentCodeBoard } = require('../../../integration/paymentCodes');
+        await refreshPaymentCodeBoard(client).catch(() => {});
+
         let audit;
         try {
             audit = await logFinanceAction(client, {
@@ -65,18 +75,11 @@ module.exports = new MessageCommand({
                 actor: `${message.author.tag} (${message.author.id})`
             });
         } catch (error) {
+            await PaymentCodeWindow.updateOne({ _id: validWindow, consumed: true, consumedAt }, { $set: { consumed: false, consumedAt: null } });
+            await refreshPaymentCodeBoard(client).catch(() => {});
             client.logger?.error?.(`Finance audit failed; payment was not processed: ${error?.message || 'unknown error'}`);
-            return respond('⛔ Finance logging is unavailable. Payment was not processed and the code was not consumed; try again later.');
+            return respond('⛔ Finance logging is unavailable. Payment was not processed and the code is available again; try again shortly.');
         }
-
-        const consumed = await PaymentCodeWindow.findOneAndUpdate(
-            { _id: validWindow, consumed: false, expiresAt: { $gt: new Date() } },
-            { $set: { consumed: true, consumedAt: new Date() } },
-            { new: true }
-        );
-        if (!consumed) return respond('This confirmation code has already been used.');
-        const { refreshPaymentCodeBoard } = require('../../../integration/paymentCodes');
-        await refreshPaymentCodeBoard(client).catch(() => {});
 
         try {
             const result = await confirmPaid(orderNo, {

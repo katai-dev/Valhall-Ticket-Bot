@@ -37,7 +37,7 @@ module.exports = new MessageCommand({
         }
         if (currentOrder.status === 'paid') return respond(`Order **${ticket.websiteOrderId}** has already been paid and its keys have already been released.`);
         if (currentOrder.status === 'pending') return respond(`Order **${ticket.websiteOrderId}** has not been marked paid yet. Confirm payment with \`$paid [code]\` first.`);
-        if (currentOrder.status === 'paid_processing') return respond(`Key release for order **${ticket.websiteOrderId}** is already in progress. Please check again shortly.`);
+        if (currentOrder.status === 'paid_processing' && currentOrder.paymentProcessingAt && Date.now() - new Date(currentOrder.paymentProcessingAt).getTime() < 120_000) return respond(`Key release for order **${ticket.websiteOrderId}** is already in progress. Please check again shortly.`);
         if (!['paid_unreleased', 'paid_no_stock'].includes(currentOrder.status)) return respond(`Order **${ticket.websiteOrderId}** cannot release keys because its status is **${currentOrder.status}**.`);
 
         const windowId = Math.floor(Date.now() / 60_000);
@@ -51,6 +51,15 @@ module.exports = new MessageCommand({
         }
         if (validWindow !== Math.floor(Date.now() / 60_000)) return respond('The payment code expired. Use the current code for this minute.');
 
+        const consumedAt = new Date();
+        const consumed = await PaymentCodeWindow.findOneAndUpdate(
+            { _id: validWindow, consumed: false, expiresAt: { $gt: new Date() } },
+            { $set: { consumed: true, consumedAt } },
+            { new: true }
+        );
+        if (!consumed) return respond('This confirmation code has already been used.');
+        await refreshPaymentCodeBoard(client).catch(() => {});
+
         let audit;
         try {
             audit = await logFinanceAction(client, {
@@ -58,17 +67,11 @@ module.exports = new MessageCommand({
                 actor: `${message.author.tag} (${message.author.id})`
             });
         } catch (error) {
+            await PaymentCodeWindow.updateOne({ _id: validWindow, consumed: true, consumedAt }, { $set: { consumed: false, consumedAt: null } });
+            await refreshPaymentCodeBoard(client).catch(() => {});
             client.logger?.error?.(`Finance audit failed; key release was not processed: ${error?.message || 'unknown error'}`);
-            return respond('⛔ Finance logging is unavailable. Key release was not processed and the code was not consumed; try again later.');
+            return respond('⛔ Finance logging is unavailable. Key release was not processed and the code is available again; try again shortly.');
         }
-
-        const consumed = await PaymentCodeWindow.findOneAndUpdate(
-            { _id: validWindow, consumed: false, expiresAt: { $gt: new Date() } },
-            { $set: { consumed: true, consumedAt: new Date() } },
-            { new: true }
-        );
-        if (!consumed) return respond('This confirmation code has already been used.');
-        await refreshPaymentCodeBoard(client).catch(() => {});
 
         try {
             const result = await releaseKeys(ticket.websiteOrderId, {
@@ -77,6 +80,7 @@ module.exports = new MessageCommand({
                 confirmationWindow: validWindow,
                 auditId: audit.eventId
             });
+            if (result.order.status === 'paid_processing') return respond(`Key release for order **${result.order.no}** is already in progress. Please check again shortly.`);
             if (result.order.status === 'paid') {
                 return respond(`✅ Order **${result.order.no}** is fulfilled — **${result.order.keysReleased}/${result.order.keysRequired} keys released** and available in the customer’s Website account.`);
             }
