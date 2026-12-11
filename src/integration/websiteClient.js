@@ -44,6 +44,42 @@ async function websiteRequest(method, path, payload) {
 
 module.exports = {
     getCatalog: (query = '') => websiteRequest('GET', `/api/integration/catalog?q=${encodeURIComponent(query)}`),
+    getDashboardBackup: async () => {
+        const path = '/api/integration/backup';
+        const body = Buffer.alloc(0);
+        for (let attempt = 0; attempt < 2; attempt++) {
+            const timestamp = String(Date.now());
+            const nonce = crypto.randomBytes(24).toString('base64url');
+            try {
+                const response = await fetch(new URL(path, process.env.WEBSITE_API_URL), {
+                    method: 'GET',
+                    headers: {
+                        'x-valhalla-timestamp': timestamp,
+                        'x-valhalla-nonce': nonce,
+                        'x-valhalla-signature': sign('GET', path, body, timestamp, nonce)
+                    },
+                    signal: AbortSignal.timeout(120_000)
+                });
+                if (!response.ok) {
+                    if (attempt === 0 && (response.status === 429 || response.status >= 500)) {
+                        await new Promise((resolve) => setTimeout(resolve, 500));
+                        continue;
+                    }
+                    throw new Error(`Dashboard backup request failed (${response.status}).`);
+                }
+                const backup = Buffer.from(await response.arrayBuffer());
+                if (backup.length < 2 || backup[0] !== 0x1f || backup[1] !== 0x8b) throw new Error('Dashboard returned an invalid backup file.');
+                return backup;
+            } catch (error) {
+                if (attempt === 0 && !String(error?.message || '').startsWith('Dashboard backup request failed (') && error?.message !== 'Dashboard returned an invalid backup file.') {
+                    await new Promise((resolve) => setTimeout(resolve, 500));
+                    continue;
+                }
+                throw error;
+            }
+        }
+        throw new Error('Dashboard backup request failed.');
+    },
     createOrder: (payload) => websiteRequest('POST', '/api/integration/orders', payload),
     getOrderStatus: (orderNo, payload) => websiteRequest('POST', `/api/integration/orders/${encodeURIComponent(orderNo)}/status`, payload),
     confirmPaid: (orderNo, payload) => websiteRequest('POST', `/api/integration/orders/${encodeURIComponent(orderNo)}/paid`, payload),
