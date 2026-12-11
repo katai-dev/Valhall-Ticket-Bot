@@ -5,6 +5,7 @@ const PaymentCodeAttempt = require('../../../database/models/PaymentCodeAttempt'
 const PaymentStaff = require('../../../database/models/PaymentStaff');
 const { validateCode, refreshPaymentCodeBoard } = require('../../../integration/paymentCodes');
 const { releaseKeys, getOrderStatus } = require('../../../integration/websiteClient');
+const { logFinanceAction } = require('../../../integration/financeAudit');
 
 module.exports = new MessageCommand({
     name: 'release',
@@ -44,6 +45,17 @@ module.exports = new MessageCommand({
         }
         if (validWindow !== Math.floor(Date.now() / 60_000)) return respond('The payment code expired. Use the current code for this minute.');
 
+        let audit;
+        try {
+            audit = await logFinanceAction(client, {
+                source: 'bot', action: 'keys_released', orderNo,
+                actor: `${message.author.tag} (${message.author.id})`
+            });
+        } catch (error) {
+            client.logger?.error?.(`Finance audit failed; key release was not processed: ${error?.message || 'unknown error'}`);
+            return respond('⛔ Finance logging is unavailable. Key release was not processed and the code was not consumed; try again later.');
+        }
+
         const consumed = await PaymentCodeWindow.findOneAndUpdate(
             { _id: validWindow, consumed: false, expiresAt: { $gt: new Date() } },
             { $set: { consumed: true, consumedAt: new Date() } },
@@ -56,7 +68,8 @@ module.exports = new MessageCommand({
             const result = await releaseKeys(orderNo, {
                 staffDiscordId: message.author.id,
                 ticketChannelId: message.channel.id,
-                confirmationWindow: validWindow
+                confirmationWindow: validWindow,
+                auditId: audit.eventId
             });
             if (result.order.status === 'paid') {
                 return respond(`✅ Order **${result.order.no}** is fulfilled — **${result.order.keysReleased}/${result.order.keysRequired} keys released** and available in the customer’s Website account.`);

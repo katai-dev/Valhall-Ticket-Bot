@@ -5,6 +5,7 @@ const IntegrationNonce = require('../database/models/IntegrationNonce');
 const IntegrationTicketLock = require('../database/models/IntegrationTicketLock');
 const { createOrderTicket } = require('../utils/createTicketFromModal');
 const { startRotation } = require('./paymentCodes');
+const { logFinanceAction } = require('./financeAudit');
 
 const attemptBuckets = new Map();
 function safeEqualHex(a, b) {
@@ -53,6 +54,7 @@ async function authenticate(req, body) {
 
 function startIntegrationServer(client) {
     if (!process.env.INTEGRATION_SHARED_SECRET || process.env.INTEGRATION_SHARED_SECRET.length < 48) throw new Error('INTEGRATION_SHARED_SECRET must contain at least 48 characters.');
+    if (!/^\d{16,22}$/.test(process.env.FINANCE_LOG_CHANNEL_ID || '')) throw new Error('FINANCE_LOG_CHANNEL_ID must be a Discord channel ID.');
     startRotation(client);
     const server = http.createServer(async (req, res) => {
         const ip = req.socket.remoteAddress || 'unknown';
@@ -80,6 +82,14 @@ function startIntegrationServer(client) {
                 const no = url.pathname.split('/').pop();
                 const ticket = await Ticket.findOne({ websiteOrderId: no }).lean();
                 return response(res, 200, { ticket: ticket ? ticketDto(ticket, guildId) : null });
+            }
+            if (req.method === 'POST' && url.pathname === '/internal/v1/finance-log') {
+                let input;
+                try { input = JSON.parse(raw.toString('utf8')); } catch { return response(res, 400, { error: 'invalid_json' }); }
+                const allowedActions = ['payment_marked_paid', 'keys_released'];
+                if (!input || !/^[a-f\d]{8}-[a-f\d]{4}-4[a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/i.test(input.eventId) || !allowedActions.includes(input.action) || !/^VH-\d{4,8}$/.test(input.orderNo) || !['dashboard', 'bot'].includes(input.source) || typeof input.actor !== 'string' || !input.actor.trim() || input.actor.length > 100) return response(res, 400, { error: 'invalid_finance_audit' });
+                await logFinanceAction(client, input);
+                return response(res, 200, { logged: true, eventId: input.eventId });
             }
             if (req.method === 'POST' && url.pathname === '/internal/v1/tickets') {
                 let input;

@@ -5,6 +5,7 @@ const PaymentCodeAttempt = require('../../../database/models/PaymentCodeAttempt'
 const { validateCode } = require('../../../integration/paymentCodes');
 const { confirmPaid, getOrderStatus } = require('../../../integration/websiteClient');
 const PaymentStaff = require('../../../database/models/PaymentStaff');
+const { logFinanceAction } = require('../../../integration/financeAudit');
 
 module.exports = new MessageCommand({
     name: 'paid',
@@ -48,6 +49,17 @@ module.exports = new MessageCommand({
         }
         if (validWindow !== Math.floor(Date.now() / 60_000)) return respond('The payment code expired. Use the current code for this minute.');
 
+        let audit;
+        try {
+            audit = await logFinanceAction(client, {
+                source: 'bot', action: 'payment_marked_paid', orderNo,
+                actor: `${message.author.tag} (${message.author.id})`
+            });
+        } catch (error) {
+            client.logger?.error?.(`Finance audit failed; payment was not processed: ${error?.message || 'unknown error'}`);
+            return respond('⛔ Finance logging is unavailable. Payment was not processed and the code was not consumed; try again later.');
+        }
+
         const consumed = await PaymentCodeWindow.findOneAndUpdate(
             { _id: validWindow, consumed: false, expiresAt: { $gt: new Date() } },
             { $set: { consumed: true, consumedAt: new Date() } },
@@ -61,13 +73,14 @@ module.exports = new MessageCommand({
             const result = await confirmPaid(orderNo, {
                 staffDiscordId: message.author.id,
                 ticketChannelId: message.channel.id,
-                confirmationWindow: validWindow
+                confirmationWindow: validWindow,
+                auditId: audit.eventId
             });
             return respond(`✅ Payment confirmed for **${result.order.no}**. Website status: **${result.order.status}**. Use \`$release [code]\` separately when you are ready to release keys.`);
         } catch {
             // Keep the one-use code consumed after an ambiguous network failure;
             // a later code can safely retry without replaying this confirmation.
-            return respond('Payment confirmation could not be verified. Check the Website order, then retry with the next current code if it is still unpaid.');
+            return respond(`Payment confirmation could not be verified. Audit ID: \`${audit.eventId}\`. Check the Website order before retrying.`);
         }
     }
 });

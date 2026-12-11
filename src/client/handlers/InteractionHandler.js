@@ -221,7 +221,8 @@ class InteractionHandler {
         if (this.client.systems.cooldowns) {
             const cooldownResult = await this.client.systems.cooldowns.check(interaction, command, this.client);
             if (!cooldownResult.allowed) {
-                const msg = this.client.systems.locale.t(locale, 'common.COOLDOWN', { time: cooldownResult.remaining })
+                const translated = this.client.systems.locale.t(locale, 'common.COOLDOWN', { time: cooldownResult.remaining });
+                const msg = (translated !== 'common.COOLDOWN' ? translated : null)
                             || config.messages.COOLDOWN.replace('{time}', cooldownResult.remaining);
                 await this._reply(interaction, msg);
                 return false;

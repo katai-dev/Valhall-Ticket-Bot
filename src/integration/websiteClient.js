@@ -81,6 +81,7 @@ module.exports = {
         throw new Error('Dashboard backup request failed.');
     },
     createOrder: (payload) => websiteRequest('POST', '/api/integration/orders', payload),
+    logFinanceAction: (payload) => websiteRequest('POST', '/internal/v1/finance-log', payload),
     getOrderStatus: (orderNo, payload) => websiteRequest('POST', `/api/integration/orders/${encodeURIComponent(orderNo)}/status`, payload),
     confirmPaid: (orderNo, payload) => websiteRequest('POST', `/api/integration/orders/${encodeURIComponent(orderNo)}/paid`, payload),
     releaseKeys: (orderNo, payload) => websiteRequest('POST', `/api/integration/orders/${encodeURIComponent(orderNo)}/release-keys`, payload)
