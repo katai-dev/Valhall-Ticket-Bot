@@ -9,6 +9,31 @@ const Ticket = require('../../database/models/Ticket');
 
 const { sendLog } = require('../../utils/ticketLogger');
 
+function resolveChromeExecutable() {
+    const configured = process.env.PUPPETEER_EXECUTABLE_PATH;
+    if (configured) {
+        if (!fs.existsSync(configured)) throw new Error('PUPPETEER_EXECUTABLE_PATH does not point to an existing browser executable.');
+        return configured;
+    }
+
+    const bundled = puppeteer.executablePath();
+    if (fs.existsSync(bundled)) return bundled;
+
+    const browserNames = process.platform === 'win32'
+        ? ['chrome.exe']
+        : process.platform === 'darwin'
+            ? ['Google Chrome', 'chrome']
+            : ['google-chrome-stable', 'google-chrome', 'chromium', 'chromium-browser', 'chrome'];
+    const directories = (process.env.PATH || '').split(path.delimiter).filter(Boolean);
+    for (const directory of directories) {
+        for (const browserName of browserNames) {
+            const candidate = path.join(directory, browserName);
+            if (fs.existsSync(candidate)) return candidate;
+        }
+    }
+    throw new Error('Chrome is unavailable. Install Puppeteer Chrome or set PUPPETEER_EXECUTABLE_PATH.');
+}
+
 module.exports = new Button({
     customId: 'ticket_transcript'
 });
@@ -138,6 +163,7 @@ module.exports.run = async (client, interaction) => {
             try {
                 browser = await puppeteer.launch({
                     headless: 'new',
+                    executablePath: resolveChromeExecutable(),
                     args: [
                         '--no-sandbox',
                         '--disable-setuid-sandbox',
