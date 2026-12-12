@@ -102,7 +102,7 @@ module.exports.run = async (client, interaction) => {
         }
 
         // 5. Database & Points
-        const totalPoints = await PointsManager.addPoints(user.id, 1);
+        const totalPoints = await PointsManager.addPoints(user.id, 1, client, user.id, interaction.guildId);
         await Ticket.updateOne(
             { channelId: channel.id },
             { claimedBy: user.id }

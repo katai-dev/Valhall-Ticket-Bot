@@ -19,7 +19,6 @@ module.exports.run = async (client, interaction) => {
                 `> \`/close\` · \`${prefix}close\` — Close the current ticket\n` +
                 `> \`/open\` · \`${prefix}open\` — Reopen a closed ticket\n` +
                 `> \`/delete\` · \`${prefix}delete\` — Permanently delete a ticket\n` +
-                `> \`/userhelp\` · \`${prefix}userhelp\` — Send a support message to a user\n\n` +
                 `**👥 Users**\n` +
                 `> \`/adduser\` · \`${prefix}adduser\` — Add a user to the ticket\n` +
                 `> \`/removeuser\` · \`${prefix}remove\` — Remove a user from the ticket\n\n` +
@@ -36,7 +35,7 @@ module.exports.run = async (client, interaction) => {
                 `**📊 System & Utilities**\n` +
                 `> \`/stats\` · \`${prefix}stats\` — Ticket statistics\n` +
                 `> \`/ping_slash\` · \`${prefix}ping\` — Bot latency (Ping)\n` +
-                `> \`${prefix}role\` — Auto-responder system *(Prefix Only)*`
+                `> \`${prefix}dn\` — Auto-responder system *(Prefix Only)*`
             ));
 
         await interaction.reply({

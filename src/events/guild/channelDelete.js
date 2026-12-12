@@ -26,8 +26,9 @@ module.exports.run = async (client, channel) => {
             const ticketData = await Ticket.findOne({ channelId: channel.id });
             if (!ticketData) return;
 
-            // Remove from database
-            await Ticket.deleteOne({ channelId: channel.id });
+            // Keep ticket metadata so the Website can show a deleted ticket and
+            // retries cannot accidentally create a duplicate for the order.
+            await Ticket.updateOne({ channelId: channel.id }, { $set: { status: 'deleted', deletedAt: new Date(), closedAt: ticketData.closedAt || new Date() } });
 
             if (!config.logChannel || config.logChannel === 'CHANNEL_ID_HERE') return;
 

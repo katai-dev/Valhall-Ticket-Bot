@@ -157,11 +157,33 @@ class GalaxyClient extends Client {
                 }).catch(() => { });
             }
 
-            if (!message.content.startsWith(prefix)) return;
+            // Payment actions have fixed syntax and remain available as `$paid`
+            // and `$release` even when this guild uses another bot prefix.
+            const commandPrefix = message.content.startsWith(prefix)
+                ? prefix
+                : (/^\$(?:paid|release)(?:\s|$)/i.test(message.content) ? '$' : null);
+            if (!commandPrefix) return;
 
-            const args = message.content.slice(prefix.length).trim().split(/\s+/g);
+            const args = message.content.slice(commandPrefix.length).trim().split(/\s+/g);
             const commandName = args.shift()?.toLowerCase();
             if (!commandName) return;
+
+            // Payment commands carry one-time secrets. Remove them before
+            // permission and cooldown handling so attempted codes do not remain visible.
+            const sensitivePaymentCommand = commandName === 'paid' || commandName === 'release';
+            const commandResponse = (content) => sensitivePaymentCommand
+                ? message.channel.send({ content, allowedMentions: { parse: [] } })
+                : message.reply(content);
+            if (sensitivePaymentCommand) {
+                if (!message.deletable) {
+                    return message.reply('Payment codes cannot be processed until the bot can delete command messages.').catch(() => {});
+                }
+                try {
+                    await message.delete();
+                } catch {
+                    return message.reply('Payment codes cannot be processed until the bot can delete command messages.').catch(() => {});
+                }
+            }
 
             // Resolve command or alias
             const command = this.commands.prefix.get(commandName)
@@ -179,7 +201,7 @@ class GalaxyClient extends Client {
                 // ── Permission Guard ──────────────────────────────────────────
                 const guard = this.systems.permissions.check(message, command);
                 if (!guard.passed) {
-                    return message.reply({ content: guard.message }).catch(() => { });
+                    return commandResponse({ content: guard.message }).catch(() => { });
                 }
 
                 // ── Cooldowns ─────────────────────────────────────────────────
@@ -188,7 +210,7 @@ class GalaxyClient extends Client {
                     const translated = this.systems.locale.t(message.locale, 'common.COOLDOWN', { time: cooldown.remaining });
                     const msg = (translated !== 'common.COOLDOWN' ? translated : null)
                         || this.config.messages.COOLDOWN.replace('{time}', cooldown.remaining);
-                    return message.reply({ content: msg }).catch(() => { });
+                    return commandResponse({ content: msg }).catch(() => { });
                 }
                 await this.systems.cooldowns.set(message, command, this);
 
@@ -207,7 +229,11 @@ class GalaxyClient extends Client {
             } catch (err) {
                 this.logger.error(`Prefix command error "${commandName}": ${err.message}`);
                 this.logger.error(err.stack);
-                message.reply({ content: message.t ? message.t('errors.COMMAND_ERROR') : this.config.messages.COMMAND_ERROR }).catch(() => { });
+                const errorMessage = message.t ? message.t('errors.COMMAND_ERROR') : this.config.messages.COMMAND_ERROR;
+                // Payment commands were deleted before execution; a reply would
+                // reference the deleted message and Discord would reject it.
+                const errorResponse = commandResponse({ content: errorMessage });
+                errorResponse.catch(() => { });
             }
         });
     }
@@ -368,6 +394,9 @@ class GalaxyClient extends Client {
      */
     async shutdown() {
         this.logger.warn('Shutting down gracefully...');
+        if (this.integrationServer?.listening) {
+            await new Promise((resolve) => this.integrationServer.close(resolve));
+        }
         await this.db.disconnect();
         await this.systems.redis.disconnect();
         this.logger.destroy();
