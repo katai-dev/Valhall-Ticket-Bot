@@ -14,7 +14,7 @@ counterSchema.statics.nextCount = async function (guildId, category) {
     const doc = await this.findOneAndUpdate(
         { guildId },
         { $inc: { [`categories.${category}`]: 1 } },
-        { new: true, upsert: true }
+        { returnDocument: 'after', upsert: true }
     );
     return doc.categories.get(category);
 };

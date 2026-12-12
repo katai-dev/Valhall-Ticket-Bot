@@ -1,11 +1,11 @@
 const MessageCommand = require('../../../structures/MessageCommand');
+const crypto = require('node:crypto');
 const Ticket = require('../../../database/models/Ticket');
 const PaymentCodeWindow = require('../../../database/models/PaymentCodeWindow');
 const PaymentCodeAttempt = require('../../../database/models/PaymentCodeAttempt');
 const PaymentStaff = require('../../../database/models/PaymentStaff');
 const { validateCode, refreshPaymentCodeBoard } = require('../../../integration/paymentCodes');
 const { releaseKeys, getOrderStatus } = require('../../../integration/websiteClient');
-const { logFinanceAction } = require('../../../integration/financeAudit');
 
 module.exports = new MessageCommand({
     name: 'release',
@@ -38,7 +38,7 @@ module.exports = new MessageCommand({
         if (currentOrder.status === 'paid') return respond(`Order **${ticket.websiteOrderId}** has already been paid and its keys have already been released.`);
         if (currentOrder.status === 'pending') return respond(`Order **${ticket.websiteOrderId}** has not been marked paid yet. Confirm payment with \`$paid [code]\` first.`);
         if (currentOrder.status === 'paid_processing' && currentOrder.paymentProcessingAt && Date.now() - new Date(currentOrder.paymentProcessingAt).getTime() < 120_000) return respond(`Key release for order **${ticket.websiteOrderId}** is already in progress. Please check again shortly.`);
-        if (!['paid_unreleased', 'paid_no_stock'].includes(currentOrder.status)) return respond(`Order **${ticket.websiteOrderId}** cannot release keys because its status is **${currentOrder.status}**.`);
+        if (!['paid_unreleased', 'paid_no_stock', 'paid_processing'].includes(currentOrder.status)) return respond(`Order **${ticket.websiteOrderId}** cannot release keys because its status is **${currentOrder.status}**.`);
 
         const windowId = Math.floor(Date.now() / 60_000);
         const attemptKey = `${windowId}:${message.author.id}`;
@@ -46,7 +46,7 @@ module.exports = new MessageCommand({
         if ((attempts?.count || 0) >= 5) return respond('Too many failed code attempts. Wait for the next minute.');
         const validWindow = await validateCode(code);
         if (validWindow === null) {
-            await PaymentCodeAttempt.findOneAndUpdate({ _id: attemptKey }, { $inc: { count: 1 }, $setOnInsert: { expiresAt: new Date((windowId + 2) * 60_000) } }, { upsert: true, new: true });
+            await PaymentCodeAttempt.findOneAndUpdate({ _id: attemptKey }, { $inc: { count: 1 }, $setOnInsert: { expiresAt: new Date((windowId + 2) * 60_000) } }, { upsert: true, returnDocument: 'after' });
             return respond('The payment code is invalid, expired, or already used.');
         }
         if (validWindow !== Math.floor(Date.now() / 60_000)) return respond('The payment code expired. Use the current code for this minute.');
@@ -55,30 +55,18 @@ module.exports = new MessageCommand({
         const consumed = await PaymentCodeWindow.findOneAndUpdate(
             { _id: validWindow, consumed: false, expiresAt: { $gt: new Date() } },
             { $set: { consumed: true, consumedAt } },
-            { new: true }
+            { returnDocument: 'after' }
         );
         if (!consumed) return respond('This confirmation code has already been used.');
         await refreshPaymentCodeBoard(client).catch(() => {});
 
-        let audit;
-        try {
-            audit = await logFinanceAction(client, {
-                source: 'bot', action: 'keys_released', orderNo: ticket.websiteOrderId,
-                actor: `${message.author.tag} (${message.author.id})`
-            });
-        } catch (error) {
-            await PaymentCodeWindow.updateOne({ _id: validWindow, consumed: true, consumedAt }, { $set: { consumed: false, consumedAt: null } });
-            await refreshPaymentCodeBoard(client).catch(() => {});
-            client.logger?.error?.(`Finance audit failed; key release was not processed: ${error?.message || 'unknown error'}`);
-            return respond('⛔ Finance logging is unavailable. Key release was not processed and the code is available again; try again shortly.');
-        }
-
+        const auditId = crypto.randomUUID();
         try {
             const result = await releaseKeys(ticket.websiteOrderId, {
                 staffDiscordId: message.author.id,
                 ticketChannelId,
                 confirmationWindow: validWindow,
-                auditId: audit.eventId
+                auditId
             });
             if (result.order.status === 'paid_processing') return respond(`Key release for order **${result.order.no}** is already in progress. Please check again shortly.`);
             if (result.order.status === 'paid') {
@@ -86,7 +74,7 @@ module.exports = new MessageCommand({
             }
             return respond(`⚠️ Order **${result.order.no}** is paid — **${result.order.keysReleased}/${result.order.keysRequired} keys released**. Add stock and run $release again with the next code.`);
         } catch {
-            return respond('Key release could not be verified. Check the Website order, then retry with the next current code if it is still awaiting keys.');
+            return respond(`Key release could not be verified. Audit ID: \`${auditId}\`. Check the Website order, then retry with the next current code if it is still awaiting keys.`);
         }
     }
 });

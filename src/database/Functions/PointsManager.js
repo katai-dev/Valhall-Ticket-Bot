@@ -46,7 +46,7 @@ class PointsManager {
                     $inc: { points: amount, totalClaims: amount > 0 ? 1 : 0 },
                     $set: { lastUpdated: new Date() }
                 },
-                { upsert: true, new: true, setDefaultsOnInsert: true }
+                { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
             );
 
             if (client && executorId && guildId) {
@@ -77,7 +77,7 @@ class PointsManager {
                     $inc: { points: -Math.abs(amount) },
                     $set: { lastUpdated: new Date() }
                 },
-                { upsert: true, new: true, setDefaultsOnInsert: true }
+                { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
             );
             if (result.points < 0) {
                 result.points = 0;
@@ -111,7 +111,7 @@ class PointsManager {
                 {
                     $set: { points: Math.max(0, amount), lastUpdated: new Date() }
                 },
-                { upsert: true, new: true, setDefaultsOnInsert: true }
+                { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
             );
 
             if (client && executorId && guildId) {

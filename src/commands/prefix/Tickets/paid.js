@@ -1,11 +1,11 @@
 const MessageCommand = require('../../../structures/MessageCommand');
+const crypto = require('node:crypto');
 const Ticket = require('../../../database/models/Ticket');
 const PaymentCodeWindow = require('../../../database/models/PaymentCodeWindow');
 const PaymentCodeAttempt = require('../../../database/models/PaymentCodeAttempt');
 const { validateCode } = require('../../../integration/paymentCodes');
 const { confirmPaid, getOrderStatus } = require('../../../integration/websiteClient');
 const PaymentStaff = require('../../../database/models/PaymentStaff');
-const { logFinanceAction } = require('../../../integration/financeAudit');
 
 module.exports = new MessageCommand({
     name: 'paid',
@@ -53,7 +53,7 @@ module.exports = new MessageCommand({
         if ((attempts?.count || 0) >= 5) return respond('Too many failed code attempts. Wait for the next minute.');
         const validWindow = await validateCode(code);
         if (validWindow === null) {
-            await PaymentCodeAttempt.findOneAndUpdate({ _id: attemptKey }, { $inc: { count: 1 }, $setOnInsert: { expiresAt: new Date((windowId + 2) * 60_000) } }, { upsert: true, new: true });
+            await PaymentCodeAttempt.findOneAndUpdate({ _id: attemptKey }, { $inc: { count: 1 }, $setOnInsert: { expiresAt: new Date((windowId + 2) * 60_000) } }, { upsert: true, returnDocument: 'after' });
             return respond('The payment code is invalid, expired, or already used.');
         }
         if (validWindow !== Math.floor(Date.now() / 60_000)) return respond('The payment code expired. Use the current code for this minute.');
@@ -62,37 +62,25 @@ module.exports = new MessageCommand({
         const consumed = await PaymentCodeWindow.findOneAndUpdate(
             { _id: validWindow, consumed: false, expiresAt: { $gt: new Date() } },
             { $set: { consumed: true, consumedAt } },
-            { new: true }
+            { returnDocument: 'after' }
         );
         if (!consumed) return respond('This confirmation code has already been used.');
         const { refreshPaymentCodeBoard } = require('../../../integration/paymentCodes');
         await refreshPaymentCodeBoard(client).catch(() => {});
 
-        let audit;
-        try {
-            audit = await logFinanceAction(client, {
-                source: 'bot', action: 'payment_marked_paid', orderNo,
-                actor: `${message.author.tag} (${message.author.id})`
-            });
-        } catch (error) {
-            await PaymentCodeWindow.updateOne({ _id: validWindow, consumed: true, consumedAt }, { $set: { consumed: false, consumedAt: null } });
-            await refreshPaymentCodeBoard(client).catch(() => {});
-            client.logger?.error?.(`Finance audit failed; payment was not processed: ${error?.message || 'unknown error'}`);
-            return respond('⛔ Finance logging is unavailable. Payment was not processed and the code is available again; try again shortly.');
-        }
-
+        const auditId = crypto.randomUUID();
         try {
             const result = await confirmPaid(orderNo, {
                 staffDiscordId: message.author.id,
                 ticketChannelId,
                 confirmationWindow: validWindow,
-                auditId: audit.eventId
+                auditId
             });
             return respond(`✅ Payment confirmed for **${result.order.no}**. Website status: **${result.order.status}**. Use \`$release [code]\` separately when you are ready to release keys.`);
         } catch {
-            // Keep the one-use code consumed after an ambiguous network failure;
-            // a later code can safely retry without replaying this confirmation.
-            return respond(`Payment confirmation could not be verified. Audit ID: \`${audit.eventId}\`. Check the Website order before retrying.`);
+            // The Website claims the order before writing either finance log.
+            // Keep the one-use code consumed after an ambiguous network failure.
+            return respond(`Payment confirmation could not be verified. Audit ID: \`${auditId}\`. Check the Website order before retrying.`);
         }
     }
 });

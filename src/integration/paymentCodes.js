@@ -36,7 +36,7 @@ async function rotate() {
         await PaymentCodeWindow.findOneAndUpdate(
             { _id: windowId },
             { $set: { codeHash, consumed: false, consumedAt: null, expiresAt: new Date((windowId + 1) * 60_000) } },
-            { upsert: true, new: true, setDefaultsOnInsert: true }
+            { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
         );
         cachedWindow = windowId;
         cachedCode = code;
