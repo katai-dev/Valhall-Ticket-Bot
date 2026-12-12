@@ -15,6 +15,12 @@ let startupClearPromise = Promise.resolve();
 let lastBoardErrorLogAt = 0;
 const BOARD_MARKER = 'valhalla-payment-code-board';
 
+function isRateLimitError(error) {
+    return error?.status === 429
+        || error?.httpStatus === 429
+        || error?.name?.startsWith('RateLimitError');
+}
+
 function hashCode(windowId, code) {
     return crypto.createHmac('sha256', process.env.INTEGRATION_SHARED_SECRET)
         .update(`payment-code\n${windowId}\n${code}`).digest('hex');
@@ -96,8 +102,18 @@ async function refreshPaymentCodeBoard(client) {
             try {
                 boardMessage = await message.edit({ embeds: [embed], allowedMentions: { parse: [] } });
             } catch (error) {
-                if (error?.code !== 10008) throw error;
-                boardMessage = null;
+                if (error?.code === 10008) {
+                    boardMessage = null;
+                } else if (isRateLimitError(error)) {
+                    try {
+                        await message.delete();
+                    } catch (deleteError) {
+                        if (deleteError?.code !== 10008) throw deleteError;
+                    }
+                    boardMessage = null;
+                } else {
+                    throw error;
+                }
             }
         }
         if (!boardMessage) boardMessage = await channel.send({ embeds: [embed], allowedMentions: { parse: [] } });
