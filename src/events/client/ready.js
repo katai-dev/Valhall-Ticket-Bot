@@ -1,11 +1,10 @@
 /**
- * @fileoverview Ready Event — Study & Chill Ticket System
+ * @fileoverview Ready Event — Valhalla Ticket System
  * Fires once the bot is ready.
  * Clean logging + dynamic status rotation.
  */
 
 const Event = require('../../structures/Event');
-
 module.exports = new Event({
     name: 'ready',
     once: true,
@@ -24,10 +23,30 @@ module.exports = new Event({
             `⚡ Ready in ${startupMs}ms`
         );
 
-        // ── Study & Chill Status Rotation ───────────────────────────────────
+        const websiteLink = process.env.WEBSITE_LINK || process.env.website_link || '';
+        const discordLink = process.env.VALHALLA_DISCORD || '';
+        const bio = [
+            'Welcome To Valhalla Store!',
+            '',
+            'Our official website:',
+            websiteLink,
+            '',
+            'Join Our Server:',
+            discordLink
+        ].join('\n');
+
+        if (websiteLink && discordLink) {
+            try {
+                await client.application.edit({ description: bio });
+            } catch (error) {
+                client.logger.error(`Failed to update bot description: ${error.message}`);
+            }
+        }
+
+        // ── Valhalla Status Rotation ───────────────────────────────────
         const statuses = [
             () => ({
-                name: "📰 Study & Chill Tickets",
+                name: "👻 Valhalla Tickets",
                 type: 0
             }),
             () => ({
@@ -35,7 +54,7 @@ module.exports = new Event({
                 type: 0
             }),
             () => ({
-                name: "📚 Focus & Chill",
+                name: "💰 Fast & Trust",
                 type: 3
             }),
             () => ({
